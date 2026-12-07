@@ -1,83 +1,83 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Orange Communication | Admin Login</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orange Communication | ISP Billing</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f3f5f9;color:#172033;font-family:system-ui,"Noto Sans Bengali",sans-serif;display:grid;place-items:center;padding:18px}.panel{width:min(100%,420px);background:#fff;border:1px solid #e5eaf1;border-radius:18px;padding:26px;box-shadow:0 12px 35px #17203312}.logo{display:grid;place-items:center;width:46px;height:46px;background:#f97316;color:white;border-radius:13px;font-size:24px;font-weight:800}.brand{font-size:20px;font-weight:800;margin:14px 0 4px}.muted{color:#718096;font-size:13px;line-height:1.6}.field{display:block;margin-top:17px;font-size:13px;font-weight:650}.field input{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #dce3ec;border-radius:9px;font:inherit}.btn{width:100%;border:0;border-radius:9px;padding:13px;background:#f97316;color:#fff;font-weight:750;font-size:15px;margin-top:20px;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.status{margin-top:14px;font-size:13px;line-height:1.5}.hidden{display:none}.notice{background:#fff5e8;color:#96500c;padding:11px;border-radius:9px;margin-top:16px;font-size:12px;line-height:1.6}.dashboard{width:min(100%,650px)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.smallbtn{border:1px solid #dce3ec;background:white;padding:9px 12px;border-radius:8px;cursor:pointer}.stat{margin-top:20px;padding:17px;background:#f8fafc;border-radius:11px}
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#172033;font-family:system-ui,"Noto Sans Bengali",sans-serif}button,input,select{font:inherit}.wrap{max-width:1100px;margin:auto;padding:20px}.panel{background:#fff;border:1px solid #e5eaf1;border-radius:14px;padding:20px;box-shadow:0 5px 20px #17203308}.login{max-width:420px;margin:9vh auto}.brand{font-size:22px;font-weight:800}.muted{color:#718096;font-size:13px}.field{display:block;margin:14px 0;font-size:13px;font-weight:650}.field input,.field select{display:block;width:100%;padding:12px;margin-top:6px;border:1px solid #d8e0eb;border-radius:9px}.btn{border:0;border-radius:9px;padding:11px 15px;background:#f97316;color:white;font-weight:700;cursor:pointer}.btn.secondary{background:#263449}.btn:disabled{opacity:.5}.status{margin-top:12px;font-size:13px;color:#b45309}.hidden{display:none!important}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.nav button{background:#fff;color:#334155;border:1px solid #dce3ec}.nav button.active{background:#f97316;color:#fff;border-color:#f97316}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}.metric{font-size:25px;font-weight:800;margin-top:7px}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.tablewrap{overflow:auto;margin-top:14px}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:11px;border-bottom:1px solid #edf0f4;font-size:13px}th{color:#64748b;background:#f8fafc}.section{margin-top:16px}.section h2{font-size:18px;margin:0 0 12px}.empty{padding:20px;color:#64748b;text-align:center}.tag{display:inline-block;border-radius:20px;padding:3px 8px;background:#ecfdf5;color:#047857;font-size:12px}
 </style>
 </head>
 <body>
-<section class="panel" id="loginPanel">
-<div class="logo">O</div><div class="brand">Orange Communication</div>
-<div class="muted">Admin Login · ISP Billing Management</div>
+<div class="wrap">
+<section id="login" class="panel login">
+<div class="brand">🟠 Orange Communication</div><p class="muted">ISP Billing Management · Admin Login</p>
 <form id="loginForm">
-<label class="field">ইমেইল<input id="email" type="email" autocomplete="username" required placeholder="আপনার Admin ইমেইল"></label>
-<label class="field">পাসওয়ার্ড<input id="password" type="password" autocomplete="current-password" required placeholder="পাসওয়ার্ড"></label>
+<label class="field">Admin ইমেইল<input id="email" type="email" required autocomplete="username" placeholder="ইমেইল"></label>
+<label class="field">পাসওয়ার্ড<input id="password" type="password" required autocomplete="current-password" placeholder="পাসওয়ার্ড"></label>
 <button class="btn" id="loginBtn" type="submit">লগইন</button>
-</form>
-<div class="status" id="status" role="status"></div>
-<div class="notice" id="configNotice">Supabase সংযোগ এখনো কনফিগার করা হয়নি। Project URL ও Publishable (anon) Key বসানোর পর লগইন চালু হবে। Service role key কখনো এখানে বসাবেন না।</div>
+</form><div id="loginStatus" class="status" role="status"></div>
 </section>
-<section class="panel dashboard hidden" id="dashboardPanel">
-<div class="top"><div><div class="brand">Orange Communication</div><div class="muted">Admin Dashboard</div></div><button class="smallbtn" id="logoutBtn">লগআউট</button></div>
-<div class="stat"><strong id="welcome"></strong><p class="muted">আপনি সফলভাবে Admin হিসেবে লগইন করেছেন।</p></div>
-<div class="notice">ডাটাবেজের গ্রাহক, বিল ও পেমেন্ট ব্যবস্থাপনা পরবর্তী ধাপে যুক্ত হবে।</div>
+<main id="app" class="hidden">
+<header class="panel top"><div><div class="brand">🟠 Orange Communication</div><div class="muted">ISP Billing Management System</div></div><div><span id="userEmail" class="muted"></span> <button class="btn secondary" id="logout">লগআউট</button></div></header>
+<nav class="nav"><button class="btn active" data-tab="home">ড্যাশবোর্ড</button><button class="btn" data-tab="customers">গ্রাহক</button><button class="btn" data-tab="billing">বিল ও পেমেন্ট</button></nav>
+<section id="home" class="panel tab">
+<h2>সারসংক্ষেপ</h2><div class="grid">
+<div class="panel"><div class="muted">মোট গ্রাহক</div><div class="metric" id="totalCustomers">—</div></div>
+<div class="panel"><div class="muted">সক্রিয় গ্রাহক</div><div class="metric" id="activeCustomers">—</div></div>
+<div class="panel"><div class="muted">মোট বিল (রেকর্ড)</div><div class="metric" id="totalInvoices">—</div></div>
+<div class="panel"><div class="muted">মোট আদায়</div><div class="metric" id="totalPayments">—</div></div>
+</div><p class="muted">সর্বশেষ তথ্য দেখতে Refresh চাপুন। <button class="btn secondary" id="refresh">Refresh</button></p>
 </section>
+<section id="customers" class="panel tab hidden">
+<h2>নতুন গ্রাহক যোগ করুন</h2>
+<form id="customerForm"><div class="row">
+<label class="field">গ্রাহক আইডি / কোড<input id="custCode" required placeholder="যেমন OC-1001"></label>
+<label class="field">গ্রাহকের নাম<input id="custName" required placeholder="পূর্ণ নাম"></label>
+<label class="field">মোবাইল<input id="custPhone" placeholder="মোবাইল নম্বর"></label>
+<label class="field">মাসিক বিল (৳)<input id="custFee" type="number" min="0" step="0.01" required value="0"></label>
+<label class="field">বিল দেওয়ার তারিখ<input id="dueDay" type="number" min="1" max="31" value="10"></label>
+<label class="field">ঠিকানা<input id="custAddress" placeholder="গ্রাহকের ঠিকানা"></label>
+</div><button class="btn" id="addCustomer" type="submit">গ্রাহক সংরক্ষণ</button><span id="customerStatus" class="status"></span></form>
+<div class="section"><h2>গ্রাহক তালিকা</h2><div class="tablewrap"><table><thead><tr><th>কোড</th><th>নাম</th><th>মোবাইল</th><th>মাসিক বিল</th><th>স্ট্যাটাস</th></tr></thead><tbody id="customerRows"><tr><td colspan="5">লোড হচ্ছে...</td></tr></tbody></table></div></div>
+</section>
+<section id="billing" class="panel tab hidden"><h2>বিল ও পেমেন্ট</h2><p class="muted">এই অংশের ডেটাবেজ সংযোগ পরবর্তী ধাপে সম্পন্ন হবে। আপাতত গ্রাহক যোগ ও ড্যাশবোর্ড সারসংক্ষেপ চালু আছে।</p></section>
+</main>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// Supabase Dashboard > Project Settings > API থেকে Project URL ও Publishable (anon) Key বসান।
-const SUPABASE_URL = "https://kkktzplxalvgruvdyell.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_iiOCkdHe0I84U3MjrkTgMg_r8NrlXtB";
-const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_");
-const statusEl = document.getElementById("status");
-const form = document.getElementById("loginForm");
-const loginBtn = document.getElementById("loginBtn");
-let supabaseClient = null;
-if (configured && window.supabase) {
-  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  document.getElementById("configNotice").classList.add("hidden");
+const SUPABASE_URL="https://kkktzplxalvgruvdyell.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_iiOCkdHe0I84U3MjrkTgMg_r8NrlXtB";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const $=id=>document.getElementById(id);
+function msg(id,text){$(id).textContent=text}
+async function loadData(){
+ const [c,i,p]=await Promise.all([db.from("customers").select("id,customer_code,full_name,phone,monthly_fee,connection_status",{count:"exact"}),db.from("invoices").select("id",{count:"exact",head:true}),db.from("payments").select("amount")]);
+ if(c.error){msg("customerStatus",c.error.message);return}
+ $("totalCustomers").textContent=c.count??c.data.length;
+ $("activeCustomers").textContent=c.data.filter(x=>x.connection_status==="active").length;
+ $("totalInvoices").textContent=i.error?"—":(i.count??0);
+ $("totalPayments").textContent=p.error?"—":p.data.reduce((s,x)=>s+Number(x.amount||0),0).toLocaleString("en-BD",{maximumFractionDigits:2})+" ৳";
+ $("customerRows").innerHTML="";
+ if(!c.data.length){$("customerRows").innerHTML='<tr><td colspan="5" class="empty">এখনো কোনো গ্রাহক যোগ করা হয়নি।</td></tr>';return}
+ c.data.forEach(x=>{const tr=document.createElement("tr");[x.customer_code,x.full_name,x.phone||"—",Number(x.monthly_fee).toLocaleString()+" ৳",x.connection_status==="active"?"সক্রিয়":"নিষ্ক্রিয়"].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});$("customerRows").appendChild(tr)})
 }
-function showDashboard(email) {
-  document.getElementById("loginPanel").classList.add("hidden");
-  document.getElementById("dashboardPanel").classList.remove("hidden");
-  document.getElementById("welcome").textContent = email;
-}
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (!supabaseClient) {
-    statusEl.textContent = "Supabase সংযোগের তথ্য বসানো হয়নি। আগে Project URL ও Publishable (anon) Key যোগ করতে হবে।";
-    return;
-  }
-  loginBtn.disabled = true;
-  statusEl.textContent = "লগইন যাচাই হচ্ছে...";
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-  if (error) {
-    statusEl.textContent = "লগইন হয়নি: " + error.message;
-    loginBtn.disabled = false;
-    return;
-  }
-  const { data: profile, error: profileError } = await supabaseClient
-    .from("profiles").select("role").eq("id", data.user.id).single();
-  if (profileError || !profile || profile.role !== "admin") {
-    await supabaseClient.auth.signOut();
-    statusEl.textContent = "এই অ্যাকাউন্টে Admin অনুমতি নেই।";
-    loginBtn.disabled = false;
-    return;
-  }
-  showDashboard(data.user.email);
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();$("loginBtn").disabled=true;msg("loginStatus","লগইন যাচাই হচ্ছে...");
+ const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+ if(error){msg("loginStatus","লগইন হয়নি: "+error.message);$("loginBtn").disabled=false;return}
+ const {data:profile,error:pe}=await db.from("profiles").select("role").eq("id",data.user.id).maybeSingle();
+ if(pe||!profile||profile.role!=="admin"){await db.auth.signOut();msg("loginStatus","Admin অনুমতি পাওয়া যায়নি। profiles টেবিলে role=admin আছে কি না যাচাই করতে হবে।");$("loginBtn").disabled=false;return}
+ $("login").classList.add("hidden");$("app").classList.remove("hidden");$("userEmail").textContent=data.user.email;await loadData()
 });
-document.getElementById("logoutBtn").addEventListener("click", async () => {
-  if (supabaseClient) await supabaseClient.auth.signOut();
-  document.getElementById("dashboardPanel").classList.add("hidden");
-  document.getElementById("loginPanel").classList.remove("hidden");
-  form.reset();
-  loginBtn.disabled = false;
-  statusEl.textContent = "আপনি লগআউট করেছেন।";
+$("logout").addEventListener("click",async()=>{await db.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden");$("loginForm").reset();$("loginBtn").disabled=false;msg("loginStatus","")});
+$("customerForm").addEventListener("submit",async e=>{
+ e.preventDefault();$("addCustomer").disabled=true;msg("customerStatus","সংরক্ষণ হচ্ছে...");
+ const record={customer_code:$("custCode").value.trim(),full_name:$("custName").value.trim(),phone:$("custPhone").value.trim()||null,address:$("custAddress").value.trim()||null,monthly_fee:Number($("custFee").value),due_day:Number($("dueDay").value)||null};
+ const {error}=await db.from("customers").insert(record);
+ if(error){msg("customerStatus","সংরক্ষণ হয়নি: "+error.message)}else{$("customerForm").reset();$("custFee").value="0";$("dueDay").value="10";msg("customerStatus","গ্রাহক সফলভাবে সংরক্ষিত হয়েছে।");await loadData()}
+ $("addCustomer").disabled=false
 });
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(s=>s.classList.add("hidden"));$(b.dataset.tab).classList.remove("hidden");document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b))}));
+$("refresh").addEventListener("click",loadData);
 </script>
-</body>
-</html>
+</body></html>
