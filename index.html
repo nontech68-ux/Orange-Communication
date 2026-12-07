@@ -154,10 +154,24 @@ async function loadData(){
  }catch(e){msg("customerStatus","তথ্য লোড হয়নি: "+e.message)}
 }
 $("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();$("loginBtn").disabled=true;msg("loginStatus","লগইন যাচাই হচ্ছে...");
- const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
- if(error){msg("loginStatus","লগইন হয়নি: "+error.message);$("loginBtn").disabled=false;return}
- await enterAdmin(data.user);$("loginBtn").disabled=false
+ e.preventDefault();
+ $("loginBtn").disabled=true;
+ msg("loginStatus","লগইন যাচাই হচ্ছে...");
+ try{
+  if(!window.supabase||!db) throw new Error("Supabase সংযোগ তৈরি হয়নি। পেজ রিফ্রেশ করুন।");
+  const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+  if(error) throw error;
+  if(!data?.user) throw new Error("লগইন সফল হয়নি: ব্যবহারকারীর তথ্য পাওয়া যায়নি।");
+  const ok=await enterAdmin(data.user);
+  if(!ok) return;
+  msg("loginStatus","");
+ }catch(err){
+  msg("loginStatus","লগইন সমস্যা: "+(err?.message||String(err)));
+  $("login").classList.remove("hidden");
+  $("app").classList.add("hidden");
+ }finally{
+  $("loginBtn").disabled=false;
+ }
 });
 $("logout").addEventListener("click",async()=>{await db.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden");$("loginForm").reset();$("loginBtn").disabled=false;msg("loginStatus","")});
 $("customerForm").addEventListener("submit",async e=>{
