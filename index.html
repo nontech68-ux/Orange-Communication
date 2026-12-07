@@ -93,7 +93,7 @@ function renderCustomers(){
  $("printTitle").textContent="Orange Communication — "+(mode==="zone"?(zoneName||"জোনভিত্তিক"):"সার্বজনীন")+" গ্রাহক তালিকা";
  $("listCount").textContent="মোট "+rows.length+" জন গ্রাহক";
 }
-async function editCustomer(x){
+async async function editCustomer(x){
  const code=prompt("গ্রাহক কোড",x.customer_code);if(code===null)return;
  const name=prompt("গ্রাহকের নাম",x.full_name);if(name===null)return;
  const phone=prompt("মোবাইল নম্বর",x.phone||"");if(phone===null)return;
