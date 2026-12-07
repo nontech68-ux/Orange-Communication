@@ -27,6 +27,21 @@ create table if not exists public.customers (
   created_by uuid references public.profiles(id)
 );
 
+create table if not exists public.zones (
+  id uuid primary key default gen_random_uuid(),
+  name text not null unique,
+  created_at timestamptz not null default now()
+);
+
+insert into public.zones (name)
+values ('জোন ১'), ('জোন ২'), ('জোন ৩'), ('জোন ৪'), ('জোন ৫')
+on conflict (name) do nothing;
+
+alter table public.customers
+  add column if not exists zone_id uuid references public.zones(id);
+
+create index if not exists customers_zone_id_idx on public.customers(zone_id);
+
 create table if not exists public.invoices (
   id uuid primary key default gen_random_uuid(),
   invoice_no text unique not null,
@@ -97,7 +112,7 @@ create trigger on_auth_user_created
   for each row execute procedure public.handle_new_user();
 
 alter table public.profiles enable row level security;
-alter table public.customers enable row level security;
+alter table public.customers enable row level security;\nalter table public.zones enable row level security;
 alter table public.invoices enable row level security;
 alter table public.payments enable row level security;
 
@@ -121,6 +136,16 @@ create policy "Authenticated staff and admins can manage customers"
   on public.customers for all to authenticated
   using (exists (select 1 from public.profiles where id = auth.uid()))
   with check (exists (select 1 from public.profiles where id = auth.uid()));
+
+drop policy if exists "Authenticated users can read zones" on public.zones;
+create policy "Authenticated users can read zones"
+  on public.zones for select to authenticated
+  using (exists (select 1 from public.profiles where id = auth.uid()));
+
+drop policy if exists "Admins can manage zones" on public.zones;
+create policy "Admins can manage zones"
+  on public.zones for all to authenticated
+  using (public.is_admin()) with check (public.is_admin());
 
 drop policy if exists "Authenticated staff and admins can read invoices" on public.invoices;
 create policy "Authenticated staff and admins can read invoices"
@@ -146,5 +171,5 @@ create policy "Authenticated staff and admins can manage payments"
 
 grant usage on schema public to authenticated;
 grant select, insert, update, delete on
-  public.profiles, public.customers, public.invoices, public.payments
+  public.profiles, public.customers, public.zones, public.invoices, public.payments
   to authenticated;
