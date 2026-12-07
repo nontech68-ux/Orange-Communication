@@ -89,7 +89,7 @@ $("loginForm").addEventListener("submit",async e=>{
  if(error){msg("loginStatus","লগইন হয়নি: "+error.message);$("loginBtn").disabled=false;return}
  const {data:profile,error:pe}=await db.from("profiles").select("role").eq("id",data.user.id).maybeSingle();
  if(pe||!profile||profile.role!=="admin"){await db.auth.signOut();msg("loginStatus","Admin অনুমতি পাওয়া যায়নি। profiles টেবিলে role=admin আছে কি না যাচাই করতে হবে।");$("loginBtn").disabled=false;return}
- $("login").classList.add("hidden");$("app").classList.remove("hidden");$("userEmail").textContent=data.user.email;await loadData()
+ $("login").classList.add("hidden");$("app").classList.remove("hidden");$("userEmail").textContent=data.user.email;await loadZones();await loadData()
 });
 $("logout").addEventListener("click",async()=>{await db.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden");$("loginForm").reset();$("loginBtn").disabled=false;msg("loginStatus","")});
 $("customerForm").addEventListener("submit",async e=>{
