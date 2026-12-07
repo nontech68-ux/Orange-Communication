@@ -57,6 +57,27 @@
 </div>
 <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js" onerror="document.getElementById(\'login\').classList.remove(\'hidden\');document.getElementById(\'loginStatus\').textContent=\'লগইন লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে পেজ রিফ্রেশ করুন।\'"></script>
 <script>
+window.addEventListener("error",function(e){
+ const box=document.getElementById("loginStatus"),login=document.getElementById("login");
+ if(login)login.classList.remove("hidden");
+ if(box)box.textContent="সিস্টেমে JavaScript সমস্যা: "+(e.message||"অজানা ত্রুটি")+" (লাইন "+(e.lineno||"?")+")";
+});
+window.addEventListener("unhandledrejection",function(e){
+ const box=document.getElementById("loginStatus"),login=document.getElementById("login");
+ if(login)login.classList.remove("hidden");
+ if(box)box.textContent="সিস্টেমে সংযোগ সমস্যা: "+(e.reason?.message||String(e.reason||"অজানা ত্রুটি"));
+});
+document.addEventListener("submit",function(e){
+ if(e.target&&e.target.id==="loginForm"&&!window.__orangeLoginHandlerReady){
+  e.preventDefault();
+  const login=document.getElementById("login"),box=document.getElementById("loginStatus");
+  if(login)login.classList.remove("hidden");
+  if(box)box.textContent="লগইন স্ক্রিপ্ট চালু হয়নি। এই বার্তাটি আমাকে জানাও।";
+ }
+},true);
+</script>
+<script>
+window.__orangeLoginHandlerReady=false;
 const SUPABASE_URL="https://kkktzplxalvgruvdyell.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_iiOCkdHe0I84U3MjrkTgMg_r8NrlXtB";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
@@ -173,6 +194,7 @@ $("loginForm").addEventListener("submit",async e=>{
   $("loginBtn").disabled=false;
  }
 });
+window.__orangeLoginHandlerReady=true;
 $("logout").addEventListener("click",async()=>{await db.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden");$("loginForm").reset();$("loginBtn").disabled=false;msg("loginStatus","")});
 $("customerForm").addEventListener("submit",async e=>{
  e.preventDefault();$("addCustomer").disabled=true;msg("customerStatus","সংরক্ষণ হচ্ছে...");
