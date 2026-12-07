@@ -72,7 +72,8 @@ $("loginForm").addEventListener("submit",async e=>{
 $("logout").addEventListener("click",async()=>{await db.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden");$("loginForm").reset();$("loginBtn").disabled=false;msg("loginStatus","")});
 $("customerForm").addEventListener("submit",async e=>{
  e.preventDefault();$("addCustomer").disabled=true;msg("customerStatus","সংরক্ষণ হচ্ছে...");
- const record={customer_code:$("custCode").value.trim(),full_name:$("custName").value.trim(),phone:$("custPhone").value.trim()||null,address:$("custAddress").value.trim()||null,monthly_fee:Number($("custFee").value),due_day:Number($("dueDay").value)||null};
+ const customerCode=$("custCode").value.trim();
+ const record={customer_id:customerCode,customer_code:customerCode,full_name:$("custName").value.trim(),phone:$("custPhone").value.trim()||null,address:$("custAddress").value.trim()||null,monthly_fee:Number($("custFee").value),due_day:Number($("dueDay").value)||null,status:"active",connection_status:"active"};
  const {error}=await db.from("customers").insert(record);
  if(error){msg("customerStatus","সংরক্ষণ হয়নি: "+error.message)}else{$("customerForm").reset();$("custFee").value="0";$("dueDay").value="10";msg("customerStatus","গ্রাহক সফলভাবে সংরক্ষিত হয়েছে।");await loadData()}
  $("addCustomer").disabled=false
