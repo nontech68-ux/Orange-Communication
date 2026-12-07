@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="wrap">
-<section id="login" class="panel login">
+<section id="login" class="panel login hidden">
 <div class="brand">🟠 Orange Communication</div><p class="muted">ISP Billing Management · Admin Login</p>
 <form id="loginForm">
 <label class="field">Admin ইমেইল<input id="email" type="email" required autocomplete="username" placeholder="ইমেইল"></label>
@@ -113,10 +113,12 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()
 $("refresh").addEventListener("click",loadData);
 $("addZone").addEventListener("click",async()=>{const name=$("newZoneName").value.trim();if(!name){msg("zoneStatus","জোনের নাম লিখুন।");return}const {error}=await db.from("zones").insert({name});if(error)msg("zoneStatus","জোন যোগ হয়নি: "+error.message);else{$("newZoneName").value="";msg("zoneStatus","নতুন জোন যোগ হয়েছে।");await loadZones()}});
 $("listMode").addEventListener("change",renderCustomers);$("zoneFilter").addEventListener("change",renderCustomers);$("printList").addEventListener("click",()=>window.print());
+// Keep the login form hidden until the saved session check finishes.
 (async()=>{
  const {data:{session},error}=await db.auth.getSession();
- if(error){msg("loginStatus","সেশন যাচাই করা যায়নি: "+error.message);return}
+ if(error){$( "login" ).classList.remove("hidden");msg("loginStatus","সেশন যাচাই করা যায়নি: "+error.message);return}
  if(session?.user) await enterAdmin(session.user);
+ else $( "login" ).classList.remove("hidden");
 })();
 </script>
 </body></html>
