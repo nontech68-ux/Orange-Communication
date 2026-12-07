@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="wrap">
-<section id="login" class="panel login hidden">
+<section id="login" class="panel login">
 <div class="brand">🟠 Orange Communication</div><p class="muted">ISP Billing Management · Admin Login</p>
 <form id="loginForm">
 <label class="field">Admin ইমেইল<input id="email" type="email" required autocomplete="username" placeholder="ইমেইল"></label>
@@ -55,7 +55,7 @@
 </section>
 </main>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js" onerror="document.getElementById(\'login\').classList.remove(\'hidden\');document.getElementById(\'loginStatus\').textContent=\'লগইন লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে পেজ রিফ্রেশ করুন।\'"></script>
 <script>
 const SUPABASE_URL="https://kkktzplxalvgruvdyell.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_iiOCkdHe0I84U3MjrkTgMg_r8NrlXtB";
