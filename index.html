@@ -78,6 +78,17 @@ function renderCustomers(){
  $("printTitle").textContent="Orange Communication — "+(mode==="zone"?(zoneName||"জোনভিত্তিক"):"সার্বজনীন")+" গ্রাহক তালিকা";
  $("listCount").textContent="মোট "+rows.length+" জন গ্রাহক";
 }
+async function enterAdmin(user){
+ const {data:profile,error}=await db.from("profiles").select("role").eq("id",user.id).maybeSingle();
+ if(error||!profile||profile.role!=="admin"){
+  await db.auth.signOut();
+  $("app").classList.add("hidden");$("login").classList.remove("hidden");
+  msg("loginStatus","Admin অনুমতি পাওয়া যায়নি। profiles টেবিলে role=admin আছে কি না যাচাই করতে হবে।");
+  $("loginBtn").disabled=false;return false;
+ }
+ $("login").classList.add("hidden");$("app").classList.remove("hidden");
+ $("userEmail").textContent=user.email||"";await loadZones();await loadData();return true;
+}
 async function loadData(){
  try{const [customers,i,p]=await Promise.all([fetchAllCustomers(),db.from("invoices").select("id",{count:"exact",head:true}),db.from("payments").select("amount")]);customersCache=customers;
  $("totalCustomers").textContent=customers.length;$("activeCustomers").textContent=customers.filter(x=>x.connection_status==="active").length;$("totalInvoices").textContent=i.error?"—":(i.count??0);$("totalPayments").textContent=p.error?"—":p.data.reduce((s,x)=>s+Number(x.amount||0),0).toLocaleString("en-BD",{maximumFractionDigits:2})+" ৳";renderCustomers();
@@ -87,9 +98,7 @@ $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();$("loginBtn").disabled=true;msg("loginStatus","লগইন যাচাই হচ্ছে...");
  const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
  if(error){msg("loginStatus","লগইন হয়নি: "+error.message);$("loginBtn").disabled=false;return}
- const {data:profile,error:pe}=await db.from("profiles").select("role").eq("id",data.user.id).maybeSingle();
- if(pe||!profile||profile.role!=="admin"){await db.auth.signOut();msg("loginStatus","Admin অনুমতি পাওয়া যায়নি। profiles টেবিলে role=admin আছে কি না যাচাই করতে হবে।");$("loginBtn").disabled=false;return}
- $("login").classList.add("hidden");$("app").classList.remove("hidden");$("userEmail").textContent=data.user.email;await loadZones();await loadData()
+ await enterAdmin(data.user);$("loginBtn").disabled=false
 });
 $("logout").addEventListener("click",async()=>{await db.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden");$("loginForm").reset();$("loginBtn").disabled=false;msg("loginStatus","")});
 $("customerForm").addEventListener("submit",async e=>{
@@ -104,5 +113,10 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()
 $("refresh").addEventListener("click",loadData);
 $("addZone").addEventListener("click",async()=>{const name=$("newZoneName").value.trim();if(!name){msg("zoneStatus","জোনের নাম লিখুন।");return}const {error}=await db.from("zones").insert({name});if(error)msg("zoneStatus","জোন যোগ হয়নি: "+error.message);else{$("newZoneName").value="";msg("zoneStatus","নতুন জোন যোগ হয়েছে।");await loadZones()}});
 $("listMode").addEventListener("change",renderCustomers);$("zoneFilter").addEventListener("change",renderCustomers);$("printList").addEventListener("click",()=>window.print());
+(async()=>{
+ const {data:{session},error}=await db.auth.getSession();
+ if(error){msg("loginStatus","সেশন যাচাই করা যায়নি: "+error.message);return}
+ if(session?.user) await enterAdmin(session.user);
+})();
 </script>
 </body></html>
