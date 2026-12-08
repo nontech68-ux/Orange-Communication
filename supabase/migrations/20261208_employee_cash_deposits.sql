@@ -1,4 +1,24 @@
 -- Orange Communication: safe additive migration for employee collection handover
+
+-- Keep the payment-method list aligned with the collection screen (including Rocket).
+do $
+declare c record;
+begin
+  for c in
+    select conname
+    from pg_constraint
+    where conrelid = 'public.payments'::regclass
+      and contype = 'c'
+      and pg_get_constraintdef(oid) ilike '%payment_method%'
+  loop
+    execute format('alter table public.payments drop constraint %I', c.conname);
+  end loop;
+end $;
+
+alter table public.payments
+  add constraint payments_payment_method_allowed
+  check (payment_method in ('cash', 'bkash', 'nagad', 'rocket', 'bank', 'other'));
+
 -- Run this file once in Supabase SQL Editor. It does not alter or delete existing records.
 
 create table if not exists public.employee_cash_deposits (
