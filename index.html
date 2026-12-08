@@ -338,7 +338,8 @@ $("customerForm").addEventListener("submit",async e=>{
 });
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",async()=>{document.querySelectorAll(".tab").forEach(s=>s.classList.add("hidden"));$(b.dataset.tab).classList.remove("hidden");document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));if(b.dataset.tab==="customers")showCustomerChooser();if(b.dataset.tab==="billing")await loadBilling()}));
 
-function showCustomerChooser(){ $("customerChooser").classList.remove("hidden");$("customerFullView").classList.add("hidden");$("customerZoneView").classList.add("hidden"); }
+function restoreCustomerListBlock(){const block=$("zoneListBlock").firstElementChild;if(block&&block.id!=="zoneListBlock")$("customerListBlock").appendChild(block)}
+function showCustomerChooser(){restoreCustomerListBlock();$("customerChooser").classList.remove("hidden");$("customerFullView").classList.add("hidden");$("customerZoneView").classList.add("hidden"); }
 function showCustomerFull(){ $("customerChooser").classList.add("hidden");$("customerZoneView").classList.add("hidden");$("customerFullView").classList.remove("hidden");$("listMode").value="all";$("zoneFilter").value="";renderCustomers(); }
 function renderZoneCustomerCards(){
  const host=$("zoneCustomerCards");host.innerHTML="";
