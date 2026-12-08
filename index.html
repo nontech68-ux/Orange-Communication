@@ -20,7 +20,7 @@
 /* Customer list chooser and zone explorer */
 .customers-hub{padding:22px;background:#f8f9fc;border:0;box-shadow:none}.customer-hub-heading h2{font-size:23px;color:#202943;margin:7px 0 5px}.customer-hub-heading p{font-size:13px;color:#7b8498;margin:0}.customer-choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:22px 0 8px}.customer-choice{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:1px solid #e8ebf2;border-radius:16px;padding:20px;min-height:115px;cursor:pointer;color:#202943;box-shadow:0 5px 18px #17203308;transition:.18s}.customer-choice:hover{border-color:#f3a16c;transform:translateY(-2px);box-shadow:0 9px 22px #17203310}.customer-choice-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:25px;flex:none}.all-choice{background:#fff1e8;color:#e86b27}.zone-choice{background:#eaf2ff;color:#3474d4}.customer-choice b,.customer-choice small{display:block}.customer-choice b{font-size:15px}.customer-choice small{font-size:11px;color:#8992a4;line-height:1.6;margin-top:5px}.customer-choice-arrow{margin-left:auto;color:#9aa3b3;font-size:22px}.customer-view-top{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-bottom:17px}.customer-view-top h2{font-size:20px;color:#202943;margin:0}.customer-back{border:1px solid #e1e6ef;border-radius:9px;background:#fff;color:#46516a;padding:8px 12px;font-size:12px;font-weight:750;cursor:pointer}.zone-customer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}.zone-customer-card{display:flex;align-items:center;gap:12px;text-align:left;padding:16px;border:1px solid #e7ebf2;border-radius:14px;background:#fff;color:#202943;cursor:pointer;min-height:82px}.zone-customer-card:hover{border-color:#9bbcf4;background:#f8fbff}.zone-card-icon{width:40px;height:40px;border-radius:12px;background:#eaf2ff;color:#3474d4;display:grid;place-items:center;font-size:19px;font-weight:800;flex:none}.zone-card-name{font-size:14px;font-weight:800}.zone-card-count{font-size:11px;color:#8791a4;margin-top:3px}.zone-card-arrow{margin-left:auto;color:#a0a8b6}.customerListBlock{margin-top:15px}
 @media(max-width:620px){.customers-hub{padding:15px}.customer-choice-grid{grid-template-columns:1fr;gap:10px;margin-top:17px}.customer-choice{padding:15px;min-height:95px}.zone-customer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.zone-customer-card{padding:12px;gap:8px}.zone-card-icon{width:34px;height:34px}.zone-card-name{font-size:12px}}
-</style>
+.customer-nav-wrap{position:relative}.customer-dropdown{position:absolute;top:calc(100% + 7px);left:0;z-index:30;min-width:225px;padding:6px;background:#fff;border:1px solid #e3e8f0;border-radius:11px;box-shadow:0 12px 28px #17203320}.customer-dropdown button{display:block;width:100%;padding:11px 12px;border:0;border-radius:7px;background:#fff;color:#263449;text-align:left;font-size:13px;cursor:pointer}.customer-dropdown button:hover{background:#fff4eb;color:#d65b16}.customer-dropdown.hidden{display:none!important}</style>
 </head>
 <body>
 <div class="wrap">
@@ -34,7 +34,7 @@
 </section>
 <main id="app" class="hidden">
 <header class="panel top"><div><div class="brand">🟠 Orange Communication</div><div class="muted">ISP Billing Management System</div></div><div class="muted">ISP Billing</div></header>
-<nav class="nav"><button class="btn active" data-tab="home">ড্যাশবোর্ড</button><button class="btn" data-tab="customers">গ্রাহক</button><button class="btn" data-tab="billing">বিল ও পেমেন্ট</button><button class="btn" data-tab="settings">⚙ সেটিংস</button></nav>
+<nav class="nav"><button class="btn active" data-tab="home">ড্যাশবোর্ড</button><div class="customer-nav-wrap"><button class="btn" id="customersTabButton" type="button" aria-expanded="false">গ্রাহক ▾</button><div id="customerDropdown" class="customer-dropdown hidden"><button type="button" data-customer-view="all">পূর্ণাঙ্গ গ্রাহক তালিকা</button><button type="button" data-customer-view="zone">জোন ভিত্তিক গ্রাহক তালিকা</button></div></div><button class="btn" data-tab="billing">বিল ও পেমেন্ট</button><button class="btn" data-tab="settings">⚙ সেটিংস</button></nav>
 <section id="home" class="panel tab dashboard-page">
 <div class="dashboard-welcome">
  <div class="dashboard-welcome-copy"><div class="dashboard-eyebrow">ORANGE COMMUNICATION · ADMIN PANEL</div><h1>স্বাগতম!</h1><p>আপনার ইন্টারনেট সেবার ব্যবসা পরিচালনা করুন সহজে, এক জায়গা থেকে।</p><span class="dashboard-live"><i></i> সিস্টেম প্রস্তুত</span></div>
@@ -56,7 +56,7 @@
 </div>
 </section>
 <section id="customers" class="panel tab hidden customers-hub">
-<div id="customerChooser" class="customer-chooser">
+<div id="customerChooser" class="customer-chooser hidden">
  <div class="customer-hub-heading"><span class="dashboard-kicker">CUSTOMER MANAGEMENT</span><h2>গ্রাহক ব্যবস্থাপনা</h2><p>আপনার প্রয়োজন অনুযায়ী গ্রাহক তালিকা নির্বাচন করুন</p></div>
  <div class="customer-choice-grid">
   <button class="customer-choice" id="openAllCustomers" type="button"><span class="customer-choice-icon all-choice">☷</span><span><b>পূর্ণাঙ্গ গ্রাহক তালিকা</b><small>সব জোনের সকল গ্রাহক একসাথে দেখুন ও পরিচালনা করুন</small></span><span class="customer-choice-arrow">→</span></button>
@@ -64,7 +64,7 @@
  </div>
 </div>
 <div id="customerFullView" class="hidden">
- <div class="customer-view-top"><button class="customer-back" id="customerHomeBack" type="button">← গ্রাহক অপশন</button><h2>পূর্ণাঙ্গ গ্রাহক তালিকা</h2></div>
+ <div class="customer-view-top"><h2>পূর্ণাঙ্গ গ্রাহক তালিকা</h2></div>
  <h2>নতুন গ্রাহক যোগ করুন</h2>
 <form id="customerForm"><div class="row">
 <label class="field">গ্রাহক আইডি / কোড<input id="custCode" required placeholder="যেমন OC-1001"></label>
@@ -79,7 +79,7 @@
  <div id="customerListBlock"><div class="section"><h2>গ্রাহক তালিকা</h2><div class="toolbar list-controls"><label class="field">খুঁজুন<input id="customerSearch" placeholder="কোড, নাম বা মোবাইল"></label><label class="field">তালিকার ধরন<select id="listMode"><option value="all">সার্বজনীন তালিকা (সব গ্রাহক)</option><option value="zone">জোনভিত্তিক তালিকা</option></select></label><label class="field" id="zoneFilterWrap">জোন নির্বাচন<select id="zoneFilter"><option value="">সব জোন</option></select></label><button class="btn" id="printList" type="button">PDF / প্রিন্ট</button></div><div class="print-title" id="printTitle">Orange Communication — গ্রাহক তালিকা</div><div class="tablewrap"><table><thead><tr><th>কোড</th><th>নাম</th><th>মোবাইল</th><th>ঠিকানা</th><th>মাসিক বিল</th><th>জোন</th><th>স্ট্যাটাস</th></tr></thead><tbody id="customerRows"><tr><td colspan="7">লোড হচ্ছে...</td></tr></tbody></table></div><div id="listCount" class="muted"></div></div></div>
 </div>
 <div id="customerZoneView" class="hidden">
- <div class="customer-view-top"><button class="customer-back" id="zoneHomeBack" type="button">← গ্রাহক অপশন</button><h2>জোন ভিত্তিক গ্রাহক তালিকা</h2></div>
+ <div class="customer-view-top"><h2>জোন ভিত্তিক গ্রাহক তালিকা</h2></div>
  <p class="muted">নিচের যেকোনো জোন নির্বাচন করলে সেই জোনের গ্রাহকদের তালিকা দেখা যাবে।</p>
  <div id="zoneCustomerCards" class="zone-customer-grid"><div class="empty">জোন লোড হচ্ছে...</div></div>
  <div id="zoneCustomerList" class="hidden">
@@ -336,10 +336,37 @@ $("customerForm").addEventListener("submit",async e=>{
  if(error){msg("customerStatus","সংরক্ষণ হয়নি: "+error.message)}else{$("customerForm").reset();$("custFee").value="0";$("dueDay").value="10";msg("customerStatus","গ্রাহক সফলভাবে সংরক্ষিত হয়েছে।");await loadData()}
  $("addCustomer").disabled=false
 });
-document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",async()=>{document.querySelectorAll(".tab").forEach(s=>s.classList.add("hidden"));$(b.dataset.tab).classList.remove("hidden");document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));if(b.dataset.tab==="customers")showCustomerChooser();if(b.dataset.tab==="billing")await loadBilling()}));
+function openCustomerSection(mode){
+ document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));
+ $("customers").classList.remove("hidden");
+ document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab==="customers"));
+ $("customerChooser").classList.add("hidden");
+ if(mode==="zone"){
+  $("customerFullView").classList.add("hidden");$("customerZoneView").classList.remove("hidden");
+  $("zoneCustomerCards").classList.remove("hidden");$("zoneCustomerList").classList.add("hidden");renderZoneCustomerCards();
+ }else{
+  $("customerZoneView").classList.add("hidden");$("customerFullView").classList.remove("hidden");
+  $("listMode").value="all";$("zoneFilter").value="";renderCustomers();
+ }
+ $("customerDropdown").classList.add("hidden");$("customersTabButton").setAttribute("aria-expanded","false");
+}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",async()=>{
+ if(b.dataset.tab==="customers"){openCustomerSection("all");return}
+ document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));$(b.dataset.tab).classList.remove("hidden");
+ document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
+ $("customerDropdown").classList.add("hidden");$("customersTabButton").setAttribute("aria-expanded","false");
+ if(b.dataset.tab==="billing")await loadBilling();
+}));
+$("customersTabButton").addEventListener("click",()=>{
+ const menu=$("customerDropdown"),opening=menu.classList.contains("hidden");
+ menu.classList.toggle("hidden",!opening);$("customersTabButton").setAttribute("aria-expanded",String(opening));
+});
+document.querySelectorAll("[data-customer-view]").forEach(b=>b.addEventListener("click",()=>openCustomerSection(b.dataset.customerView)));
+document.addEventListener("click",e=>{if(!e.target.closest(".customer-nav-wrap")){$("customerDropdown").classList.add("hidden");$("customersTabButton").setAttribute("aria-expanded","false")}});
+
 
 function restoreCustomerListBlock(){const block=$("zoneListBlock").firstElementChild;if(block&&block.id!=="zoneListBlock")$("customerListBlock").appendChild(block)}
-function showCustomerChooser(){restoreCustomerListBlock();$("customerChooser").classList.remove("hidden");$("customerFullView").classList.add("hidden");$("customerZoneView").classList.add("hidden"); }
+function showCustomerChooser(){restoreCustomerListBlock();$("customerChooser").classList.add("hidden");$("customerFullView").classList.remove("hidden");$("customerZoneView").classList.add("hidden"); }
 function showCustomerFull(){ $("customerChooser").classList.add("hidden");$("customerZoneView").classList.add("hidden");$("customerFullView").classList.remove("hidden");$("listMode").value="all";$("zoneFilter").value="";renderCustomers(); }
 function renderZoneCustomerCards(){
  const host=$("zoneCustomerCards");host.innerHTML="";
