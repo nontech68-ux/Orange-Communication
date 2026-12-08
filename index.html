@@ -83,8 +83,14 @@
  </div>
 </div>
 <div id="customerFullView" class="hidden">
- <div class="customer-view-top"><h2>পূর্ণাঙ্গ গ্রাহক তালিকা</h2></div>
- <h2>নতুন গ্রাহক যোগ করুন</h2>
+ <div id="customerDirectoryView">
+  <div class="customer-view-top"><h2>পূর্ণাঙ্গ গ্রাহক তালিকা</h2><button class="btn" id="openCustomerRegistration" type="button">＋ নতুন গ্রাহক নিবন্ধন</button></div>
+  <div id="customerListBlock"><div class="section"><h2>গ্রাহক তালিকা</h2><div class="toolbar list-controls"><label class="field">খুঁজুন<input id="customerSearch" placeholder="কোড, নাম বা মোবাইল"></label><label class="field">তালিকার ধরন<select id="listMode"><option value="all">সার্বজনীন তালিকা (সব গ্রাহক)</option><option value="zone">জোনভিত্তিক তালিকা</option></select></label><label class="field" id="zoneFilterWrap">জোন নির্বাচন<select id="zoneFilter"><option value="">সব জোন</option></select></label><button class="btn" id="printList" type="button">PDF / প্রিন্ট</button></div><div class="print-title" id="printTitle">Orange Communication — গ্রাহক তালিকা</div><div id="customerCards" class="customer-card-grid"><div class="empty">গ্রাহক তালিকা লোড হচ্ছে...</div></div><div id="listCount" class="muted"></div></div></div>
+
+ </div>
+ <div id="customerRegistrationView" class="hidden">
+  <div class="customer-view-top"><button class="btn secondary" id="backToCustomerDirectory" type="button">← গ্রাহক তালিকায় ফিরুন</button><h2>নতুন গ্রাহক নিবন্ধন</h2></div>
+  <div class="section"><h2>নতুন গ্রাহক যোগ করুন</h2>
 <form id="customerForm"><div class="row">
 <label class="field">গ্রাহক আইডি / কোড<input id="custCode" required placeholder="যেমন OC-1001"></label>
 <label class="field">গ্রাহকের নাম<input id="custName" required placeholder="পূর্ণ নাম"></label>
@@ -92,10 +98,9 @@
 <label class="field">মাসিক বিল (৳)<input id="custFee" type="number" min="0" step="0.01" required value="0"></label>
 <label class="field">বিল দেওয়ার তারিখ<input id="dueDay" type="number" min="1" max="31" value="10"></label>
 <label class="field">ঠিকানা<input id="custAddress" placeholder="গ্রাহকের ঠিকানা"></label><label class="field">জোন নির্বাচন <select id="custZone" required><option value="">জোন নির্বাচন করুন</option></select></label>
-</div><button class="btn" id="addCustomer" type="submit">গ্রাহক সংরক্ষণ</button><span id="customerStatus" class="status"></span></form>
-<div class="section zone-admin no-print"><h2>জোন ব্যবস্থাপনা</h2><div class="toolbar"><label class="field">নতুন জোনের নাম<input id="newZoneName" placeholder="যেমন: জোন ৬"></label><button class="btn" id="addZone" type="button">জোন যোগ করুন</button></div><div id="zoneList" class="zone-list"></div><div id="zoneStatus" class="status"></div></div>
-
- <div id="customerListBlock"><div class="section"><h2>গ্রাহক তালিকা</h2><div class="toolbar list-controls"><label class="field">খুঁজুন<input id="customerSearch" placeholder="কোড, নাম বা মোবাইল"></label><label class="field">তালিকার ধরন<select id="listMode"><option value="all">সার্বজনীন তালিকা (সব গ্রাহক)</option><option value="zone">জোনভিত্তিক তালিকা</option></select></label><label class="field" id="zoneFilterWrap">জোন নির্বাচন<select id="zoneFilter"><option value="">সব জোন</option></select></label><button class="btn" id="printList" type="button">PDF / প্রিন্ট</button></div><div class="print-title" id="printTitle">Orange Communication — গ্রাহক তালিকা</div><div id="customerCards" class="customer-card-grid"><div class="empty">গ্রাহক তালিকা লোড হচ্ছে...</div></div><div id="listCount" class="muted"></div></div></div>
+</div><button class="btn" id="addCustomer" type="submit">গ্রাহক সংরক্ষণ</button><span id="customerStatus" class="status"></span></form></div>
+  <div class="section zone-admin no-print"><h2>জোন ব্যবস্থাপনা</h2><div class="toolbar"><label class="field">নতুন জোনের নাম<input id="newZoneName" placeholder="যেমন: জোন ৬"></label><button class="btn" id="addZone" type="button">জোন যোগ করুন</button></div><div id="zoneList" class="zone-list"></div><div id="zoneStatus" class="status"></div></div>
+ </div>
 </div>
 <div id="customerZoneView" class="hidden">
  <div class="customer-view-top"><h2>জোন ভিত্তিক গ্রাহক তালিকা</h2></div>
@@ -388,7 +393,7 @@ document.addEventListener("click",e=>{if(!e.target.closest(".customer-nav-wrap")
 
 function restoreCustomerListBlock(){const block=$("zoneListBlock").firstElementChild;if(block&&block.id!=="zoneListBlock")$("customerListBlock").appendChild(block)}
 function showCustomerChooser(){restoreCustomerListBlock();$("customerChooser").classList.add("hidden");$("customerFullView").classList.remove("hidden");$("customerZoneView").classList.add("hidden"); }
-function showCustomerFull(){ $("customerChooser").classList.add("hidden");$("customerZoneView").classList.add("hidden");$("customerFullView").classList.remove("hidden");$("listMode").value="all";$("zoneFilter").value="";renderCustomers(); }
+function showCustomerFull(){ $("customerChooser").classList.add("hidden");$("customerZoneView").classList.add("hidden");$("customerFullView").classList.remove("hidden");$("customerDirectoryView").classList.remove("hidden");$("customerRegistrationView").classList.add("hidden");$("listMode").value="all";$("zoneFilter").value="";renderCustomers(); }
 function renderZoneCustomerCards(){
  const host=$("zoneCustomerCards");host.innerHTML="";
  if(!zones.length){host.innerHTML='<div class="empty">এখনো কোনো জোন তৈরি করা হয়নি।</div>';return}
@@ -409,6 +414,8 @@ function returnToZoneCards(){
  $("zoneCustomerList").classList.add("hidden");$("zoneCustomerCards").classList.remove("hidden");
  $("customerListBlock").appendChild($("zoneListBlock").firstElementChild);
 }
+$("openCustomerRegistration").addEventListener("click",()=>{$("customerDirectoryView").classList.add("hidden");$("customerRegistrationView").classList.remove("hidden");$("custCode").focus()});
+$("backToCustomerDirectory").addEventListener("click",()=>{$("customerRegistrationView").classList.add("hidden");$("customerDirectoryView").classList.remove("hidden");renderCustomers()});
 $("openAllCustomers").addEventListener("click",showCustomerFull);
 $("openZoneCustomers").addEventListener("click",()=>{$("customerChooser").classList.add("hidden");$("customerFullView").classList.add("hidden");$("customerZoneView").classList.remove("hidden");$("zoneCustomerCards").classList.remove("hidden");$("zoneCustomerList").classList.add("hidden");renderZoneCustomerCards()});
 // Obsolete customerHomeBack listener removed; dropdown navigation has no such element.
