@@ -20,7 +20,26 @@
 /* Customer list chooser and zone explorer */
 .customers-hub{padding:22px;background:#f8f9fc;border:0;box-shadow:none}.customer-hub-heading h2{font-size:23px;color:#202943;margin:7px 0 5px}.customer-hub-heading p{font-size:13px;color:#7b8498;margin:0}.customer-choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:22px 0 8px}.customer-choice{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:1px solid #e8ebf2;border-radius:16px;padding:20px;min-height:115px;cursor:pointer;color:#202943;box-shadow:0 5px 18px #17203308;transition:.18s}.customer-choice:hover{border-color:#f3a16c;transform:translateY(-2px);box-shadow:0 9px 22px #17203310}.customer-choice-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:25px;flex:none}.all-choice{background:#fff1e8;color:#e86b27}.zone-choice{background:#eaf2ff;color:#3474d4}.customer-choice b,.customer-choice small{display:block}.customer-choice b{font-size:15px}.customer-choice small{font-size:11px;color:#8992a4;line-height:1.6;margin-top:5px}.customer-choice-arrow{margin-left:auto;color:#9aa3b3;font-size:22px}.customer-view-top{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-bottom:17px}.customer-view-top h2{font-size:20px;color:#202943;margin:0}.customer-back{border:1px solid #e1e6ef;border-radius:9px;background:#fff;color:#46516a;padding:8px 12px;font-size:12px;font-weight:750;cursor:pointer}.zone-customer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}.zone-customer-card{display:flex;align-items:center;gap:12px;text-align:left;padding:16px;border:1px solid #e7ebf2;border-radius:14px;background:#fff;color:#202943;cursor:pointer;min-height:82px}.zone-customer-card:hover{border-color:#9bbcf4;background:#f8fbff}.zone-card-icon{width:40px;height:40px;border-radius:12px;background:#eaf2ff;color:#3474d4;display:grid;place-items:center;font-size:19px;font-weight:800;flex:none}.zone-card-name{font-size:14px;font-weight:800}.zone-card-count{font-size:11px;color:#8791a4;margin-top:3px}.zone-card-arrow{margin-left:auto;color:#a0a8b6}.customerListBlock{margin-top:15px}
 @media(max-width:620px){.customers-hub{padding:15px}.customer-choice-grid{grid-template-columns:1fr;gap:10px;margin-top:17px}.customer-choice{padding:15px;min-height:95px}.zone-customer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.zone-customer-card{padding:12px;gap:8px}.zone-card-icon{width:34px;height:34px}.zone-card-name{font-size:12px}}
-.customer-nav-wrap{position:relative}.customer-dropdown{position:absolute;top:calc(100% + 7px);left:0;z-index:30;min-width:225px;padding:6px;background:#fff;border:1px solid #e3e8f0;border-radius:11px;box-shadow:0 12px 28px #17203320}.customer-dropdown button{display:block;width:100%;padding:11px 12px;border:0;border-radius:7px;background:#fff;color:#263449;text-align:left;font-size:13px;cursor:pointer}.customer-dropdown button:hover{background:#fff4eb;color:#d65b16}.customer-dropdown.hidden{display:none!important}</style>
+.customer-nav-wrap{position:relative}.customer-dropdown{position:absolute;top:calc(100% + 7px);left:0;z-index:30;min-width:225px;padding:6px;background:#fff;border:1px solid #e3e8f0;border-radius:11px;box-shadow:0 12px 28px #17203320}.customer-dropdown button{display:block;width:100%;padding:11px 12px;border:0;border-radius:7px;background:#fff;color:#263449;text-align:left;font-size:13px;cursor:pointer}.customer-dropdown button:hover{background:#fff4eb;color:#d65b16}.customer-dropdown.hidden{display:none!important}
+/* Modern customer directory cards */
+.customer-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:14px;margin:18px 0}
+.customer-card{position:relative;display:flex;flex-direction:column;gap:13px;width:100%;padding:18px;text-align:left;background:linear-gradient(145deg,#fff 0%,#fbfcff 100%);border:1px solid #e6ebf2;border-radius:16px;box-shadow:0 5px 18px #182b4510;color:#243247;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.customer-card:hover{transform:translateY(-2px);border-color:#f2b17d;box-shadow:0 10px 24px #182b4518}
+.customer-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.customer-card-code{font-size:11px;font-weight:800;letter-spacing:.5px;color:#d76520;background:#fff1e7;padding:6px 9px;border-radius:8px}
+.customer-card-status{font-size:11px;font-weight:700;padding:6px 9px;border-radius:20px;background:#e9f8ef;color:#18834b}
+.customer-card-status.inactive{background:#fff0f0;color:#c04444}
+.customer-card-name{font-size:17px;font-weight:800;line-height:1.35;color:#1d2b40;overflow-wrap:anywhere}
+.customer-card-info{display:grid;gap:9px}
+.customer-card-info-row{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#647187;line-height:1.45;overflow-wrap:anywhere}
+.customer-card-info-row b{color:#344258;font-weight:650}
+.customer-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid #edf0f5}
+.customer-card-fee{font-size:17px;font-weight:800;color:#d65f1d}
+.customer-card-zone{font-size:11px;font-weight:700;color:#58677d;background:#f0f3f8;border-radius:7px;padding:6px 9px}
+.customer-card-arrow{position:absolute;right:17px;bottom:17px;color:#d76520;font-size:18px}
+@media(max-width:620px){.customer-card-grid{grid-template-columns:1fr;gap:11px;margin-top:13px}.customer-card{padding:15px;border-radius:14px}.customer-card-name{font-size:16px}}
+@media print{.customer-card-grid{grid-template-columns:repeat(2,1fr)}.customer-card{break-inside:avoid;box-shadow:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -76,7 +95,7 @@
 </div><button class="btn" id="addCustomer" type="submit">গ্রাহক সংরক্ষণ</button><span id="customerStatus" class="status"></span></form>
 <div class="section zone-admin no-print"><h2>জোন ব্যবস্থাপনা</h2><div class="toolbar"><label class="field">নতুন জোনের নাম<input id="newZoneName" placeholder="যেমন: জোন ৬"></label><button class="btn" id="addZone" type="button">জোন যোগ করুন</button></div><div id="zoneList" class="zone-list"></div><div id="zoneStatus" class="status"></div></div>
 
- <div id="customerListBlock"><div class="section"><h2>গ্রাহক তালিকা</h2><div class="toolbar list-controls"><label class="field">খুঁজুন<input id="customerSearch" placeholder="কোড, নাম বা মোবাইল"></label><label class="field">তালিকার ধরন<select id="listMode"><option value="all">সার্বজনীন তালিকা (সব গ্রাহক)</option><option value="zone">জোনভিত্তিক তালিকা</option></select></label><label class="field" id="zoneFilterWrap">জোন নির্বাচন<select id="zoneFilter"><option value="">সব জোন</option></select></label><button class="btn" id="printList" type="button">PDF / প্রিন্ট</button></div><div class="print-title" id="printTitle">Orange Communication — গ্রাহক তালিকা</div><div class="tablewrap"><table><thead><tr><th>কোড</th><th>নাম</th><th>মোবাইল</th><th>ঠিকানা</th><th>মাসিক বিল</th><th>জোন</th><th>স্ট্যাটাস</th></tr></thead><tbody id="customerRows"><tr><td colspan="7">লোড হচ্ছে...</td></tr></tbody></table></div><div id="listCount" class="muted"></div></div></div>
+ <div id="customerListBlock"><div class="section"><h2>গ্রাহক তালিকা</h2><div class="toolbar list-controls"><label class="field">খুঁজুন<input id="customerSearch" placeholder="কোড, নাম বা মোবাইল"></label><label class="field">তালিকার ধরন<select id="listMode"><option value="all">সার্বজনীন তালিকা (সব গ্রাহক)</option><option value="zone">জোনভিত্তিক তালিকা</option></select></label><label class="field" id="zoneFilterWrap">জোন নির্বাচন<select id="zoneFilter"><option value="">সব জোন</option></select></label><button class="btn" id="printList" type="button">PDF / প্রিন্ট</button></div><div class="print-title" id="printTitle">Orange Communication — গ্রাহক তালিকা</div><div id="customerCards" class="customer-card-grid"><div class="empty">গ্রাহক তালিকা লোড হচ্ছে...</div></div><div id="listCount" class="muted"></div></div></div>
 </div>
 <div id="customerZoneView" class="hidden">
  <div class="customer-view-top"><h2>জোন ভিত্তিক গ্রাহক তালিকা</h2></div>
@@ -189,17 +208,19 @@ function renderCustomers(){
  let rows=customersCache;
  if(mode==="zone")rows=rows.filter(x=>x.zone_id===zoneId);
  const q=($("customerSearch")?.value||"").trim().toLowerCase();
- if(q)rows=rows.filter(x=>[x.customer_code,x.full_name,x.phone||""].some(v=>String(v).toLowerCase().includes(q)));
- $("customerRows").innerHTML="";
- if(!rows.length){$("customerRows").innerHTML='<tr><td colspan="7" class="empty">এই তালিকায় কোনো গ্রাহক পাওয়া যায়নি।</td></tr>'}
+ if(q)rows=rows.filter(x=>[x.customer_code,x.full_name,x.phone||"",x.address||""].some(v=>String(v).toLowerCase().includes(q)));
+ const host=$("customerCards");host.innerHTML="";
+ if(!rows.length){host.innerHTML='<div class="empty">এই তালিকায় কোনো গ্রাহক পাওয়া যায়নি।</div>'}
  rows.forEach(x=>{
-  const tr=document.createElement("tr");
-  const codeTd=document.createElement("td"),codeBtn=document.createElement("button");codeBtn.type="button";codeBtn.className="linkbtn";codeBtn.textContent=x.customer_code;codeBtn.addEventListener("click",()=>openCustomerDetail(x.id));codeTd.appendChild(codeBtn);tr.appendChild(codeTd);
-  const nameTd=document.createElement("td"),nameBtn=document.createElement("button");nameBtn.type="button";nameBtn.className="linkbtn";nameBtn.textContent=x.full_name;nameBtn.addEventListener("click",()=>openCustomerDetail(x.id));nameTd.appendChild(nameBtn);tr.appendChild(nameTd);
-  [x.phone||"—",x.address||"—",Number(x.monthly_fee).toLocaleString()+" ৳"].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});
-  const zoneTd=document.createElement("td");zoneTd.textContent=zones.find(z=>z.id===x.zone_id)?.name||"জোন নির্ধারিত নয়";tr.appendChild(zoneTd);
-  const statusTd=document.createElement("td");statusTd.textContent=x.connection_status==="active"?"সক্রিয়":"নিষ্ক্রিয়";tr.appendChild(statusTd);
-  $("customerRows").appendChild(tr)
+  const zoneName=zones.find(z=>z.id===x.zone_id)?.name||"জোন নির্ধারিত নয়";
+  const active=x.connection_status==="active";
+  const card=document.createElement("button");card.type="button";card.className="customer-card";
+  card.setAttribute("aria-label",x.full_name+" — বিস্তারিত");
+  card.innerHTML='<span class="customer-card-head"><span class="customer-card-code">'+escapeHtml(x.customer_code||"কোড নেই")+'</span><span class="customer-card-status '+(active?'':'inactive')+'">'+(active?'সক্রিয়':'নিষ্ক্রিয়')+'</span></span>'+
+   '<span class="customer-card-name">'+escapeHtml(x.full_name||"নাম নেই")+'</span>'+
+   '<span class="customer-card-info"><span class="customer-card-info-row">☎ <b>'+escapeHtml(x.phone||"মোবাইল নম্বর নেই")+'</b></span><span class="customer-card-info-row">⌖ '+escapeHtml(x.address||"ঠিকানা দেওয়া নেই")+'</span></span>'+
+   '<span class="customer-card-foot"><span class="customer-card-fee">৳ '+Number(x.monthly_fee||0).toLocaleString("en-BD")+' <small>/ মাস</small></span><span class="customer-card-zone">'+escapeHtml(zoneName)+'</span></span><span class="customer-card-arrow">↗</span>';
+  card.addEventListener("click",()=>openCustomerDetail(x.id));host.appendChild(card);
  });
  const zoneName=zones.find(z=>z.id===zoneId)?.name;
  $("printTitle").textContent="Orange Communication — "+(mode==="zone"?(zoneName||"জোনভিত্তিক"):"সার্বজনীন")+" গ্রাহক তালিকা";
