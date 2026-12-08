@@ -160,8 +160,9 @@ async function editCustomer(x){
  const fee=prompt("মাসিক বিল (৳)",x.monthly_fee);if(fee===null)return;
  const address=prompt("ঠিকানা",x.address||"");if(address===null)return;
  const due=prompt("বিল দেওয়ার তারিখ (১-৩১)",x.due_day||10);if(due===null)return;
- const {error}=await db.from("customers").update({customer_code:code.trim(),customer_id:code.trim(),full_name:name.trim(),phone:phone.trim()||null,monthly_fee:Number(fee),address:address.trim()||null,due_day:Number(due)||null}).eq("id",x.id);
- if(error)alert("আপডেট হয়নি: "+error.message);else{alert("গ্রাহকের তথ্য আপডেট হয়েছে।");await loadData()}
+ const zoneOptions=zones.map((z,i)=>(i+1)+". "+z.name).join("\n");const currentZone=Math.max(0,zones.findIndex(z=>z.id===x.zone_id))+1;const zoneChoice=prompt("জোন নির্বাচন করুন (নম্বর লিখুন):\n"+zoneOptions,currentZone);if(zoneChoice===null)return;const selectedZone=zones[Number(zoneChoice)-1];if(!selectedZone){alert("সঠিক জোন নম্বর দিন।");return}
+ const {error}=await db.from("customers").update({customer_code:code.trim(),customer_id:code.trim(),full_name:name.trim(),phone:phone.trim()||null,monthly_fee:Number(fee),address:address.trim()||null,due_day:Number(due)||null,zone_id:selectedZone.id}).eq("id",x.id);
+ if(error)alert("আপডেট হয়নি: "+error.message);else{alert("গ্রাহকের তথ্য আপডেট হয়েছে।");await loadData();if(!$("customerDetail").classList.contains("hidden"))await openCustomerDetail(x.id)}
 }
 async function deleteCustomer(x){
  if(!confirm(x.full_name+"-কে মুছে ফেলবেন? বিল/পেমেন্ট যুক্ত থাকলে ডেটাবেজ মুছতে দেবে না।"))return;
