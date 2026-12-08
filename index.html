@@ -5,7 +5,7 @@
 <title>Orange Communication | ISP Billing</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#172033;font-family:system-ui,"Noto Sans Bengali",sans-serif}button,input,select{font:inherit}.wrap{max-width:1100px;margin:auto;padding:20px}.panel{background:#fff;border:1px solid #e5eaf1;border-radius:14px;padding:20px;box-shadow:0 5px 20px #17203308}.login{max-width:420px;margin:9vh auto}.brand{font-size:22px;font-weight:800}.muted{color:#718096;font-size:13px}.field{display:block;margin:14px 0;font-size:13px;font-weight:650}.field input,.field select{display:block;width:100%;padding:12px;margin-top:6px;border:1px solid #d8e0eb;border-radius:9px}.btn{border:0;border-radius:9px;padding:11px 15px;background:#f97316;color:white;font-weight:700;cursor:pointer}.btn.secondary{background:#263449}.btn:disabled{opacity:.5}.status{margin-top:12px;font-size:13px;color:#b45309}.hidden{display:none!important}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.nav button{background:#fff;color:#334155;border:1px solid #dce3ec}.nav button.active{background:#f97316;color:#fff;border-color:#f97316}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}.metric{font-size:25px;font-weight:800;margin-top:7px}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.tablewrap{overflow:auto;margin-top:14px}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:11px;border-bottom:1px solid #edf0f4;font-size:13px}th{color:#64748b;background:#f8fafc}.section{margin-top:16px}.section h2{font-size:18px;margin:0 0 12px}.empty{padding:20px;color:#64748b;text-align:center}.tag{display:inline-block;border-radius:20px;padding:3px 8px;background:#ecfdf5;color:#047857;font-size:12px}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:end;margin:12px 0}.toolbar .field{min-width:170px;flex:1}.zone-list{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.zone-chip{background:#fff7ed;border:1px solid #fed7aa;border-radius:9px;padding:7px 10px;font-size:13px}.smallbtn{border:0;background:#334155;color:white;border-radius:7px;padding:5px 8px;margin-left:5px;cursor:pointer}.print-title{display:none}@media print{body{background:white}.wrap{max-width:none;padding:0}.panel{box-shadow:none;border:0;padding:0}.top,.nav,#customerForm,.zone-admin,.list-controls,.no-print{display:none!important}#login{display:none!important}#app,.tab,#customers{display:block!important}.tab:not(#customers){display:none!important}.print-title{display:block;font-size:18px;font-weight:700;margin:0 0 12px}.tablewrap{overflow:visible}table{min-width:0;width:100%}th,td{font-size:10px;padding:6px;border:1px solid #ddd}#customers table thead th:nth-child(8),#customers table tbody td:nth-child(8){display:none!important;width:0!important;padding:0!important;border:0!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:end;margin:12px 0}.toolbar .field{min-width:170px;flex:1}.zone-list{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.linkbtn{border:0;background:transparent;color:#ea580c;font:inherit;font-weight:700;padding:0;cursor:pointer;text-align:left}.linkbtn:hover{text-decoration:underline}.zone-chip{background:#fff7ed;border:1px solid #fed7aa;border-radius:9px;padding:7px 10px;font-size:13px}.smallbtn{border:0;background:#334155;color:white;border-radius:7px;padding:5px 8px;margin-left:5px;cursor:pointer}.print-title{display:none}@media print{body{background:white}.wrap{max-width:none;padding:0}.panel{box-shadow:none;border:0;padding:0}.top,.nav,#customerForm,.zone-admin,.list-controls,.no-print{display:none!important}#login{display:none!important}#app,.tab,#customers{display:block!important}.tab:not(#customers){display:none!important}.print-title{display:block;font-size:18px;font-weight:700;margin:0 0 12px}.tablewrap{overflow:visible}table{min-width:0;width:100%}th,td{font-size:10px;padding:6px;border:1px solid #ddd}#customers table thead th:nth-child(8),#customers table tbody td:nth-child(8){display:none!important;width:0!important;padding:0!important;border:0!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -39,7 +39,15 @@
 <label class="field">ঠিকানা<input id="custAddress" placeholder="গ্রাহকের ঠিকানা"></label><label class="field">জোন নির্বাচন <select id="custZone" required><option value="">জোন নির্বাচন করুন</option></select></label>
 </div><button class="btn" id="addCustomer" type="submit">গ্রাহক সংরক্ষণ</button><span id="customerStatus" class="status"></span></form>
 <div class="section zone-admin no-print"><h2>জোন ব্যবস্থাপনা</h2><div class="toolbar"><label class="field">নতুন জোনের নাম<input id="newZoneName" placeholder="যেমন: জোন ৬"></label><button class="btn" id="addZone" type="button">জোন যোগ করুন</button></div><div id="zoneList" class="zone-list"></div><div id="zoneStatus" class="status"></div></div>
-<div class="section"><h2>গ্রাহক তালিকা</h2><div class="toolbar list-controls"><label class="field">খুঁজুন<input id="customerSearch" placeholder="কোড, নাম বা মোবাইল"></label><label class="field">তালিকার ধরন<select id="listMode"><option value="all">সার্বজনীন তালিকা (সব গ্রাহক)</option><option value="zone">জোনভিত্তিক তালিকা</option></select></label><label class="field" id="zoneFilterWrap">জোন নির্বাচন<select id="zoneFilter"><option value="">সব জোন</option></select></label><button class="btn" id="printList" type="button">PDF / প্রিন্ট</button></div><div class="print-title" id="printTitle">Orange Communication — গ্রাহক তালিকা</div><div class="tablewrap"><table><thead><tr><th>কোড</th><th>নাম</th><th>মোবাইল</th><th>ঠিকানা</th><th>মাসিক বিল</th><th>জোন</th><th>স্ট্যাটাস</th><th>কাজ</th></tr></thead><tbody id="customerRows"><tr><td colspan="7">লোড হচ্ছে...</td></tr></tbody></table></div><div id="listCount" class="muted"></div></div>
+<div class="section"><h2>গ্রাহক তালিকা</h2><div class="toolbar list-controls"><label class="field">খুঁজুন<input id="customerSearch" placeholder="কোড, নাম বা মোবাইল"></label><label class="field">তালিকার ধরন<select id="listMode"><option value="all">সার্বজনীন তালিকা (সব গ্রাহক)</option><option value="zone">জোনভিত্তিক তালিকা</option></select></label><label class="field" id="zoneFilterWrap">জোন নির্বাচন<select id="zoneFilter"><option value="">সব জোন</option></select></label><button class="btn" id="printList" type="button">PDF / প্রিন্ট</button></div><div class="print-title" id="printTitle">Orange Communication — গ্রাহক তালিকা</div><div class="tablewrap"><table><thead><tr><th>কোড</th><th>নাম</th><th>মোবাইল</th><th>ঠিকানা</th><th>মাসিক বিল</th><th>জোন</th><th>স্ট্যাটাস</th></tr></thead><tbody id="customerRows"><tr><td colspan="7">লোড হচ্ছে...</td></tr></tbody></table></div><div id="listCount" class="muted"></div></div>
+</section>
+<section id="customerDetail" class="panel tab hidden">
+<div class="toolbar no-print"><button class="btn secondary" id="backToCustomers" type="button">← গ্রাহক তালিকায় ফিরুন</button></div>
+<h2 id="detailHeading">গ্রাহকের বিস্তারিত</h2>
+<div id="detailInfo" class="grid"></div>
+<div class="toolbar no-print"><button class="btn" id="detailEdit" type="button">এডিট</button><button class="btn secondary" id="detailDelete" type="button">ডিলিট</button></div>
+<div class="section"><h2>বিলের ইতিহাস</h2><div class="tablewrap"><table><thead><tr><th>ইনভয়েস</th><th>মাস</th><th>বিল</th><th>পরিশোধ</th><th>বকেয়া</th><th>অবস্থা</th></tr></thead><tbody id="detailInvoiceRows"></tbody></table></div></div>
+<div class="section"><h2>পেমেন্টের ইতিহাস</h2><div class="tablewrap"><table><thead><tr><th>তারিখ</th><th>পরিমাণ</th><th>মাধ্যম</th><th>রেফারেন্স</th></tr></thead><tbody id="detailPaymentRows"></tbody></table></div></div>
 </section>
 <section id="billing" class="panel tab hidden">
 <h2>বিল ও পেমেন্ট</h2>
@@ -108,12 +116,43 @@ function renderCustomers(){
  const q=($("customerSearch")?.value||"").trim().toLowerCase();
  if(q)rows=rows.filter(x=>[x.customer_code,x.full_name,x.phone||""].some(v=>String(v).toLowerCase().includes(q)));
  $("customerRows").innerHTML="";
- if(!rows.length){$("customerRows").innerHTML='<tr><td colspan="8" class="empty">এই তালিকায় কোনো গ্রাহক পাওয়া যায়নি।</td></tr>'}
- rows.forEach(x=>{const tr=document.createElement("tr");[x.customer_code,x.full_name,x.phone||"—",x.address||"—",Number(x.monthly_fee).toLocaleString()+" ৳"].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});const zoneTd=document.createElement("td"),sel=document.createElement("select");sel.style.maxWidth="130px";sel.style.padding="6px";const empty=document.createElement("option");empty.value="";empty.textContent="জোন নির্ধারণ";sel.appendChild(empty);zones.forEach(z=>{const o=document.createElement("option");o.value=z.id;o.textContent=z.name;sel.appendChild(o)});sel.value=x.zone_id||"";sel.addEventListener("change",async()=>{const {error}=await db.from("customers").update({zone_id:sel.value||null}).eq("id",x.id);if(error){alert("জোন পরিবর্তন হয়নি: "+error.message);sel.value=x.zone_id||""}else{x.zone_id=sel.value||null;renderCustomers()}});zoneTd.appendChild(sel);tr.appendChild(zoneTd);const statusTd=document.createElement("td");statusTd.textContent=x.connection_status==="active"?"সক্রিয়":"নিষ্ক্রিয়";tr.appendChild(statusTd);const actionTd=document.createElement("td");const edit=document.createElement("button");edit.className="smallbtn";edit.textContent="এডিট";edit.onclick=()=>editCustomer(x);const del=document.createElement("button");del.className="smallbtn";del.textContent="ডিলিট";del.onclick=()=>deleteCustomer(x);actionTd.append(edit,del);tr.appendChild(actionTd);$("customerRows").appendChild(tr)});
+ if(!rows.length){$("customerRows").innerHTML='<tr><td colspan="7" class="empty">এই তালিকায় কোনো গ্রাহক পাওয়া যায়নি।</td></tr>'}
+ rows.forEach(x=>{
+  const tr=document.createElement("tr");
+  const codeTd=document.createElement("td"),codeBtn=document.createElement("button");codeBtn.type="button";codeBtn.className="linkbtn";codeBtn.textContent=x.customer_code;codeBtn.addEventListener("click",()=>openCustomerDetail(x.id));codeTd.appendChild(codeBtn);tr.appendChild(codeTd);
+  const nameTd=document.createElement("td"),nameBtn=document.createElement("button");nameBtn.type="button";nameBtn.className="linkbtn";nameBtn.textContent=x.full_name;nameBtn.addEventListener("click",()=>openCustomerDetail(x.id));nameTd.appendChild(nameBtn);tr.appendChild(nameTd);
+  [x.phone||"—",x.address||"—",Number(x.monthly_fee).toLocaleString()+" ৳"].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});
+  const zoneTd=document.createElement("td");zoneTd.textContent=zones.find(z=>z.id===x.zone_id)?.name||"জোন নির্ধারিত নয়";tr.appendChild(zoneTd);
+  const statusTd=document.createElement("td");statusTd.textContent=x.connection_status==="active"?"সক্রিয়":"নিষ্ক্রিয়";tr.appendChild(statusTd);
+  $("customerRows").appendChild(tr)
+ });
  const zoneName=zones.find(z=>z.id===zoneId)?.name;
  $("printTitle").textContent="Orange Communication — "+(mode==="zone"?(zoneName||"জোনভিত্তিক"):"সার্বজনীন")+" গ্রাহক তালিকা";
  $("listCount").textContent="মোট "+rows.length+" জন গ্রাহক";
 }
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
+async function openCustomerDetail(customerId){
+ const customer=customersCache.find(x=>x.id===customerId);if(!customer)return;
+ document.querySelectorAll(".tab").forEach(el=>el.classList.add("hidden"));
+ $("customerDetail").classList.remove("hidden");
+ document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab==="customers"));
+ $("detailHeading").textContent=customer.full_name+" — বিস্তারিত";
+ $("detailInfo").innerHTML="";
+ const details=[["গ্রাহক কোড",customer.customer_code],["নাম",customer.full_name],["মোবাইল",customer.phone||"—"],["ঠিকানা",customer.address||"—"],["মাসিক বিল",Number(customer.monthly_fee).toLocaleString()+" ৳"],["বিল দেওয়ার তারিখ",customer.due_day||"—"],["জোন",zones.find(z=>z.id===customer.zone_id)?.name||"জোন নির্ধারিত নয়"],["স্ট্যাটাস",customer.connection_status==="active"?"সক্রিয়":"নিষ্ক্রিয়"]];
+ details.forEach(([label,value])=>{const card=document.createElement("div");card.className="panel";card.innerHTML='<div class="muted">'+escapeHtml(label)+'</div><div style="font-weight:700;margin-top:6px">'+escapeHtml(value)+'</div>';$("detailInfo").appendChild(card)});
+ $("detailEdit").onclick=()=>editCustomer(customer);
+ $("detailDelete").onclick=async()=>{await deleteCustomer(customer);if(!customersCache.some(x=>x.id===customerId)){$("customerDetail").classList.add("hidden");$("customers").classList.remove("hidden")}};
+ await loadBilling();
+ const invoices=invoicesCache.filter(v=>v.customer_id===customerId),payments=paymentsCache.filter(p=>p.customer_id===customerId),paidByInvoice={};
+ payments.forEach(p=>paidByInvoice[p.invoice_id]=(paidByInvoice[p.invoice_id]||0)+Number(p.amount));
+ $("detailInvoiceRows").innerHTML="";
+ invoices.forEach(v=>{const paid=paidByInvoice[v.id]||0,bal=Math.max(0,Number(v.amount)-paid),tr=document.createElement("tr");[v.invoice_no,String(v.billing_month).slice(0,7),Number(v.amount).toLocaleString()+" ৳",paid.toLocaleString()+" ৳",bal.toLocaleString()+" ৳",bal<=0?"পরিশোধিত":paid>0?"আংশিক":"বকেয়া"].forEach(value=>{const td=document.createElement("td");td.textContent=value;tr.appendChild(td)});$("detailInvoiceRows").appendChild(tr)});
+ if(!invoices.length)$("detailInvoiceRows").innerHTML='<tr><td colspan="6" class="empty">এই গ্রাহকের কোনো বিল নেই।</td></tr>';
+ $("detailPaymentRows").innerHTML="";
+ payments.forEach(p=>{const tr=document.createElement("tr");[new Date(p.paid_at).toLocaleDateString("bn-BD"),Number(p.amount).toLocaleString()+" ৳",p.payment_method,p.reference_no||"—"].forEach(value=>{const td=document.createElement("td");td.textContent=value;tr.appendChild(td)});$("detailPaymentRows").appendChild(tr)});
+ if(!payments.length)$("detailPaymentRows").innerHTML='<tr><td colspan="4" class="empty">এই গ্রাহকের কোনো পেমেন্ট নেই।</td></tr>';
+}
+
 async function editCustomer(x){
  const code=prompt("গ্রাহক কোড",x.customer_code);if(code===null)return;
  const name=prompt("গ্রাহকের নাম",x.full_name);if(name===null)return;
@@ -205,6 +244,7 @@ $("customerForm").addEventListener("submit",async e=>{
  $("addCustomer").disabled=false
 });
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",async()=>{document.querySelectorAll(".tab").forEach(s=>s.classList.add("hidden"));$(b.dataset.tab).classList.remove("hidden");document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));if(b.dataset.tab==="billing")await loadBilling()}));
+$("backToCustomers").addEventListener("click",()=>{$("customerDetail").classList.add("hidden");$("customers").classList.remove("hidden");document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab==="customers"));renderCustomers()});
 $("refresh").addEventListener("click",async()=>{await loadData();await loadBilling()});
 $("customerSearch").addEventListener("input",renderCustomers);
 $("generateInvoices").addEventListener("click",generateMonthlyInvoices);
