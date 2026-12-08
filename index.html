@@ -5,7 +5,7 @@
 <title>Orange Communication | ISP Billing</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#172033;font-family:system-ui,"Noto Sans Bengali",sans-serif}button,input,select{font:inherit}.wrap{max-width:1100px;margin:auto;padding:20px}.panel{background:#fff;border:1px solid #e5eaf1;border-radius:14px;padding:20px;box-shadow:0 5px 20px #17203308}.login{max-width:420px;margin:9vh auto}.brand{font-size:22px;font-weight:800}.muted{color:#718096;font-size:13px}.field{display:block;margin:14px 0;font-size:13px;font-weight:650}.field input,.field select{display:block;width:100%;padding:12px;margin-top:6px;border:1px solid #d8e0eb;border-radius:9px}.btn{border:0;border-radius:9px;padding:11px 15px;background:#f97316;color:white;font-weight:700;cursor:pointer}.btn.secondary{background:#263449}.btn:disabled{opacity:.5}.status{margin-top:12px;font-size:13px;color:#b45309}.hidden{display:none!important}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.nav button{background:#fff;color:#334155;border:1px solid #dce3ec}.nav button.active{background:#f97316;color:#fff;border-color:#f97316}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}.metric{font-size:25px;font-weight:800;margin-top:7px}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.tablewrap{overflow:auto;margin-top:14px}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:11px;border-bottom:1px solid #edf0f4;font-size:13px}th{color:#64748b;background:#f8fafc}.section{margin-top:16px}.section h2{font-size:18px;margin:0 0 12px}.empty{padding:20px;color:#64748b;text-align:center}.tag{display:inline-block;border-radius:20px;padding:3px 8px;background:#ecfdf5;color:#047857;font-size:12px}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:end;margin:12px 0}.toolbar .field{min-width:170px;flex:1}.zone-list{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.linkbtn{border:0;background:transparent;color:#ea580c;font:inherit;font-weight:700;padding:0;cursor:pointer;text-align:left}.linkbtn:hover{text-decoration:underline}.zone-chip{background:#fff7ed;border:1px solid #fed7aa;border-radius:9px;padding:7px 10px;font-size:13px}.smallbtn{border:0;background:#334155;color:white;border-radius:7px;padding:5px 8px;margin-left:5px;cursor:pointer}.print-title{display:none}@media print{body{background:white}.wrap{max-width:none;padding:0}.panel{box-shadow:none;border:0;padding:0}.top,.nav,#customerForm,.zone-admin,.list-controls,.no-print{display:none!important}#login{display:none!important}#app,.tab,#customers{display:block!important}.tab:not(#customers){display:none!important}.print-title{display:block;font-size:18px;font-weight:700;margin:0 0 12px}.tablewrap{overflow:visible}table{min-width:0;width:100%}th,td{font-size:10px;padding:6px;border:1px solid #ddd}#customers table thead th:nth-child(8),#customers table tbody td:nth-child(8){display:none!important;width:0!important;padding:0!important;border:0!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:end;margin:12px 0}.toolbar .field{min-width:170px;flex:1}.zone-list{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.linkbtn{border:0;background:transparent;color:#ea580c;font:inherit;font-weight:700;padding:0;cursor:pointer;text-align:left}.linkbtn:hover{text-decoration:underline}.zone-chip{background:#fff7ed;border:1px solid #fed7aa;border-radius:9px;padding:7px 10px;font-size:13px}.smallbtn{border:0;background:#334155;color:white;border-radius:7px;padding:5px 8px;margin-left:5px;cursor:pointer}.edit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.edit-modal{position:fixed;inset:0;background:#0f172a99;z-index:50;display:flex;align-items:center;justify-content:center;padding:14px}.edit-box{background:#fff;border-radius:14px;padding:20px;width:min(650px,100%);max-height:90vh;overflow:auto}.edit-box h2{margin:0 0 12px}.edit-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}.print-title{display:none}@media print{body{background:white}.wrap{max-width:none;padding:0}.panel{box-shadow:none;border:0;padding:0}.top,.nav,#customerForm,.zone-admin,.list-controls,.no-print{display:none!important}#login{display:none!important}#app,.tab,#customers{display:block!important}.tab:not(#customers){display:none!important}.print-title{display:block;font-size:18px;font-weight:700;margin:0 0 12px}.tablewrap{overflow:visible}table{min-width:0;width:100%}th,td{font-size:10px;padding:6px;border:1px solid #ddd}#customers table thead th:nth-child(8),#customers table tbody td:nth-child(8){display:none!important;width:0!important;padding:0!important;border:0!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -49,6 +49,7 @@
 <div class="section"><h2>বিলের ইতিহাস</h2><div class="tablewrap"><table><thead><tr><th>ইনভয়েস</th><th>মাস</th><th>বিল</th><th>পরিশোধ</th><th>বকেয়া</th><th>অবস্থা</th></tr></thead><tbody id="detailInvoiceRows"></tbody></table></div></div>
 <div class="section"><h2>পেমেন্টের ইতিহাস</h2><div class="tablewrap"><table><thead><tr><th>তারিখ</th><th>পরিমাণ</th><th>মাধ্যম</th><th>রেফারেন্স</th></tr></thead><tbody id="detailPaymentRows"></tbody></table></div></div>
 </section>
+<section id="customerEditModal" class="edit-modal hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle"><div class="edit-box"><h2 id="editModalTitle">গ্রাহকের তথ্য পরিবর্তন</h2><form id="editCustomerForm"><div class="edit-grid"><label class="field">গ্রাহক কোড<input id="editCode" required></label><label class="field">গ্রাহকের নাম<input id="editName" required></label><label class="field">মোবাইল নম্বর<input id="editPhone"></label><label class="field">মাসিক বিল (৳)<input id="editFee" type="number" min="0" step="0.01" required></label><label class="field">ঠিকানা<input id="editAddress"></label><label class="field">বিল দেওয়ার তারিখ<input id="editDue" type="number" min="1" max="31"></label><label class="field">জোন নির্বাচন<select id="editZone" required><option value="">জোন নির্বাচন করুন</option></select></label><label class="field">স্ট্যাটাস<select id="editStatus"><option value="active">সক্রিয়</option><option value="inactive">নিষ্ক্রিয়</option></select></label></div><div id="editCustomerStatus" class="status"></div><div class="edit-actions"><button class="btn secondary" id="cancelCustomerEdit" type="button">বাতিল</button><button class="btn" id="saveCustomerEdit" type="submit">পরিবর্তন সংরক্ষণ</button></div></form></div></section>
 <section id="billing" class="panel tab hidden">
 <h2>বিল ও পেমেন্ট</h2>
 <div class="section panel"><h2>মাসিক বিল তৈরি</h2><div class="toolbar"><label class="field">বিলের মাস<input id="billMonth" type="month" required></label><button class="btn" id="generateInvoices" type="button">সব সক্রিয় গ্রাহকের বিল তৈরি</button></div><div id="invoiceStatus" class="status"></div></div>
@@ -154,16 +155,32 @@ async function openCustomerDetail(customerId){
 }
 
 async function editCustomer(x){
- const code=prompt("গ্রাহক কোড",x.customer_code);if(code===null)return;
- const name=prompt("গ্রাহকের নাম",x.full_name);if(name===null)return;
- const phone=prompt("মোবাইল নম্বর",x.phone||"");if(phone===null)return;
- const fee=prompt("মাসিক বিল (৳)",x.monthly_fee);if(fee===null)return;
- const address=prompt("ঠিকানা",x.address||"");if(address===null)return;
- const due=prompt("বিল দেওয়ার তারিখ (১-৩১)",x.due_day||10);if(due===null)return;
- const zoneOptions=zones.map((z,i)=>(i+1)+". "+z.name).join("\n");const currentZone=Math.max(0,zones.findIndex(z=>z.id===x.zone_id))+1;const zoneChoice=prompt("জোন নির্বাচন করুন (নম্বর লিখুন):\n"+zoneOptions,currentZone);if(zoneChoice===null)return;const selectedZone=zones[Number(zoneChoice)-1];if(!selectedZone){alert("সঠিক জোন নম্বর দিন।");return}
- const {error}=await db.from("customers").update({customer_code:code.trim(),customer_id:code.trim(),full_name:name.trim(),phone:phone.trim()||null,monthly_fee:Number(fee),address:address.trim()||null,due_day:Number(due)||null,zone_id:selectedZone.id}).eq("id",x.id);
- if(error)alert("আপডেট হয়নি: "+error.message);else{alert("গ্রাহকের তথ্য আপডেট হয়েছে।");await loadData();if(!$("customerDetail").classList.contains("hidden"))await openCustomerDetail(x.id)}
+ $("editCode").value=x.customer_code||"";
+ $("editName").value=x.full_name||"";
+ $("editPhone").value=x.phone||"";
+ $("editFee").value=x.monthly_fee??0;
+ $("editAddress").value=x.address||"";
+ $("editDue").value=x.due_day||10;
+ $("editStatus").value=x.connection_status||"active";
+ $("editZone").innerHTML='<option value="">জোন নির্বাচন করুন</option>';
+ zones.forEach(z=>{const o=document.createElement("option");o.value=z.id;o.textContent=z.name;if(z.id===x.zone_id)o.selected=true;$("editZone").appendChild(o)});
+ $("editCustomerStatus").textContent="";
+ $("customerEditModal").classList.remove("hidden");
+ $("editCustomerForm").dataset.customerId=x.id;
 }
+$("cancelCustomerEdit").addEventListener("click",()=>{$("customerEditModal").classList.add("hidden")});
+$("editCustomerForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const id=e.currentTarget.dataset.customerId;
+ const code=$("editCode").value.trim(),name=$("editName").value.trim(),fee=Number($("editFee").value),due=Number($("editDue").value);
+ if(!code||!name||!Number.isFinite(fee)||fee<0||!$("editZone").value){msg("editCustomerStatus","সব প্রয়োজনীয় তথ্য সঠিকভাবে পূরণ করুন।");return}
+ if(due<1||due>31){msg("editCustomerStatus","বিল দেওয়ার তারিখ ১ থেকে ৩১-এর মধ্যে দিন।");return}
+ $("saveCustomerEdit").disabled=true;msg("editCustomerStatus","সংরক্ষণ হচ্ছে...");
+ const {error}=await db.from("customers").update({customer_code:code,customer_id:code,full_name:name,phone:$("editPhone").value.trim()||null,monthly_fee:fee,address:$("editAddress").value.trim()||null,due_day:due,zone_id:$("editZone").value,connection_status:$("editStatus").value,status:$("editStatus").value}).eq("id",id);
+ $("saveCustomerEdit").disabled=false;
+ if(error){msg("editCustomerStatus","আপডেট হয়নি: "+error.message);return}
+ $("customerEditModal").classList.add("hidden");alert("গ্রাহকের তথ্য আপডেট হয়েছে।");await loadData();await openCustomerDetail(id);
+});
 async function deleteCustomer(x){
  if(!confirm(x.full_name+"-কে মুছে ফেলবেন? বিল/পেমেন্ট যুক্ত থাকলে ডেটাবেজ মুছতে দেবে না।"))return;
  const {error}=await db.from("customers").delete().eq("id",x.id);
