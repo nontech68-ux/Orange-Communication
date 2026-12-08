@@ -147,10 +147,10 @@ async function openCustomerDetail(customerId){
  const invoices=invoicesCache.filter(v=>v.customer_id===customerId),payments=paymentsCache.filter(p=>p.customer_id===customerId),paidByInvoice={};
  payments.forEach(p=>paidByInvoice[p.invoice_id]=(paidByInvoice[p.invoice_id]||0)+Number(p.amount));
  $("detailInvoiceRows").innerHTML="";
- invoices.forEach(v=>{const paid=paidByInvoice[v.id]||0,bal=Math.max(0,Number(v.amount)-paid),tr=document.createElement("tr");[v.invoice_no,String(v.billing_month).slice(0,7),Number(v.amount).toLocaleString()+" ৳",paid.toLocaleString()+" ৳",bal.toLocaleString()+" ৳",bal<=0?"পরিশোধিত":paid>0?"আংশিক":"বকেয়া"].forEach(value=>{const td=document.createElement("td");td.textContent=value;tr.appendChild(td)});$("detailInvoiceRows").appendChild(tr)});
+ invoices.forEach(v=>{const paid=paidByInvoice[v.id]||0,bal=Math.max(0,Number(v.amount)-paid),tr=document.createElement("tr");[v.invoice_number,String(v.billing_month).slice(0,7),Number(v.amount).toLocaleString()+" ৳",paid.toLocaleString()+" ৳",bal.toLocaleString()+" ৳",bal<=0?"পরিশোধিত":paid>0?"আংশিক":"বকেয়া"].forEach(value=>{const td=document.createElement("td");td.textContent=value;tr.appendChild(td)});$("detailInvoiceRows").appendChild(tr)});
  if(!invoices.length)$("detailInvoiceRows").innerHTML='<tr><td colspan="6" class="empty">এই গ্রাহকের কোনো বিল নেই।</td></tr>';
  $("detailPaymentRows").innerHTML="";
- payments.forEach(p=>{const tr=document.createElement("tr");[new Date(p.paid_at).toLocaleDateString("bn-BD"),Number(p.amount).toLocaleString()+" ৳",p.payment_method,p.reference_no||"—"].forEach(value=>{const td=document.createElement("td");td.textContent=value;tr.appendChild(td)});$("detailPaymentRows").appendChild(tr)});
+ payments.forEach(p=>{const tr=document.createElement("tr");[new Date(p.payment_date).toLocaleDateString("bn-BD"),Number(p.amount).toLocaleString()+" ৳",p.payment_method,p.transaction_id||"—"].forEach(value=>{const td=document.createElement("td");td.textContent=value;tr.appendChild(td)});$("detailPaymentRows").appendChild(tr)});
  if(!payments.length)$("detailPaymentRows").innerHTML='<tr><td colspan="4" class="empty">এই গ্রাহকের কোনো পেমেন্ট নেই।</td></tr>';
 }
 
@@ -187,20 +187,20 @@ async function deleteCustomer(x){
  if(error)alert("মুছতে পারেনি: "+error.message);else{alert("গ্রাহক মুছে ফেলা হয়েছে।");await loadData()}
 }
 async function loadBilling(){
- const {data:inv,error:ie}=await db.from("invoices").select("id,invoice_no,customer_id,billing_month,amount,status,customers(customer_code,full_name)").order("billing_month",{ascending:false});
+ const {data:inv,error:ie}=await db.from("invoices").select("id,invoice_number,customer_id,billing_month,amount,status,customers(customer_code,full_name)").order("billing_month",{ascending:false});
  if(ie){msg("invoiceStatus","বিল লোড হয়নি: "+ie.message);return}
- const {data:pay,error:pe}=await db.from("payments").select("id,invoice_id,customer_id,amount,payment_method,reference_no,paid_at,customers(customer_code,full_name)").order("paid_at",{ascending:false});
+ const {data:pay,error:pe}=await db.from("payments").select("id,invoice_id,customer_id,amount,payment_method,transaction_id,payment_date,customers(customer_code,full_name)").order("payment_date",{ascending:false});
  if(pe){msg("paymentStatus","পেমেন্ট লোড হয়নি: "+pe.message);return}
  invoicesCache=inv||[];paymentsCache=pay||[];
  const totals={};paymentsCache.forEach(p=>totals[p.invoice_id]=(totals[p.invoice_id]||0)+Number(p.amount));
  $("invoiceRows").innerHTML="";
  invoicesCache.forEach(v=>{const paid=totals[v.id]||0,bal=Math.max(0,Number(v.amount)-paid),tr=document.createElement("tr");
- [v.invoice_no,v.customers?.full_name||"—",String(v.billing_month).slice(0,7),Number(v.amount).toLocaleString()+" ৳",paid.toLocaleString()+" ৳",bal.toLocaleString()+" ৳",bal<=0?"পরিশোধিত":paid>0?"আংশিক":"বকেয়া"].forEach(t=>{const td=document.createElement("td");td.textContent=t;tr.appendChild(td)});$("invoiceRows").appendChild(tr)});
+ [v.invoice_number,v.customers?.full_name||"—",String(v.billing_month).slice(0,7),Number(v.amount).toLocaleString()+" ৳",paid.toLocaleString()+" ৳",bal.toLocaleString()+" ৳",bal<=0?"পরিশোধিত":paid>0?"আংশিক":"বকেয়া"].forEach(t=>{const td=document.createElement("td");td.textContent=t;tr.appendChild(td)});$("invoiceRows").appendChild(tr)});
  if(!invoicesCache.length)$("invoiceRows").innerHTML='<tr><td colspan="7" class="empty">এখনো কোনো বিল তৈরি হয়নি।</td></tr>';
  $("paymentInvoice").innerHTML='<option value="">বকেয়া বিল নির্বাচন করুন</option>';
- invoicesCache.forEach(v=>{const paid=totals[v.id]||0,bal=Number(v.amount)-paid;if(bal>0){const o=document.createElement("option");o.value=v.id;o.textContent=v.invoice_no+" — "+(v.customers?.full_name||"")+" — বকেয়া "+bal+" ৳";o.dataset.balance=bal;$("paymentInvoice").appendChild(o)}});
+ invoicesCache.forEach(v=>{const paid=totals[v.id]||0,bal=Number(v.amount)-paid;if(bal>0){const o=document.createElement("option");o.value=v.id;o.textContent=v.invoice_number+" — "+(v.customers?.full_name||"")+" — বকেয়া "+bal+" ৳";o.dataset.balance=bal;$("paymentInvoice").appendChild(o)}});
  $("paymentRows").innerHTML="";
- paymentsCache.forEach(p=>{const tr=document.createElement("tr");[new Date(p.paid_at).toLocaleDateString("bn-BD"),p.customers?.full_name||"—",Number(p.amount).toLocaleString()+" ৳",p.payment_method,p.reference_no||"—"].forEach(t=>{const td=document.createElement("td");td.textContent=t;tr.appendChild(td)});$("paymentRows").appendChild(tr)});
+ paymentsCache.forEach(p=>{const tr=document.createElement("tr");[new Date(p.payment_date).toLocaleDateString("bn-BD"),p.customers?.full_name||"—",Number(p.amount).toLocaleString()+" ৳",p.payment_method,p.transaction_id||"—"].forEach(t=>{const td=document.createElement("td");td.textContent=t;tr.appendChild(td)});$("paymentRows").appendChild(tr)});
  if(!paymentsCache.length)$("paymentRows").innerHTML='<tr><td colspan="5" class="empty">কোনো পেমেন্ট নেই।</td></tr>';
 }
 async function generateMonthlyInvoices(){
@@ -209,7 +209,7 @@ async function generateMonthlyInvoices(){
  $("generateInvoices").disabled=true;const billDate=month+"-01";let made=0,skipped=0,failed=0;
  for(const c of customersCache.filter(x=>x.connection_status==="active")){
  const invoiceNo="OC-"+month.replace("-","")+"-"+c.customer_code.replace(/[^a-zA-Z0-9]/g,"").slice(-12);
- const {error}=await db.from("invoices").insert({invoice_no:invoiceNo,customer_id:c.id,billing_month:billDate,amount:Number(c.monthly_fee),status:"unpaid"});
+ const {error}=await db.from("invoices").insert({invoice_number:invoiceNo,customer_id:c.id,billing_month:billDate,amount:Number(c.monthly_fee),paid_amount:0,status:"unpaid"});
  if(!error)made++;else if(error.code==="23505")skipped++;else failed++;
  }
  msg("invoiceStatus","নতুন বিল: "+made+"টি, আগে ছিল: "+skipped+"টি, সমস্যা: "+failed+"টি।");
@@ -267,7 +267,7 @@ $("refresh").addEventListener("click",async()=>{await loadData();await loadBilli
 $("customerSearch").addEventListener("input",renderCustomers);
 $("generateInvoices").addEventListener("click",generateMonthlyInvoices);
 $("paymentInvoice").addEventListener("change",()=>{const o=$("paymentInvoice").selectedOptions[0];$("paymentAmount").value=o?.dataset.balance||"";$("paymentAmount").max=o?.dataset.balance||""});
-$("paymentForm").addEventListener("submit",async e=>{e.preventDefault();const invoiceId=$("paymentInvoice").value,amount=Number($("paymentAmount").value),opt=$("paymentInvoice").selectedOptions[0];if(!invoiceId||amount<=0||amount>Number(opt?.dataset.balance||0)){msg("paymentStatus","সঠিক বিল ও পরিমাণ নির্বাচন করুন।");return}const invoice=invoicesCache.find(v=>v.id===invoiceId);$("savePayment").disabled=true;const {error}=await db.from("payments").insert({invoice_id:invoiceId,customer_id:invoice.customer_id,amount,payment_method:$("paymentMethod").value,reference_no:$("paymentReference").value.trim()||null});if(error)msg("paymentStatus","পেমেন্ট সংরক্ষণ হয়নি: "+error.message);else{$("paymentForm").reset();msg("paymentStatus","পেমেন্ট সফলভাবে সংরক্ষিত হয়েছে।");await loadBilling();await loadData()}$("savePayment").disabled=false});
+$("paymentForm").addEventListener("submit",async e=>{e.preventDefault();const invoiceId=$("paymentInvoice").value,amount=Number($("paymentAmount").value),opt=$("paymentInvoice").selectedOptions[0];if(!invoiceId||amount<=0||amount>Number(opt?.dataset.balance||0)){msg("paymentStatus","সঠিক বিল ও পরিমাণ নির্বাচন করুন।");return}const invoice=invoicesCache.find(v=>v.id===invoiceId);$("savePayment").disabled=true;const {error}=await db.from("payments").insert({invoice_id:invoiceId,customer_id:invoice.customer_id,amount,payment_method:$("paymentMethod").value,transaction_id:$("paymentReference").value.trim()||null});if(error)msg("paymentStatus","পেমেন্ট সংরক্ষণ হয়নি: "+error.message);else{$("paymentForm").reset();msg("paymentStatus","পেমেন্ট সফলভাবে সংরক্ষিত হয়েছে।");await loadBilling();await loadData()}$("savePayment").disabled=false});
 $("addZone").addEventListener("click",async()=>{const name=$("newZoneName").value.trim();if(!name){msg("zoneStatus","জোনের নাম লিখুন।");return}const {error}=await db.from("zones").insert({name});if(error)msg("zoneStatus","জোন যোগ হয়নি: "+error.message);else{$("newZoneName").value="";msg("zoneStatus","নতুন জোন যোগ হয়েছে।");await loadZones()}});
 $("listMode").addEventListener("change",renderCustomers);$("zoneFilter").addEventListener("change",renderCustomers);$("printList").addEventListener("click",()=>window.print());
 // Keep the login form hidden until the saved session check finishes.
