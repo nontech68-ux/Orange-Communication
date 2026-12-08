@@ -390,8 +390,8 @@ function returnToZoneCards(){
 }
 $("openAllCustomers").addEventListener("click",showCustomerFull);
 $("openZoneCustomers").addEventListener("click",()=>{$("customerChooser").classList.add("hidden");$("customerFullView").classList.add("hidden");$("customerZoneView").classList.remove("hidden");$("zoneCustomerCards").classList.remove("hidden");$("zoneCustomerList").classList.add("hidden");renderZoneCustomerCards()});
-$("customerHomeBack").addEventListener("click",showCustomerChooser);
-$("zoneHomeBack").addEventListener("click",showCustomerChooser);
+// Obsolete customerHomeBack listener removed; dropdown navigation has no such element.
+// Obsolete zoneHomeBack listener removed; dropdown navigation has no such element.
 $("backToZoneCards").addEventListener("click",returnToZoneCards);
 $("backToCustomers").addEventListener("click",()=>{$("customerDetail").classList.add("hidden");$("customers").classList.remove("hidden");document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab==="customers"));renderCustomers()});
 $("refresh").addEventListener("click",async()=>{await loadData();await loadBilling()});
