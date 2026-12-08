@@ -17,6 +17,7 @@
 @media(max-width:760px){.dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-bottom{grid-template-columns:1fr}.dashboard-welcome{padding:23px 20px;min-height:190px}.dashboard-art{width:140px;transform:scale(.78);transform-origin:center right;margin-left:-25px}.dashboard-welcome h1{font-size:27px}.dashboard-heading h2{font-size:18px}}
 @media(max-width:430px){.dashboard-welcome{padding:20px 16px}.dashboard-art{width:90px;transform:scale(.58);margin-left:-38px}.dashboard-welcome p{font-size:12px;max-width:235px}.dashboard-stat{padding:13px}.dashboard-stat strong{font-size:23px}.shortcut-grid{grid-template-columns:1fr}.dashboard-shortcuts,.dashboard-note{padding:14px}}
 
+.dashboard-payment-status{margin:18px 0 4px;padding:19px;background:#fff;border:1px solid #e8ebf2;border-radius:16px;box-shadow:0 5px 18px #17203308}.dashboard-payment-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.dashboard-payment-heading span{font-size:10px;letter-spacing:1.5px;color:#e97832;font-weight:850}.dashboard-payment-heading h2{font-size:18px;color:#202943;margin:5px 0}.dashboard-payment-heading p{font-size:11px;color:#8791a4;margin:0}.dashboard-status-refresh{border:1px solid #e5eaf1;background:#f8fafc;color:#42516a;border-radius:9px;padding:8px 11px;font-size:11px;font-weight:750;cursor:pointer}.dashboard-payment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.dashboard-payment-card{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #edf0f5;border-radius:12px;min-width:0}.dashboard-payment-card>span{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;font-size:19px;font-weight:900;flex:none}.dashboard-payment-card small,.dashboard-payment-card strong,.dashboard-payment-card b{display:block}.dashboard-payment-card small{font-size:11px;color:#778399;line-height:1.5}.dashboard-payment-card strong{font-size:23px;color:#202943;margin:4px 0}.dashboard-payment-card b{font-size:11px;color:#66758c}.fully-paid>span{background:#e9f9f0;color:#15965a}.partially-paid>span{background:#fff7e8;color:#c17b13}.not-paid>span{background:#fff0f0;color:#d34b4b}@media(max-width:620px){.dashboard-payment-status{padding:14px}.dashboard-payment-heading{align-items:flex-start}.dashboard-payment-heading h2{font-size:16px}.dashboard-payment-grid{grid-template-columns:1fr;gap:8px}.dashboard-payment-card{padding:11px}.dashboard-payment-card strong{font-size:21px}}
 /* Customer list chooser and zone explorer */
 .customers-hub{padding:22px;background:#f8f9fc;border:0;box-shadow:none}.customer-hub-heading h2{font-size:23px;color:#202943;margin:7px 0 5px}.customer-hub-heading p{font-size:13px;color:#7b8498;margin:0}.customer-choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:22px 0 8px}.customer-choice{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:1px solid #e8ebf2;border-radius:16px;padding:20px;min-height:115px;cursor:pointer;color:#202943;box-shadow:0 5px 18px #17203308;transition:.18s}.customer-choice:hover{border-color:#f3a16c;transform:translateY(-2px);box-shadow:0 9px 22px #17203310}.customer-choice-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:25px;flex:none}.all-choice{background:#fff1e8;color:#e86b27}.zone-choice{background:#eaf2ff;color:#3474d4}.customer-choice b,.customer-choice small{display:block}.customer-choice b{font-size:15px}.customer-choice small{font-size:11px;color:#8992a4;line-height:1.6;margin-top:5px}.customer-choice-arrow{margin-left:auto;color:#9aa3b3;font-size:22px}.customer-view-top{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-bottom:17px}.customer-view-top h2{font-size:20px;color:#202943;margin:0}.customer-back{border:1px solid #e1e6ef;border-radius:9px;background:#fff;color:#46516a;padding:8px 12px;font-size:12px;font-weight:750;cursor:pointer}.zone-customer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}.zone-customer-card{display:flex;align-items:center;gap:12px;text-align:left;padding:16px;border:1px solid #e7ebf2;border-radius:14px;background:#fff;color:#202943;cursor:pointer;min-height:82px}.zone-customer-card:hover{border-color:#9bbcf4;background:#f8fbff}.zone-card-icon{width:40px;height:40px;border-radius:12px;background:#eaf2ff;color:#3474d4;display:grid;place-items:center;font-size:19px;font-weight:800;flex:none}.zone-card-name{font-size:14px;font-weight:800}.zone-card-count{font-size:11px;color:#8791a4;margin-top:3px}.zone-card-arrow{margin-left:auto;color:#a0a8b6}.customerListBlock{margin-top:15px}
 @media(max-width:620px){.customers-hub{padding:15px}.customer-choice-grid{grid-template-columns:1fr;gap:10px;margin-top:17px}.customer-choice{padding:15px;min-height:95px}.zone-customer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.zone-customer-card{padding:12px;gap:8px}.zone-card-icon{width:34px;height:34px}.zone-card-name{font-size:12px}}
@@ -81,6 +82,14 @@ body{background:#f2f5fb;color:#17233f}.wrap{max-width:none;padding:0}
   <article class="dash-stat paid-stat"><span class="dash-stat-icon">✓</span><div><strong id="dashboardPaid">—</strong><span>পরিশোধিত</span></div></article>
   <article class="dash-stat due-stat"><span class="dash-stat-icon">!</span><div><strong id="dashboardDue">—</strong><span>বকেয়া</span></div></article>
  </div>
+ <section class="dashboard-payment-status" aria-label="চলতি মাসের বিল পরিশোধের অবস্থা">
+  <div class="dashboard-payment-heading"><div><span>MONTHLY BILL STATUS</span><h2>চলতি মাসের বিল পরিশোধের অবস্থা</h2><p id="dashboardPaymentMonth">এই মাসের গ্রাহকদের বিলের হিসাব</p></div><button type="button" id="dashboardStatusRefresh" class="dashboard-status-refresh">↻ আপডেট</button></div>
+  <div class="dashboard-payment-grid">
+   <article class="dashboard-payment-card fully-paid"><span>✓</span><div><small>সম্পূর্ণ বিল পরিশোধ করেছেন</small><strong id="dashboardFullyPaidCount">০ জন</strong><b id="dashboardFullyPaidAmount">৳০</b></div></article>
+   <article class="dashboard-payment-card partially-paid"><span>◐</span><div><small>আংশিক বিল দিয়েছেন</small><strong id="dashboardPartialPaidCount">০ জন</strong><b id="dashboardPartialPaidAmount">৳০</b></div></article>
+   <article class="dashboard-payment-card not-paid"><span>!</span><div><small>এখনো বিল দেননি</small><strong id="dashboardUnpaidCount">০ জন</strong><b id="dashboardUnpaidAmount">৳০</b></div></article>
+  </div>
+ </section>
  <div class="dashboard-analytics">
   <section class="analytics-card monthly-card"><div class="analytics-title"><span class="analytics-title-icon">▥</span><h2>মাসিক বিল ও পেমেন্টের সারসংক্ষেপ</h2><select id="dashboardPeriod" aria-label="সময়সীমা"><option value="6">শেষ ৬ মাস</option><option value="12">শেষ ১২ মাস</option></select></div><div class="chart-legend"><span><i class="legend-bill"></i> মোট বিল</span><span><i class="legend-paid"></i> পরিশোধিত</span></div><div id="monthlyChart" class="monthly-chart"><div class="empty">তথ্য লোড হচ্ছে...</div></div></section>
   <section class="analytics-card zone-card"><div class="analytics-title"><span class="analytics-title-icon">⌖</span><h2>জোনভিত্তিক গ্রাহক সারসংক্ষেপ</h2></div><div id="zoneAnalytics" class="zone-analytics"><div class="empty">তথ্য লোড হচ্ছে...</div></div></section>
@@ -234,7 +243,36 @@ function renderBillingOverview(){
  if($("dashboardDue"))$("dashboardDue").textContent="৳"+due.toLocaleString("en-BD",{maximumFractionDigits:0});
  const recent=$("recentPayments");if(recent){recent.innerHTML="";const latest=paymentsCache.slice(0,5);if(!latest.length)recent.innerHTML='<div class="empty">এখনো কোনো পেমেন্ট পাওয়া যায়নি।</div>';latest.forEach(p=>{const row=document.createElement("div");row.className="recent-payment";const left=document.createElement("div");const name=document.createElement("div");name.className="recent-payment-name";name.textContent=p.customers?.full_name||"গ্রাহক";const meta=document.createElement("div");meta.className="recent-payment-meta";meta.textContent=new Date(p.payment_date).toLocaleDateString("bn-BD")+" · "+(p.payment_method||"অন্যান্য");left.append(name,meta);const amount=document.createElement("div");amount.className="recent-payment-amount";amount.textContent="৳"+Number(p.amount).toLocaleString("en-BD");row.append(left,amount);recent.appendChild(row)})}
  renderDashboardAnalytics(total,paid);
+ renderDashboardPaymentStatus();
 }
+
+function renderDashboardPaymentStatus(){
+ const month=new Date().toISOString().slice(0,7);
+ const monthInvoices=invoicesCache.filter(v=>String(v.billing_month||"").slice(0,7)===month);
+ const invoicePaid={};
+ paymentsCache.forEach(p=>{invoicePaid[p.invoice_id]=(invoicePaid[p.invoice_id]||0)+Number(p.amount||0)});
+ const customers=new Map();
+ monthInvoices.forEach(v=>{
+  const id=v.customer_id;if(!id)return;
+  const item=customers.get(id)||{bill:0,paid:0};
+  item.bill+=Number(v.amount||0);item.paid+=invoicePaid[v.id]||0;customers.set(id,item);
+ });
+ let fully=0,partial=0,unpaid=0,fullyAmount=0,partialAmount=0,unpaidAmount=0;
+ customers.forEach(x=>{
+  if(x.paid>=x.bill&&x.bill>0){fully++;fullyAmount+=x.paid}
+  else if(x.paid>0){partial++;partialAmount+=x.paid}
+  else{unpaid++;unpaidAmount+=x.bill}
+ });
+ const label=new Date(month+"-01T00:00:00").toLocaleDateString("bn-BD",{month:"long",year:"numeric"});
+ $("dashboardPaymentMonth").textContent=label+" · মোট "+customers.size.toLocaleString("bn-BD")+" জনের বিল";
+ $("dashboardFullyPaidCount").textContent=fully.toLocaleString("bn-BD")+" জন";
+ $("dashboardPartialPaidCount").textContent=partial.toLocaleString("bn-BD")+" জন";
+ $("dashboardUnpaidCount").textContent=unpaid.toLocaleString("bn-BD")+" জন";
+ $("dashboardFullyPaidAmount").textContent="আদায় "+money(fullyAmount);
+ $("dashboardPartialPaidAmount").textContent="আদায় "+money(partialAmount);
+ $("dashboardUnpaidAmount").textContent="বকেয়া "+money(unpaidAmount);
+}
+
 function renderDashboardAnalytics(total,paid){
  const monthCount=Number($("dashboardPeriod")?.value||6),now=new Date(),months=[];
  for(let n=monthCount-1;n>=0;n--){const d=new Date(now.getFullYear(),now.getMonth()-n,1);months.push({key:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),label:d.toLocaleDateString("bn-BD",{month:"short"}),bill:0,paid:0})}
@@ -466,6 +504,7 @@ $("backToZoneCards").addEventListener("click",returnToZoneCards);
 $("backToCustomers").addEventListener("click",()=>{$("customerDetail").classList.add("hidden");$("customers").classList.remove("hidden");document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab==="customers"));renderCustomers()});
 $("refresh")?.addEventListener("click",async()=>{await loadData();await loadBilling()});
 $("dashboardPeriod").addEventListener("change",()=>renderDashboardAnalytics());
+$("dashboardStatusRefresh").addEventListener("click",async()=>{await loadBilling();await loadData()});
 $("dashboardGoBilling").addEventListener("click",()=>{document.querySelector('[data-tab="billing"]').click();$("invoiceGenerator").scrollIntoView({behavior:"smooth",block:"center"})});
 $("dashboardGoPayment").addEventListener("click",()=>{document.querySelector('[data-tab="billing"]').click();setTimeout(()=>$("paymentEntry").scrollIntoView({behavior:"smooth",block:"center"}),80)});
 $("mobileMenu").addEventListener("click",()=>document.querySelector(".app-sidebar").classList.toggle("sidebar-open"));
