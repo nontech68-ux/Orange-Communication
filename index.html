@@ -453,7 +453,7 @@ $("openZoneCustomers").addEventListener("click",()=>{$("customerChooser").classL
 // Obsolete zoneHomeBack listener removed; dropdown navigation has no such element.
 $("backToZoneCards").addEventListener("click",returnToZoneCards);
 $("backToCustomers").addEventListener("click",()=>{$("customerDetail").classList.add("hidden");$("customers").classList.remove("hidden");document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab==="customers"));renderCustomers()});
-$("refresh").addEventListener("click",async()=>{await loadData();await loadBilling()});
+$("refresh")?.addEventListener("click",async()=>{await loadData();await loadBilling()});
 $("dashboardPeriod").addEventListener("change",()=>renderDashboardAnalytics());
 $("dashboardGoBilling").addEventListener("click",()=>{document.querySelector('[data-tab="billing"]').click();$("invoiceGenerator").scrollIntoView({behavior:"smooth",block:"center"})});
 $("dashboardGoPayment").addEventListener("click",()=>{document.querySelector('[data-tab="billing"]').click();setTimeout(()=>$("paymentEntry").scrollIntoView({behavior:"smooth",block:"center"}),80)});
