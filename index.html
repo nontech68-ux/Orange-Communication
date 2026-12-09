@@ -570,7 +570,7 @@ async function restoreSavedPage(){
  let state=null;
  try{state=JSON.parse(localStorage.getItem("orangeCurrentPage")||sessionStorage.getItem("orangeCurrentPage")||"null")}catch(e){}
  if(!state||!state.tab)state={tab:"home"};
- const valid=["home","billing","reports","users","settings","customers","customerDetail","chat","notifications"];
+ const valid=["home","billing","reports","users","settings","customers","customerDetail","chat","notifications","locations"];
  if(!valid.includes(state.tab))state={tab:"home"};
  if(state.tab==="customers"){
   if(state.customerView==="registration"){
@@ -596,9 +596,9 @@ async function restoreSavedPage(){
  }
  if(state.tab==="users"){const nav=document.querySelector('[data-tab="users"]');document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));$("users").classList.remove("hidden");document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===nav));await loadUserManagement();if(state.profileId)await openUserProfile(state.profileId);return}
  const nav=document.querySelector('[data-tab="'+state.tab+'"]');
- if(nav)nav.click();
+ if(nav){nav.click();}
+ else{document.querySelector('[data-tab="home"]')?.click();}
  if(state.tab==="chat"&&state.conversationId)setTimeout(()=>openChatConversation(state.conversationId),300);
- else document.querySelector('[data-tab="home"]')?.click();
 }
 async function logActivity(action,details=""){
  try{if(currentUser)await db.from("activity_logs").insert({user_id:currentUser.id,user_email:currentUser.email||"",action,details:String(details).slice(0,500)})}catch(e){console.warn("activity log:",e.message)}
