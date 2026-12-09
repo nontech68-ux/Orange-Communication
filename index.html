@@ -675,8 +675,7 @@ async function loadChatConversations(){
  ]);
  if(cr.error||mr.error||ms.error){$("conversationList").innerHTML='<div class="empty">চ্যাট তালিকা লোডে সমস্যা হয়েছে। SQL ও RLS পরীক্ষা করুন।</div>';return}
  const uids=[...new Set((mr.data||[]).map(x=>x.user_id))];
- const {data:profiles}=uids.length?await db.from("profiles").select("id,full_name,email").in("id",uids):{data:[]};
- const pmap=Object.fromEntries((profiles||[]).map(x=>[x.id,x]));
+ const pmap=Object.fromEntries(chatUsers.map(x=>[x.id,x]));
  const latest={};(ms.data||[]).forEach(m=>{if(!latest[m.conversation_id])latest[m.conversation_id]=m});
  chatConversations=(cr.data||[]).map(c=>{const mem=(mr.data||[]).filter(x=>x.conversation_id===c.id);const names=mem.filter(x=>x.user_id!==currentUser.id).map(x=>chatName(pmap[x.user_id]));return {...c,members:mem,displayName:c.kind==="group"?(c.title||"গ্রুপ"):names.join(", ")||"ব্যক্তিগত চ্যাট",preview:latest[c.id]?.attachment_name?"📎 ফাইল":latest[c.id]?.body||"নতুন কথোপকথন",lastAt:latest[c.id]?.created_at||c.created_at}}).sort((a,b)=>new Date(b.lastAt)-new Date(a.lastAt));
  renderConversationList();
@@ -697,8 +696,7 @@ async function loadChatMessages(id){
  const {data,error}=await db.from("messages").select("id,sender_id,body,attachment_path,attachment_name,attachment_type,created_at").eq("conversation_id",id).order("created_at",{ascending:true}).limit(300);
  const host=$("chatMessages");host.innerHTML="";
  if(error){host.textContent="মেসেজ লোড হয়নি: "+error.message;return}
- const ids=[...new Set((data||[]).map(m=>m.sender_id))],{data:profiles}=ids.length?await db.from("profiles").select("id,full_name,email").in("id",ids):{data:[]};
- const pmap=Object.fromEntries((profiles||[]).map(p=>[p.id,p]));
+ const pmap=Object.fromEntries(chatUsers.map(p=>[p.id,p]));
  if(!data?.length){host.innerHTML='<div class="empty">এই কথোপকথনে এখনো কোনো মেসেজ নেই।</div>';return}
  for(const m of data){
   const box=document.createElement("article");box.className="chat-message"+(m.sender_id===currentUser.id?" mine":"");
