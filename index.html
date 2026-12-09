@@ -60,6 +60,29 @@ body{background:#f2f5fb;color:#17233f}.wrap{max-width:none;padding:0}
 @media(max-width:720px){#app{display:block;min-height:100vh}.app-topbar{height:62px;position:sticky;top:0;padding:0 12px}.mobile-menu{display:block}.top-search{width:auto;flex:1;padding:9px 11px;font-size:12px}.top-user{gap:6px}.top-avatar{width:33px;height:33px}.top-user small{max-width:100px}.app-sidebar{position:fixed;left:0;top:62px;width:260px;height:calc(100vh - 62px);min-height:0;transform:translateX(-105%);transition:transform .2s;box-shadow:10px 0 25px #0b173544}.app-sidebar.sidebar-open{transform:translateX(0)}#app>.tab{padding:12px}.dashboard-page{padding:12px!important}.dashboard-banner{min-height:112px;padding:17px}.dashboard-banner h1{font-size:24px}.banner-signal{font-size:35px}.banner-signal small{font-size:8px}.dashboard-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.dash-stat{padding:12px;gap:9px}.dash-stat-icon{width:42px;height:42px;font-size:20px}.dash-stat strong{font-size:18px}.dashboard-lower{grid-template-columns:1fr}.system-card{grid-column:auto}.dashboard-quick-actions{grid-template-columns:repeat(4,minmax(0,1fr))}.quick-action{font-size:9px;min-height:76px}.analytics-card{padding:13px}.zone-analytics{grid-template-columns:minmax(100px,.8fr) minmax(120px,1.2fr);gap:8px}}
 @media(max-width:390px){.dashboard-quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.zone-analytics{grid-template-columns:1fr}.zone-donut{width:145px}.top-user small{display:none}}
 
+
+/* Aligned customer directory table */
+.customer-table-shell{margin-top:12px;background:#fff;border:1px solid #e7ebf2;border-radius:13px;overflow:hidden}
+.customer-table-wrap{margin:0;overflow-x:auto}
+.customer-table{width:100%;min-width:980px;border-collapse:separate;border-spacing:0}
+.customer-table thead th{padding:13px 14px;background:#f3f5f9;color:#526078;font-size:12px;font-weight:800;white-space:nowrap;border-bottom:1px solid #e5eaf1}
+.customer-table tbody td{padding:13px 14px;background:#fff;color:#354158;font-size:12px;vertical-align:middle;border-bottom:1px solid #edf0f4;line-height:1.5}
+.customer-table tbody tr:last-child td{border-bottom:0}
+.customer-table tbody tr:hover td{background:#fbfcff}
+.customer-table-code{font-weight:800;color:#315b9b;white-space:nowrap}
+.customer-name-link{border:0;padding:0;background:transparent;color:#315b9b;font:inherit;font-weight:750;text-align:left;cursor:pointer}
+.customer-name-link:hover{text-decoration:underline}
+.customer-address-cell{min-width:150px;max-width:240px}
+.customer-fee-cell{font-weight:800;color:#26364f;white-space:nowrap}
+.customer-status-pill{display:inline-flex;align-items:center;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:750;white-space:nowrap}
+.customer-status-pill.is-active{background:#eaf8f0;color:#16804c}
+.customer-status-pill.is-inactive{background:#fff0f0;color:#c44747}
+.customer-operations{white-space:nowrap}
+.customer-action-btn{border:1px solid #dce4ef;border-radius:7px;padding:6px 9px;margin:2px;background:#fff;color:#40516b;font-size:11px;font-weight:750;cursor:pointer}
+.customer-action-btn:hover{border-color:#9fb6d8;background:#f7faff}
+.customer-action-btn.edit{color:#b65c17;border-color:#f4d2b8}
+.customer-action-btn.delete{color:#bd4141;border-color:#f1caca}
+@media print{.customer-table{min-width:0}.customer-table thead th,.customer-table tbody td{font-size:9px;padding:6px 5px}.customer-operations,.customer-operations-heading{display:none!important}.customer-address-cell{max-width:none}}
 </style>
 </head>
 <body>
@@ -112,7 +135,7 @@ body{background:#f2f5fb;color:#17233f}.wrap{max-width:none;padding:0}
 <div id="customerFullView" class="hidden">
  <div id="customerDirectoryView">
   <div class="customer-view-top"><h2>পূর্ণাঙ্গ গ্রাহক তালিকা</h2><button class="btn" id="openCustomerRegistration" type="button">＋ নতুন গ্রাহক নিবন্ধন</button></div>
-  <div id="customerListBlock"><div class="section"><h2>গ্রাহক তালিকা</h2><div class="toolbar list-controls"><label class="field">খুঁজুন<input id="customerSearch" placeholder="কোড, নাম বা মোবাইল"></label><label class="field">তালিকার ধরন<select id="listMode"><option value="all">সার্বজনীন তালিকা (সব গ্রাহক)</option><option value="zone">জোনভিত্তিক তালিকা</option></select></label><label class="field" id="zoneFilterWrap">জোন নির্বাচন<select id="zoneFilter"><option value="">সব জোন</option></select></label><button class="btn" id="printList" type="button">PDF / প্রিন্ট</button></div><div class="print-title" id="printTitle">Orange Communication — গ্রাহক তালিকা</div><div id="customerCards" class="customer-card-grid"><div class="empty">গ্রাহক তালিকা লোড হচ্ছে...</div></div><div id="listCount" class="muted"></div></div></div>
+  <div id="customerListBlock"><div class="section"><h2>গ্রাহক তালিকা</h2><div class="toolbar list-controls"><label class="field">খুঁজুন<input id="customerSearch" placeholder="কোড, নাম বা মোবাইল"></label><label class="field">তালিকার ধরন<select id="listMode"><option value="all">সার্বজনীন তালিকা (সব গ্রাহক)</option><option value="zone">জোনভিত্তিক তালিকা</option></select></label><label class="field" id="zoneFilterWrap">জোন নির্বাচন<select id="zoneFilter"><option value="">সব জোন</option></select></label><button class="btn" id="printList" type="button">PDF / প্রিন্ট</button></div><div class="print-title" id="printTitle">Orange Communication — গ্রাহক তালিকা</div><div class="customer-table-shell"><div class="tablewrap customer-table-wrap"><table class="customer-table"><thead><tr><th>গ্রাহক কোড</th><th>গ্রাহকের নাম</th><th>মোবাইল</th><th>ঠিকানা</th><th>মাসিক বিল</th><th>জোন</th><th>স্ট্যাটাস</th><th class="customer-operations-heading">অপারেশন</th></tr></thead><tbody id="customerCards"><tr><td colspan="8" class="empty">গ্রাহক তালিকা লোড হচ্ছে...</td></tr></tbody></table></div></div><div id="listCount" class="muted"></div></div></div>
 
  </div>
  <div id="customerRegistrationView" class="hidden">
@@ -293,21 +316,30 @@ function renderCustomers(){
  const q=($("customerSearch")?.value||"").trim().toLowerCase();
  if(q)rows=rows.filter(x=>[x.customer_code,x.full_name,x.phone||"",x.address||""].some(v=>String(v).toLowerCase().includes(q)));
  const host=$("customerCards");host.innerHTML="";
- if(!rows.length){host.innerHTML='<div class="empty">এই তালিকায় কোনো গ্রাহক পাওয়া যায়নি।</div>'}
+ if(!rows.length)host.innerHTML='<tr><td colspan="8" class="empty">এই তালিকায় কোনো গ্রাহক পাওয়া যায়নি।</td></tr>';
  rows.forEach(x=>{
   const zoneName=zones.find(z=>z.id===x.zone_id)?.name||"জোন নির্ধারিত নয়";
   const active=x.connection_status==="active";
-  const card=document.createElement("button");card.type="button";card.className="customer-card";
-  card.setAttribute("aria-label",x.full_name+" — বিস্তারিত");
-  card.innerHTML='<span class="customer-card-head"><span class="customer-card-code">'+escapeHtml(x.customer_code||"কোড নেই")+'</span><span class="customer-card-status '+(active?'':'inactive')+'">'+(active?'সক্রিয়':'নিষ্ক্রিয়')+'</span></span>'+
-   '<span class="customer-card-name">'+escapeHtml(x.full_name||"নাম নেই")+'</span>'+
-   '<span class="customer-card-info"><span class="customer-card-info-row">☎ <b>'+escapeHtml(x.phone||"মোবাইল নম্বর নেই")+'</b></span><span class="customer-card-info-row">⌖ '+escapeHtml(x.address||"ঠিকানা দেওয়া নেই")+'</span></span>'+
-   '<span class="customer-card-foot"><span class="customer-card-fee">৳ '+Number(x.monthly_fee||0).toLocaleString("en-BD")+' <small>/ মাস</small></span><span class="customer-card-zone">'+escapeHtml(zoneName)+'</span></span><span class="customer-card-arrow">↗</span>';
-  card.addEventListener("click",()=>openCustomerDetail(x.id));host.appendChild(card);
+  const tr=document.createElement("tr");
+  tr.innerHTML='<td><span class="customer-table-code">'+escapeHtml(x.customer_code||"কোড নেই")+'</span></td>'+
+   '<td><button type="button" class="customer-name-link" data-action="details">'+escapeHtml(x.full_name||"নাম নেই")+'</button></td>'+
+   '<td>'+escapeHtml(x.phone||"—")+'</td>'+
+   '<td class="customer-address-cell">'+escapeHtml(x.address||"—")+'</td>'+
+   '<td class="customer-fee-cell">৳ '+Number(x.monthly_fee||0).toLocaleString("en-BD")+'</td>'+
+   '<td>'+escapeHtml(zoneName)+'</td>'+
+   '<td><span class="customer-status-pill '+(active?'is-active':'is-inactive')+'">'+(active?'সক্রিয়':'নিষ্ক্রিয়')+'</span></td>'+
+   '<td class="customer-operations"><button type="button" class="customer-action-btn" data-action="details">বিস্তারিত</button><button type="button" class="customer-action-btn edit" data-action="edit">এডিট</button><button type="button" class="customer-action-btn delete" data-action="delete">ডিলিট</button></td>';
+  tr.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",async e=>{
+   e.stopPropagation();
+   if(btn.dataset.action==="details")await openCustomerDetail(x.id);
+   else if(btn.dataset.action==="edit")await editCustomer(x);
+   else if(btn.dataset.action==="delete")await deleteCustomer(x);
+  }));
+  host.appendChild(tr);
  });
  const zoneName=zones.find(z=>z.id===zoneId)?.name;
  $("printTitle").textContent="Orange Communication — "+(mode==="zone"?(zoneName||"জোনভিত্তিক"):"সার্বজনীন")+" গ্রাহক তালিকা";
- $("listCount").textContent="মোট "+rows.length+" জন গ্রাহক";
+ $("listCount").textContent="মোট "+rows.length.toLocaleString("bn-BD")+" জন গ্রাহক";
 }
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 async function openCustomerDetail(customerId){
