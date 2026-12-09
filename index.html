@@ -131,6 +131,12 @@ body{background:#f2f5fb;color:#17233f}.wrap{max-width:none;padding:0}
  body.print-customer-history #customerHistoryPrintTitle{display:block!important;font-size:20px;font-weight:800;margin:0 0 14px;color:#172033}
  body.print-customer-history #detailHeading{font-size:18px;margin:0 0 12px}
 }
+ 
+.nav-badge{margin-left:auto;background:#ef4444;color:#fff;border-radius:20px;padding:2px 7px;font-size:10px;font-style:normal;font-weight:800}
+.chat-page,.notifications-page{padding:0;overflow:hidden}.chat-hero,.notification-hero{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 24px;background:linear-gradient(115deg,#17264b,#244477);color:#fff}.chat-hero span,.notification-hero span{font-size:10px;letter-spacing:1.4px;color:#bcd0ef;font-weight:800}.chat-hero h2,.notification-hero h2{margin:7px 0;font-size:23px}.chat-hero p,.notification-hero p{margin:0;color:#d5e0f2;font-size:12px}.chat-hero-icon{width:48px;height:48px;border-radius:15px;background:#ffffff18;border:1px solid #ffffff44;display:grid;place-items:center;font-size:25px}
+.chat-toolbar{display:grid;grid-template-columns:minmax(150px,1fr) auto minmax(150px,1fr) minmax(180px,1fr) auto;gap:9px;align-items:end;padding:13px 16px;background:#f8faff;border-bottom:1px solid #e8edf5}.chat-toolbar .field{margin:0;min-width:0}.chat-toolbar input,.chat-toolbar select{width:100%;padding:9px;border:1px solid #d8e0eb;border-radius:8px;margin-top:5px}.chat-toolbar select[multiple]{height:68px}.chat-layout{display:grid;grid-template-columns:minmax(210px,30%) 1fr;min-height:520px}.chat-list-panel{border-right:1px solid #e8edf5;background:#fbfcff;min-width:0}.chat-list-heading{padding:15px;border-bottom:1px solid #e8edf5;display:flex;justify-content:space-between;align-items:center}.conversation-list{max-height:470px;overflow:auto}.conversation-item{width:100%;border:0;border-bottom:1px solid #edf0f5;background:transparent;text-align:left;padding:13px 14px;cursor:pointer;color:#25324b}.conversation-item.active,.conversation-item:hover{background:#fff3e9}.conversation-item b,.conversation-item small,.conversation-item span{display:block}.conversation-item b{font-size:13px}.conversation-item small{font-size:11px;color:#8590a4;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.conversation-item span{font-size:10px;color:#e97832;margin-top:4px}.chat-room{display:flex;flex-direction:column;min-width:0;background:#fff}.chat-room-heading{padding:15px 17px;border-bottom:1px solid #e8edf5}.chat-room-heading b,.chat-room-heading small{display:block}.chat-room-heading b{font-size:14px;color:#25324b}.chat-room-heading small{font-size:11px;color:#8792a5;margin-top:4px}.chat-messages{height:390px;overflow:auto;padding:15px;background:linear-gradient(#fbfcff,#fff);display:flex;flex-direction:column;gap:9px}.chat-message{max-width:82%;align-self:flex-start;border:1px solid #e9edf4;background:#fff;border-radius:12px 12px 12px 3px;padding:9px 11px;box-shadow:0 3px 10px #17203308}.chat-message.mine{align-self:flex-end;background:#fff3e9;border-color:#ffdfc6;border-radius:12px 12px 3px 12px}.chat-message-author{font-size:10px;font-weight:800;color:#d76522;margin-bottom:4px}.chat-message-body{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;color:#27344c}.chat-message time{display:block;text-align:right;color:#929bad;font-size:9px;margin-top:5px}.chat-message a{display:inline-block;margin-top:6px;color:#2563eb;font-size:12px;overflow-wrap:anywhere}.chat-compose{display:flex;align-items:center;gap:8px;padding:12px;border-top:1px solid #e8edf5}.chat-compose input:not([type=file]){flex:1;min-width:0;padding:11px;border:1px solid #dce3ed;border-radius:9px}.chat-compose input:disabled{background:#f3f5f8}.chat-attach{width:38px;height:38px;display:grid;place-items:center;border-radius:9px;background:#fff1e8;color:#e97832;font-size:24px;cursor:pointer}.chat-footnote{padding:0 16px 13px;color:#929bad;font-size:10px}.notification-toolbar{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 9px}.notification-list{padding:0 16px 18px}.notification-item{display:flex;gap:12px;align-items:flex-start;padding:14px;border-bottom:1px solid #edf0f5;cursor:pointer;border-radius:10px}.notification-item.unread{background:#fff8f2}.notification-icon{width:36px;height:36px;border-radius:11px;background:#fff0e4;color:#df702d;display:grid;place-items:center;flex:none}.notification-copy{min-width:0;flex:1}.notification-copy b,.notification-copy small,.notification-copy span{display:block}.notification-copy b{font-size:13px;color:#25324b}.notification-copy small{font-size:12px;color:#68758b;margin-top:4px;line-height:1.5}.notification-copy span{font-size:10px;color:#9aa3b2;margin-top:5px}.notification-dot{width:8px;height:8px;background:#f97316;border-radius:50%;margin-top:5px;flex:none}
+@media(max-width:850px){.chat-toolbar{grid-template-columns:1fr 1fr}.chat-layout{grid-template-columns:1fr}.chat-list-panel{border-right:0;border-bottom:1px solid #e8edf5}.conversation-list{max-height:210px}.chat-messages{height:330px}}
+@media(max-width:520px){.chat-hero,.notification-hero{padding:18px 14px}.chat-hero h2,.notification-hero h2{font-size:20px}.chat-toolbar{grid-template-columns:1fr 1fr;padding:11px}.chat-toolbar .field:nth-child(4){grid-column:1/-1}.chat-toolbar .btn{width:100%;padding:9px 8px}.chat-message{max-width:92%}.chat-compose{padding:9px}.notification-list{padding:0 9px 14px}}
 </style>
 </head>
 <body>
@@ -144,7 +150,7 @@ body{background:#f2f5fb;color:#17233f}.wrap{max-width:none;padding:0}
 </form><div id="loginStatus" class="status" role="status"></div>
 </section>
 <main id="app" class="hidden app-restoring">
-<header class="app-topbar"><button class="mobile-menu" id="mobileMenu" type="button" aria-label="মেনু">☰</button><div class="top-search">⌕ <span>সার্চ করুন...</span></div><div class="top-user"><span class="top-avatar">A</span><span><b>Admin</b><small id="topUserEmail"></small></span><span class="top-chevron">⌄</span></div></header><nav class="nav app-sidebar"><div class="sidebar-brand"><span class="sidebar-logo"><svg class="orange-logo" viewBox="0 0 200 200" role="img" aria-label="Orange Communication logo" xmlns="http://www.w3.org/2000/svg"><path d="M100 95 C45 10 8 40 8 72 C12 112 60 125 100 95Z" fill="#35d900" stroke="#139b16" stroke-width="4"/><path d="M100 95 C87 20 112 3 143 4 C150 42 129 75 100 95Z" fill="#ff9b00" stroke="#149d19" stroke-width="4"/><path d="M100 95 C130 48 195 63 194 112 C192 169 139 192 100 188 C43 190 7 155 12 108 C18 65 57 57 100 95Z" fill="none" stroke="#19bf08" stroke-width="19"/><path d="M100 95 C64 83 23 103 23 139 C22 171 54 187 93 186" fill="none" stroke="#f00012" stroke-width="17"/><path d="M100 95 C135 72 181 83 185 124 C187 154 164 177 137 183" fill="none" stroke="#ff9a00" stroke-width="17"/><circle cx="100" cy="125" r="49" fill="#fff"/><path d="M76 111 Q63 126 76 141 M87 116 Q80 126 87 136" fill="none" stroke="#f39a00" stroke-width="7" stroke-linecap="round"/><path d="M113 116 Q120 126 113 136 M124 111 Q137 126 124 141" fill="none" stroke="#20bd16" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="119" r="7" fill="#b20e18"/><path d="M100 123 L84 160 L100 151 L116 160Z" fill="#ff9a00"/><path d="M100 123 L84 160 L100 151Z" fill="#12b51c"/></svg></span><div><b><span>Orange</span><br>Communication</b><small>Connect Better, Live Better</small></div></div><button class="btn active" data-tab="home">⌂ <span>ড্যাশবোর্ড</span></button><div class="customer-nav-wrap"><button class="btn" id="customersTabButton" type="button" aria-expanded="false">♟ <span>গ্রাহক</span> <i>⌄</i></button><div id="customerDropdown" class="customer-dropdown hidden"><button type="button" data-customer-view="all">পূর্ণাঙ্গ গ্রাহক তালিকা</button><button type="button" data-customer-view="zone">জোন ভিত্তিক গ্রাহক তালিকা</button></div></div><button class="btn" data-tab="billing">▣ <span>বিল ও পেমেন্ট</span></button><button class="btn" data-tab="reports">▤ <span>আদায় ও রিপোর্ট</span></button><button class="btn" data-tab="users" data-admin-only>♙ <span>ব্যবহারকারী</span></button>
+<header class="app-topbar"><button class="mobile-menu" id="mobileMenu" type="button" aria-label="মেনু">☰</button><div class="top-search">⌕ <span>সার্চ করুন...</span></div><div class="top-user"><span class="top-avatar">A</span><span><b>Admin</b><small id="topUserEmail"></small></span><span class="top-chevron">⌄</span></div></header><nav class="nav app-sidebar"><div class="sidebar-brand"><span class="sidebar-logo"><svg class="orange-logo" viewBox="0 0 200 200" role="img" aria-label="Orange Communication logo" xmlns="http://www.w3.org/2000/svg"><path d="M100 95 C45 10 8 40 8 72 C12 112 60 125 100 95Z" fill="#35d900" stroke="#139b16" stroke-width="4"/><path d="M100 95 C87 20 112 3 143 4 C150 42 129 75 100 95Z" fill="#ff9b00" stroke="#149d19" stroke-width="4"/><path d="M100 95 C130 48 195 63 194 112 C192 169 139 192 100 188 C43 190 7 155 12 108 C18 65 57 57 100 95Z" fill="none" stroke="#19bf08" stroke-width="19"/><path d="M100 95 C64 83 23 103 23 139 C22 171 54 187 93 186" fill="none" stroke="#f00012" stroke-width="17"/><path d="M100 95 C135 72 181 83 185 124 C187 154 164 177 137 183" fill="none" stroke="#ff9a00" stroke-width="17"/><circle cx="100" cy="125" r="49" fill="#fff"/><path d="M76 111 Q63 126 76 141 M87 116 Q80 126 87 136" fill="none" stroke="#f39a00" stroke-width="7" stroke-linecap="round"/><path d="M113 116 Q120 126 113 136 M124 111 Q137 126 124 141" fill="none" stroke="#20bd16" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="119" r="7" fill="#b20e18"/><path d="M100 123 L84 160 L100 151 L116 160Z" fill="#ff9a00"/><path d="M100 123 L84 160 L100 151Z" fill="#12b51c"/></svg></span><div><b><span>Orange</span><br>Communication</b><small>Connect Better, Live Better</small></div></div><button class="btn active" data-tab="home">⌂ <span>ড্যাশবোর্ড</span></button><div class="customer-nav-wrap"><button class="btn" id="customersTabButton" type="button" aria-expanded="false">♟ <span>গ্রাহক</span> <i>⌄</i></button><div id="customerDropdown" class="customer-dropdown hidden"><button type="button" data-customer-view="all">পূর্ণাঙ্গ গ্রাহক তালিকা</button><button type="button" data-customer-view="zone">জোন ভিত্তিক গ্রাহক তালিকা</button></div></div><button class="btn" data-tab="billing">▣ <span>বিল ও পেমেন্ট</span></button><button class="btn" data-tab="reports">▤ <span>আদায় ও রিপোর্ট</span></button><button class="btn" data-tab="chat">✉ <span>যোগাযোগ</span><i id="chatNavBadge" class="nav-badge hidden">0</i></button><button class="btn" data-tab="notifications">♢ <span>নোটিফিকেশন</span><i id="notificationNavBadge" class="nav-badge hidden">0</i></button><button class="btn" data-tab="users" data-admin-only>♙ <span>ব্যবহারকারী</span></button>
 <button class="btn" data-tab="settings">⚙ <span>সেটিংস</span></button><div class="sidebar-status"><i></i><b>System Online</b><small>v1.0.0</small><small>© 2026 Orange Communication</small></div></nav>
 <section id="home" class="panel tab dashboard-page">
  <div class="dashboard-banner"><div><span>ORANGE COMMUNICATION · ISP MANAGEMENT</span><h1>Dashboard</h1><p>আপনার ইন্টারনেট সেবার সম্পূর্ণ ব্যবস্থাপনা এক জায়গায়</p></div><div class="banner-signal">◉<small>FAST INTERNET<br>BETTER CONNECTION</small></div></div>
@@ -258,6 +264,30 @@ body{background:#f2f5fb;color:#17233f}.wrap{max-width:none;padding:0}
  <div class="reports-summary-grid"><article><small>মোট ব্যবহারকারী</small><strong id="userCount">—</strong></article><article><small>সক্রিয় অ্যাকাউন্ট</small><strong id="activeUserCount">—</strong></article><article><small>সাম্প্রতিক কার্যক্রম</small><strong id="activityCount">—</strong></article></div>
  <div class="panel" id="userDirectoryPanel"><div class="analytics-title"><h2>ব্যবহারকারীদের প্রোফাইল</h2><button class="btn secondary" id="refreshUsers" type="button">↻ রিফ্রেশ</button></div><p class="muted">প্রোফাইল খুলে ব্যক্তিগত কাজের হিসাব ও লগইন ইতিহাস দেখুন।</p><div id="userManagementStatus" class="status"></div><div class="tablewrap"><table><thead><tr><th>নাম / ইমেইল</th><th>ভূমিকা</th><th>অ্যাক্সেস</th><th>অনলাইন অবস্থা</th><th>নিয়ন্ত্রণ</th></tr></thead><tbody id="userProfileRows"><tr><td colspan="5">তথ্য লোড হচ্ছে...</td></tr></tbody></table></div></div><div class="panel hidden" id="userProfileDetail"><div class="analytics-title"><h2>ব্যবহারকারীর প্রোফাইল</h2><button class="btn secondary" id="backToUsers" type="button">← সব ব্যবহারকারী</button></div><div id="userProfileDetailContent"></div></div>
  <div class="panel"><h2>সাম্প্রতিক কার্যক্রম</h2><p class="muted">লগইন, লগআউট এবং সিস্টেমে করা কাজের রেকর্ড।</p><div class="tablewrap"><table><thead><tr><th>সময়</th><th>ব্যবহারকারী</th><th>কার্যক্রম</th><th>বিবরণ</th></tr></thead><tbody id="activityRows"><tr><td colspan="4">তথ্য লোড হচ্ছে...</td></tr></tbody></table></div></div>
+</section>
+<section id="chat" class="panel tab hidden chat-page">
+ <div class="chat-hero"><div><span>ORANGE COMMUNICATION · TEAM SPACE</span><h2>অভ্যন্তরীণ যোগাযোগ</h2><p>সহকর্মীদের সঙ্গে ব্যক্তিগত ও দলগতভাবে যোগাযোগ করুন</p></div><div class="chat-hero-icon">✉</div></div>
+ <div class="chat-toolbar">
+  <label class="field">নতুন ব্যক্তিগত চ্যাট<select id="chatDirectUser"><option value="">ব্যবহারকারী নির্বাচন করুন</option></select></label>
+  <button class="btn" id="startDirectChat" type="button">চ্যাট শুরু</button>
+  <label class="field">গ্রুপের নাম<input id="newGroupName" placeholder="যেমন: টেকনিক্যাল টিম"></label>
+  <label class="field">গ্রুপ সদস্য নির্বাচন<select id="newGroupMembers" multiple size="3" aria-label="গ্রুপ সদস্য নির্বাচন"></select></label>
+  <button class="btn secondary" id="createChatGroup" type="button">＋ গ্রুপ তৈরি</button>
+ </div>
+ <div class="chat-layout">
+  <aside class="chat-list-panel"><div class="chat-list-heading"><b>আপনার কথোপকথন</b><button class="smallbtn" id="refreshChats" type="button">↻</button></div><div id="conversationList" class="conversation-list"><div class="empty">চ্যাট লোড হচ্ছে...</div></div></aside>
+  <section class="chat-room"><div id="chatRoomHeading" class="chat-room-heading"><b>একটি চ্যাট নির্বাচন করুন</b><small>ব্যক্তিগত বা গ্রুপ কথোপকথন এখানে দেখা যাবে</small></div>
+   <div id="chatMessages" class="chat-messages"><div class="empty">কথোপকথন শুরু করতে বাম পাশ থেকে কাউকে নির্বাচন করুন।</div></div>
+   <form id="chatMessageForm" class="chat-compose"><label class="chat-attach" for="chatAttachment" title="ছবি বা ফাইল যুক্ত করুন">＋</label><input id="chatAttachment" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.pdf,.doc,.docx,.txt" hidden><input id="chatMessageInput" placeholder="আপনার মেসেজ লিখুন..." maxlength="4000" autocomplete="off" disabled><button class="btn" id="sendChatMessage" type="submit" disabled>পাঠান</button></form>
+   <div id="chatStatus" class="status"></div>
+  </section>
+ </div>
+ <p class="chat-footnote">ফাইল সর্বোচ্চ ৫ MB। কল সুবিধা এই ব্যবস্থায় অন্তর্ভুক্ত নয়।</p>
+</section>
+<section id="notifications" class="panel tab hidden notifications-page">
+ <div class="notification-hero"><div><span>ORANGE COMMUNICATION · ALERTS</span><h2>নোটিফিকেশন</h2><p>বিল, পেমেন্ট ও অভ্যন্তরীণ মেসেজের আপডেট</p></div><button class="btn" id="markAllNotifications" type="button">সব পড়া হয়েছে</button></div>
+ <div class="notification-toolbar"><b>সাম্প্রতিক নোটিফিকেশন</b><button class="smallbtn" id="refreshNotifications" type="button">↻ আপডেট</button></div>
+ <div id="notificationList" class="notification-list"><div class="empty">নোটিফিকেশন লোড হচ্ছে...</div></div>
 </section>
 <section id="settings" class="panel tab hidden settings-page"><h2>সেটিংস</h2><p class="muted">অ্যাকাউন্ট ও সিস্টেম সংক্রান্ত সেটিংস</p><div class="settings-account"><div class="settings-avatar">👤</div><div><strong>লগইন করা অ্যাকাউন্ট</strong><div id="userEmail" class="muted">—</div></div></div><div class="settings-card"><div><strong>অ্যাকাউন্ট থেকে বের হওয়া</strong><p class="muted">এই ডিভাইস থেকে নিরাপদে লগআউট করুন।</p></div><button class="btn secondary" id="logout" type="button">লগআউট</button></div></section>
 </main>
@@ -504,7 +534,7 @@ async function restoreSavedPage(){
  let state=null;
  try{state=JSON.parse(localStorage.getItem("orangeCurrentPage")||sessionStorage.getItem("orangeCurrentPage")||"null")}catch(e){}
  if(!state||!state.tab)state={tab:"home"};
- const valid=["home","billing","reports","users","settings","customers","customerDetail"];
+ const valid=["home","billing","reports","users","settings","customers","customerDetail","chat","notifications"];
  if(!valid.includes(state.tab))state={tab:"home"};
  if(state.tab==="customers"){
   if(state.customerView==="registration"){
@@ -531,6 +561,7 @@ async function restoreSavedPage(){
  if(state.tab==="users"){const nav=document.querySelector('[data-tab="users"]');document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));$("users").classList.remove("hidden");document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===nav));await loadUserManagement();if(state.profileId)await openUserProfile(state.profileId);return}
  const nav=document.querySelector('[data-tab="'+state.tab+'"]');
  if(nav)nav.click();
+ if(state.tab==="chat"&&state.conversationId)setTimeout(()=>openChatConversation(state.conversationId),300);
  else document.querySelector('[data-tab="home"]')?.click();
 }
 async function logActivity(action,details=""){
@@ -618,6 +649,101 @@ async function openUserProfile(userId){
 }
 $("backToUsers")?.addEventListener("click",()=>{savePageState({tab:"users"});$("userProfileDetail").classList.add("hidden");$("userDirectoryPanel").classList.remove("hidden")});
 $("refreshUsers")?.addEventListener("click",loadUserManagement);
+
+// Internal team chat and notification center
+let chatUsers=[],chatConversations=[],activeConversationId=null,chatRealtime=null,notificationRealtime=null;
+const chatName=(u)=>u?.full_name||u?.email||"ব্যবহারকারী";
+const chatTime=(v)=>new Date(v).toLocaleString("bn-BD",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+async function loadChatDirectory(){
+ const {data,error}=await db.rpc("get_chat_directory");
+ if(error){msg("chatStatus","ব্যবহারকারী তালিকা পাওয়া যায়নি। Supabase SQL পরিবর্তন চালানো হয়েছে কি না দেখুন: "+error.message);return}
+ chatUsers=(data||[]).filter(u=>u.id!==currentUser.id);
+ const one=$("chatDirectUser"),many=$("newGroupMembers");
+ one.innerHTML='<option value="">ব্যবহারকারী নির্বাচন করুন</option>';
+ many.innerHTML="";
+ chatUsers.forEach(u=>{const label=chatName(u);const a=document.createElement("option");a.value=u.id;a.textContent=label;one.appendChild(a);const b=document.createElement("option");b.value=u.id;b.textContent=label;many.appendChild(b)});
+}
+async function loadChatConversations(){
+ const {data:members,error}=await db.from("conversation_members").select("conversation_id").eq("user_id",currentUser.id);
+ if(error){$("conversationList").innerHTML='<div class="empty">চ্যাট লোড হয়নি: '+escapeHtml(error.message)+'</div>';return}
+ const ids=[...new Set((members||[]).map(x=>x.conversation_id))];
+ if(!ids.length){chatConversations=[];$("conversationList").innerHTML='<div class="empty">এখনো কোনো চ্যাট নেই। উপরে ব্যবহারকারী নির্বাচন করে চ্যাট শুরু করুন।</div>';return}
+ const [cr,mr,ms]=await Promise.all([
+  db.from("conversations").select("id,kind,title,created_at").in("id",ids).order("created_at",{ascending:false}),
+  db.from("conversation_members").select("conversation_id,user_id").in("conversation_id",ids),
+  db.from("messages").select("conversation_id,body,created_at,sender_id,attachment_name").in("conversation_id",ids).order("created_at",{ascending:false}).limit(500)
+ ]);
+ if(cr.error||mr.error||ms.error){$("conversationList").innerHTML='<div class="empty">চ্যাট তালিকা লোডে সমস্যা হয়েছে। SQL ও RLS পরীক্ষা করুন।</div>';return}
+ const uids=[...new Set((mr.data||[]).map(x=>x.user_id))];
+ const {data:profiles}=uids.length?await db.from("profiles").select("id,full_name,email").in("id",uids):{data:[]};
+ const pmap=Object.fromEntries((profiles||[]).map(x=>[x.id,x]));
+ const latest={};(ms.data||[]).forEach(m=>{if(!latest[m.conversation_id])latest[m.conversation_id]=m});
+ chatConversations=(cr.data||[]).map(c=>{const mem=(mr.data||[]).filter(x=>x.conversation_id===c.id);const names=mem.filter(x=>x.user_id!==currentUser.id).map(x=>chatName(pmap[x.user_id]));return {...c,members:mem,displayName:c.kind==="group"?(c.title||"গ্রুপ"):names.join(", ")||"ব্যক্তিগত চ্যাট",preview:latest[c.id]?.attachment_name?"📎 ফাইল":latest[c.id]?.body||"নতুন কথোপকথন",lastAt:latest[c.id]?.created_at||c.created_at}}).sort((a,b)=>new Date(b.lastAt)-new Date(a.lastAt));
+ renderConversationList();
+}
+function renderConversationList(){
+ const host=$("conversationList");host.innerHTML="";
+ if(!chatConversations.length){host.innerHTML='<div class="empty">এখনো কোনো চ্যাট নেই।</div>';return}
+ chatConversations.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="conversation-item"+(activeConversationId===c.id?" active":"");const name=document.createElement("b");name.textContent=(c.kind==="group"?"👥 ":"")+c.displayName;const preview=document.createElement("small");preview.textContent=c.preview;const time=document.createElement("span");time.textContent=chatTime(c.lastAt);b.append(name,preview,time);b.addEventListener("click",()=>openChatConversation(c.id));host.appendChild(b)});
+}
+async function openChatConversation(id){
+ activeConversationId=id;const c=chatConversations.find(x=>x.id===id);if(!c)return;
+ $("chatRoomHeading").innerHTML="";const title=document.createElement("b");title.textContent=c.displayName;const sub=document.createElement("small");sub.textContent=c.kind==="group"?"গ্রুপ কথোপকথন · "+c.members.length+" জন সদস্য":"ব্যক্তিগত কথোপকথন";$("chatRoomHeading").append(title,sub);
+ $("chatMessageInput").disabled=false;$("sendChatMessage").disabled=false;
+ await db.from("conversation_members").update({last_read_at:new Date().toISOString()}).eq("conversation_id",id).eq("user_id",currentUser.id);
+ await loadChatMessages(id);renderConversationList();savePageState({tab:"chat",conversationId:id});
+}
+async function loadChatMessages(id){
+ const {data,error}=await db.from("messages").select("id,sender_id,body,attachment_path,attachment_name,attachment_type,created_at").eq("conversation_id",id).order("created_at",{ascending:true}).limit(300);
+ const host=$("chatMessages");host.innerHTML="";
+ if(error){host.textContent="মেসেজ লোড হয়নি: "+error.message;return}
+ const ids=[...new Set((data||[]).map(m=>m.sender_id))],{data:profiles}=ids.length?await db.from("profiles").select("id,full_name,email").in("id",ids):{data:[]};
+ const pmap=Object.fromEntries((profiles||[]).map(p=>[p.id,p]));
+ if(!data?.length){host.innerHTML='<div class="empty">এই কথোপকথনে এখনো কোনো মেসেজ নেই।</div>';return}
+ for(const m of data){
+  const box=document.createElement("article");box.className="chat-message"+(m.sender_id===currentUser.id?" mine":"");
+  if(m.sender_id!==currentUser.id){const author=document.createElement("div");author.className="chat-message-author";author.textContent=chatName(pmap[m.sender_id]);box.appendChild(author)}
+  if(m.body){const body=document.createElement("div");body.className="chat-message-body";body.textContent=m.body;box.appendChild(body)}
+  if(m.attachment_path){const {data:file}=await db.storage.from("orange-chat-files").createSignedUrl(m.attachment_path,3600);if(file?.signedUrl){const a=document.createElement("a");a.href=file.signedUrl;a.target="_blank";a.rel="noopener";a.textContent="📎 "+(m.attachment_name||"ফাইল খুলুন");box.appendChild(a)}}
+  const time=document.createElement("time");time.textContent=chatTime(m.created_at);box.appendChild(time);host.appendChild(box);
+ }
+ host.scrollTop=host.scrollHeight;
+}
+$("startDirectChat").addEventListener("click",async()=>{const other=$("chatDirectUser").value;if(!other){msg("chatStatus","আগে একজন ব্যবহারকারী নির্বাচন করুন।");return}const {data,error}=await db.rpc("create_or_get_direct_conversation",{p_other:other});if(error){msg("chatStatus","চ্যাট শুরু হয়নি: "+error.message);return}msg("chatStatus","");await loadChatConversations();await openChatConversation(data)});
+$("createChatGroup").addEventListener("click",async()=>{const title=$("newGroupName").value.trim(),ids=[...$("newGroupMembers").selectedOptions].map(o=>o.value);if(!title||!ids.length){msg("chatStatus","গ্রুপের নাম ও অন্তত একজন সদস্য নির্বাচন করুন।");return}const {data,error}=await db.rpc("create_group_conversation",{p_title:title,p_members:ids});if(error){msg("chatStatus","গ্রুপ তৈরি হয়নি: "+error.message);return}$("newGroupName").value="";[...$("newGroupMembers").options].forEach(o=>o.selected=false);msg("chatStatus","গ্রুপ তৈরি হয়েছে।");await loadChatConversations();await openChatConversation(data)});
+$("refreshChats").addEventListener("click",loadChatConversations);
+$("chatMessageForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!activeConversationId)return;
+ const body=$("chatMessageInput").value.trim(),file=$("chatAttachment").files[0];if(!body&&!file)return;
+ if(file&&file.size>5242880){msg("chatStatus","ফাইলের আকার ৫ MB-এর বেশি হতে পারবে না।");return}
+ $("sendChatMessage").disabled=true;msg("chatStatus","পাঠানো হচ্ছে...");
+ let path=null;
+ if(file){const clean=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");path=activeConversationId+"/"+Date.now()+"_"+clean;const {error}=await db.storage.from("orange-chat-files").upload(path,file,{upsert:false,contentType:file.type||"application/octet-stream"});if(error){msg("chatStatus","ফাইল আপলোড হয়নি: "+error.message);$("sendChatMessage").disabled=false;return}}
+ const {error}=await db.from("messages").insert({conversation_id:activeConversationId,sender_id:currentUser.id,body:body||null,attachment_path:path,attachment_name:file?.name||null,attachment_type:file?.type||null});
+ if(error){msg("chatStatus","মেসেজ পাঠানো যায়নি: "+error.message);$("sendChatMessage").disabled=false;return}
+ $("chatMessageInput").value="";$("chatAttachment").value="";msg("chatStatus","");await loadChatMessages(activeConversationId);await loadChatConversations();$("sendChatMessage").disabled=false;
+});
+async function loadNotifications(){
+ const {data,error}=await db.from("notifications").select("id,actor_id,kind,title,body,target_type,target_id,is_read,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(100);
+ const host=$("notificationList");if(error){host.textContent="নোটিফিকেশন লোড হয়নি: "+error.message;return}
+ const rows=data||[],unread=rows.filter(x=>!x.is_read).length;
+ $("notificationNavBadge").textContent=unread>99?"99+":String(unread);$("notificationNavBadge").classList.toggle("hidden",unread===0);
+ host.innerHTML="";
+ if(!rows.length){host.innerHTML='<div class="empty">এখনো কোনো নোটিফিকেশন নেই।</div>';return}
+ rows.forEach(n=>{const item=document.createElement("article");item.className="notification-item"+(!n.is_read?" unread":"");const icon=document.createElement("div");icon.className="notification-icon";icon.textContent=n.kind==="payment"?"৳":"✉";const copy=document.createElement("div");copy.className="notification-copy";const title=document.createElement("b");title.textContent=n.title;const body=document.createElement("small");body.textContent=n.body||"";const time=document.createElement("span");time.textContent=chatTime(n.created_at);copy.append(title,body,time);item.append(icon,copy);if(!n.is_read){const dot=document.createElement("i");dot.className="notification-dot";item.appendChild(dot)}item.addEventListener("click",async()=>{if(!n.is_read)await db.from("notifications").update({is_read:true}).eq("id",n.id);if(n.target_type==="conversation"&&n.target_id){document.querySelector('[data-tab="chat"]').click();await loadChatConversations();await openChatConversation(n.target_id)}else if(n.target_type==="customer"&&n.target_id){document.querySelector('[data-tab="customers"]').click();await openCustomerDetail(n.target_id)}await loadNotifications()});host.appendChild(item)});
+}
+$("refreshNotifications").addEventListener("click",loadNotifications);
+$("markAllNotifications").addEventListener("click",async()=>{const {error}=await db.from("notifications").update({is_read:true}).eq("user_id",currentUser.id).eq("is_read",false);if(error){msg("chatStatus","নোটিফিকেশন আপডেট হয়নি: "+error.message);return}await loadNotifications()});
+async function startChatRealtime(){
+ if(chatRealtime)await db.removeChannel(chatRealtime);
+ chatRealtime=db.channel("orange-chat-"+currentUser.id).on("postgres_changes",{event:"*",schema:"public",table:"messages"},async payload=>{await loadChatConversations();if(activeConversationId&&(payload.new?.conversation_id===activeConversationId||payload.old?.conversation_id===activeConversationId))await loadChatMessages(activeConversationId)}).subscribe();
+ if(notificationRealtime)await db.removeChannel(notificationRealtime);
+ notificationRealtime=db.channel("orange-notifications-"+currentUser.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"notifications",filter:"user_id=eq."+currentUser.id},loadNotifications).subscribe();
+}
+async function loadCommunicationFeatures(){
+ await loadChatDirectory();await loadChatConversations();await loadNotifications();await startChatRealtime();
+}
+
 async function enterAdmin(user,recordLogin=true){
  const {data:profile,error}=await db.from("profiles").select("role,full_name,is_active").eq("id",user.id).maybeSingle();
  if(error||!profile||!["admin","staff"].includes(profile.role)){
@@ -631,7 +757,7 @@ async function enterAdmin(user,recordLogin=true){
  if(recordLogin)await logActivity("login","সফল লগইন");startPresence();
  $("login").classList.add("hidden");$("app").classList.add("app-restoring");$("app").classList.remove("hidden");
  document.querySelectorAll("[data-admin-only]").forEach(el=>el.classList.toggle("hidden",currentUserRole!=="admin"));
- $("userEmail").textContent=user.email||"";if($("topUserEmail"))$("topUserEmail").textContent=user.email||"";await loadZones();await loadData();await loadBilling();await loadCollectionReports();await restoreSavedPage();$("app").classList.remove("app-restoring");return true;
+ $("userEmail").textContent=user.email||"";if($("topUserEmail"))$("topUserEmail").textContent=user.email||"";await loadZones();await loadData();await loadBilling();await loadCollectionReports();await loadCommunicationFeatures();await restoreSavedPage();$("app").classList.remove("app-restoring");return true;
 }
 async function loadData(){
  try{const [customers,i,p]=await Promise.all([fetchAllCustomers(),db.from("invoices").select("id",{count:"exact",head:true}),db.from("payments").select("amount")]);customersCache=customers;
@@ -688,7 +814,7 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",as
  document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));$(b.dataset.tab).classList.remove("hidden");
  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
  $("customerDropdown").classList.add("hidden");$("customersTabButton").setAttribute("aria-expanded","false");
- if(b.dataset.tab==="billing")await loadBilling();if(b.dataset.tab==="reports")await loadCollectionReports();if(b.dataset.tab==="users")await loadUserManagement();
+ if(b.dataset.tab==="billing")await loadBilling();if(b.dataset.tab==="reports")await loadCollectionReports();if(b.dataset.tab==="users")await loadUserManagement();if(b.dataset.tab==="chat"){await loadChatDirectory();await loadChatConversations()}if(b.dataset.tab==="notifications")await loadNotifications();
 }));
 $("customersTabButton").addEventListener("click",()=>{
  const menu=$("customerDropdown"),opening=menu.classList.contains("hidden");
