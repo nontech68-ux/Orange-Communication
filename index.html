@@ -686,7 +686,7 @@ async function loadChatDirectory(){
 }
 async function loadChatConversations(){
  const {data:members,error}=await db.from("conversation_members").select("conversation_id").eq("user_id",currentUser.id);
- if(error){$("conversationList").innerHTML='<div class="empty">চ্যাট লোড হয়নি: '+escapeHtml(error.message)+'</div>';return}
+ if(error){chatConversations=[];renderConversationList();msg("chatStatus","চ্যাটের পুরোনো তালিকা লোডে অনুমতির সমস্যা আছে। Supabase access ঠিক করলে মেসেজ চালু হবে: "+error.message);return}
  const ids=[...new Set((members||[]).map(x=>x.conversation_id))];
  if(!ids.length){chatConversations=[];$("conversationList").innerHTML='<div class="empty">এখনো কোনো চ্যাট নেই। উপরে ব্যবহারকারী নির্বাচন করে চ্যাট শুরু করুন।</div>';return}
  const [cr,mr,ms]=await Promise.all([
