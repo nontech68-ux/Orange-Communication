@@ -463,7 +463,7 @@ async function generateMonthlyInvoices(){
  const {error}=await db.from("invoices").insert({invoice_number:invoiceNo,customer_id:c.id,billing_month:billDate,amount:Number(c.monthly_fee),paid_amount:0,status:"unpaid"});
  if(!error)made++;else if(error.code==="23505")skipped++;else failed++;
  }
- msg("invoiceStatus","নতুন বিল: "+made+"টি, আগে ছিল: "+skipped+"টি, সমস্যা: "+failed+"টি।");
+ msg("invoiceStatus","নতুন বিল: "+made+"টি, আগে ছিল: "+skipped+"টি, সমস্যা: "+failed+"টি।");await logActivity("invoices_generated",month+" মাসে "+made+"টি বিল তৈরি");
  await loadBilling();await loadData();$("generateInvoices").disabled=false;
 }
 
@@ -530,7 +530,7 @@ async function loadUserManagement(){
 }
 $("refreshUsers")?.addEventListener("click",loadUserManagement);
 async function enterAdmin(user){
- const {data:profile,error}=await db.from("profiles").select("role,full_name").eq("id",user.id).maybeSingle();
+ const {data:profile,error}=await db.from("profiles").select("role,full_name,is_active").eq("id",user.id).maybeSingle();
  if(error||!profile||!["admin","staff"].includes(profile.role)){
   await db.auth.signOut();
   $("app").classList.add("hidden");$("login").classList.remove("hidden");
@@ -570,13 +570,13 @@ $("loginForm").addEventListener("submit",async e=>{
  }
 });
 window.__orangeLoginHandlerReady=true;
-$("logout").addEventListener("click",async()=>{await db.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden");$("loginForm").reset();$("loginBtn").disabled=false;msg("loginStatus","")});
+$("logout").addEventListener("click",async()=>{await logActivity("logout","ব্যবহারকারী লগআউট করেছেন");await db.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden");$("loginForm").reset();$("loginBtn").disabled=false;msg("loginStatus","")});
 $("customerForm").addEventListener("submit",async e=>{
  e.preventDefault();$("addCustomer").disabled=true;msg("customerStatus","Saving...");
  const ipAddress=$("custCode").value.trim();
  const record={customer_id:ipAddress,customer_code:ipAddress,full_name:$("custName").value.trim(),phone:$("custPhone").value.trim()||null,address:$("custAddress").value.trim()||null,monthly_fee:Number($("custFee").value),due_day:Number($("dueDay").value)||null,status:"active",connection_status:"active",zone_id:$("custZone").value};
  const {error}=await db.from("customers").insert(record);
- if(error){msg("customerStatus","Could not save: "+error.message)}else{$("customerForm").reset();$("custFee").value="0";$("dueDay").value="10";msg("customerStatus","Customer registered successfully.");await loadData()}
+ if(error){msg("customerStatus","Could not save: "+error.message)}else{$("customerForm").reset();$("custFee").value="0";$("dueDay").value="10";msg("customerStatus","Customer registered successfully.");await logActivity("customer_created","নতুন গ্রাহক: "+record.full_name);await loadData()}
  $("addCustomer").disabled=false
 });
 function openCustomerSection(mode){
