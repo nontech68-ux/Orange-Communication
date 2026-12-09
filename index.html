@@ -494,10 +494,15 @@ async function generateMonthlyInvoices(){
 }
 
 function savePageState(state){
- try{sessionStorage.setItem("orangeCurrentPage",JSON.stringify(state))}catch(e){}
+ try{
+  const value=JSON.stringify({...state,savedAt:Date.now()});
+  localStorage.setItem("orangeCurrentPage",value);
+  sessionStorage.setItem("orangeCurrentPage",value);
+ }catch(e){try{sessionStorage.setItem("orangeCurrentPage",JSON.stringify(state))}catch(ignore){}}
 }
 async function restoreSavedPage(){
- let state=null;try{state=JSON.parse(sessionStorage.getItem("orangeCurrentPage")||"null")}catch(e){}
+ let state=null;
+ try{state=JSON.parse(localStorage.getItem("orangeCurrentPage")||sessionStorage.getItem("orangeCurrentPage")||"null")}catch(e){}
  if(!state||!state.tab)state={tab:"home"};
  const valid=["home","billing","reports","users","settings","customers","customerDetail"];
  if(!valid.includes(state.tab))state={tab:"home"};
