@@ -474,7 +474,7 @@ function savePageState(state){
 async function restoreSavedPage(){
  let state=null;try{state=JSON.parse(sessionStorage.getItem("orangeCurrentPage")||"null")}catch(e){}
  if(!state||!state.tab)state={tab:"home"};
- const valid=["home","billing","reports","settings","customers","customerDetail"];
+ const valid=["home","billing","reports","users","settings","customers","customerDetail"];
  if(!valid.includes(state.tab))state={tab:"home"};
  if(state.tab==="customers"){
   if(state.customerView==="registration"){
