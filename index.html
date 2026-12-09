@@ -190,6 +190,11 @@ body{background:#f2f5fb;color:#17233f}.wrap{max-width:none;padding:0}
    <article class="dashboard-payment-card not-paid"><span>!</span><div><small>এখনো বিল দেননি</small><strong id="dashboardUnpaidCount">০ জন</strong><b id="dashboardUnpaidAmount">৳০</b></div></article>
   </div>
  </section>
+ <section class="reports-section" id="dashboardDailyCollection" style="margin-top:15px">
+  <div class="reports-title"><div><h3>আজকের বিল আদায়</h3><span id="dashboardDailyLabel">আজকের সকল পেমেন্টের বিস্তারিত</span></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input id="dashboardDailyDate" type="date" aria-label="আদায়ের তারিখ" style="max-width:155px;padding:8px;border:1px solid #dce3ef;border-radius:8px"><button class="btn" id="dashboardDailyRefresh" type="button">↻ আপডেট</button><button class="btn secondary" id="dashboardDailyPrint" type="button">🖨 প্রিন্ট / PDF</button></div></div>
+  <div class="reports-summary-grid"><article><small>মোট আদায়</small><strong id="dashboardDailyAmount">৳০</strong></article><article><small>পেমেন্ট এন্ট্রি</small><strong id="dashboardDailyTransactions">০</strong></article><article><small>বিল দিয়েছেন</small><strong id="dashboardDailyCustomers">০ জন</strong></article></div>
+  <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>সময়</th><th>গ্রাহক / আইডি</th><th>বিলের মাস</th><th>পরিমাণ</th><th>মাধ্যম</th><th>আদায় করেছেন</th></tr></thead><tbody id="dashboardDailyRows"><tr><td colspan="6" class="empty">তথ্য লোড হচ্ছে...</td></tr></tbody></table></div>
+ </section>
  <div class="dashboard-analytics">
   <section class="analytics-card monthly-card"><div class="analytics-title"><span class="analytics-title-icon">▥</span><h2>মাসিক বিল ও পেমেন্টের সারসংক্ষেপ</h2><select id="dashboardPeriod" aria-label="সময়সীমা"><option value="6">শেষ ৬ মাস</option><option value="12">শেষ ১২ মাস</option></select></div><div class="chart-legend"><span><i class="legend-bill"></i> মোট বিল</span><span><i class="legend-paid"></i> পরিশোধিত</span></div><div id="monthlyChart" class="monthly-chart"><div class="empty">তথ্য লোড হচ্ছে...</div></div></section>
   <section class="analytics-card zone-card"><div class="analytics-title"><span class="analytics-title-icon">⌖</span><h2>জোনভিত্তিক গ্রাহক সারসংক্ষেপ</h2></div><div id="zoneAnalytics" class="zone-analytics"><div class="empty">তথ্য লোড হচ্ছে...</div></div></section>
@@ -395,6 +400,29 @@ function renderBillingOverview(){
  const recent=$("recentPayments");if(recent){recent.innerHTML="";const latest=paymentsCache.slice(0,5);if(!latest.length)recent.innerHTML='<div class="empty">এখনো কোনো পেমেন্ট পাওয়া যায়নি।</div>';latest.forEach(p=>{const row=document.createElement("div");row.className="recent-payment";const left=document.createElement("div");const name=document.createElement("div");name.className="recent-payment-name";name.textContent=p.customers?.full_name||"গ্রাহক";const meta=document.createElement("div");meta.className="recent-payment-meta";meta.textContent=new Date(p.payment_date).toLocaleDateString("bn-BD")+" · "+(p.payment_method||"অন্যান্য");left.append(name,meta);const amount=document.createElement("div");amount.className="recent-payment-amount";amount.textContent="৳"+Number(p.amount).toLocaleString("en-BD");row.append(left,amount);recent.appendChild(row)})}
  renderDashboardAnalytics(total,paid);
  renderDashboardPaymentStatus();
+ renderDashboardDailyCollection();
+}
+
+async function renderDashboardDailyCollection(){
+ const date=$("dashboardDailyDate")?.value||new Date().toISOString().slice(0,10);
+ const rows=paymentsCache.filter(p=>String(p.payment_date||"").slice(0,10)===date).sort((a,b)=>new Date(b.payment_date)-new Date(a.payment_date));
+ const total=rows.reduce((sum,p)=>sum+Number(p.amount||0),0),customerIds=new Set(rows.map(p=>p.customer_id).filter(Boolean));
+ $("dashboardDailyLabel").textContent=new Date(date+"T00:00:00").toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"})+" · আদায়ের বিস্তারিত";
+ $("dashboardDailyAmount").textContent=money(total);$("dashboardDailyTransactions").textContent=rows.length.toLocaleString("bn-BD")+" টি";$("dashboardDailyCustomers").textContent=customerIds.size.toLocaleString("bn-BD")+" জন";
+ const ids=[...new Set(rows.map(p=>p.received_by).filter(Boolean))],recorders={};
+ if(ids.length){const {data}=await db.from("profiles").select("id,full_name,email").in("id",ids);(data||[]).forEach(u=>recorders[u.id]=u.full_name||u.email||"");}
+ const methods={cash:"নগদ",bkash:"বিকাশ",nagad:"নগদ (Nagad)",rocket:"রকেট",bank:"ব্যাংক",other:"অন্যান্য"};
+ $("dashboardDailyRows").innerHTML="";
+ rows.forEach(p=>{const c=p.customers||customersCache.find(x=>x.id===p.customer_id)||{},inv=invoicesCache.find(v=>v.id===p.invoice_id),tr=document.createElement("tr");
+ [new Date(p.payment_date).toLocaleTimeString("bn-BD",{hour:"2-digit",minute:"2-digit"}),(c.full_name||"গ্রাহক")+" · "+(c.customer_code||"আইডি নেই"),inv?.billing_month?new Date(String(inv.billing_month).slice(0,10)+"T00:00:00").toLocaleDateString("bn-BD",{month:"long",year:"numeric"}):"—",money(p.amount),methods[p.payment_method]||p.payment_method||"—",recorders[p.received_by]||(p.received_by?"ব্যবহারকারী":"তথ্য নেই")].forEach((v,i)=>{const td=document.createElement("td");td.textContent=v;if(i===3)td.style.fontWeight="800";tr.appendChild(td)});
+ $("dashboardDailyRows").appendChild(tr);});
+ if(!rows.length)$("dashboardDailyRows").innerHTML='<tr><td colspan="6" class="empty">এই তারিখে কোনো বিল আদায় হয়নি।</td></tr>';
+}
+function printDashboardDailyCollection(){
+ const date=$("dashboardDailyDate").value||new Date().toISOString().slice(0,10),rows=paymentsCache.filter(p=>String(p.payment_date||"").slice(0,10)===date).sort((a,b)=>new Date(b.payment_date)-new Date(a.payment_date)),total=rows.reduce((sum,p)=>sum+Number(p.amount||0),0),map=new Map(invoicesCache.map(v=>[v.id,v]));
+ const body=rows.map(p=>{const c=p.customers||customersCache.find(x=>x.id===p.customer_id)||{},inv=map.get(p.invoice_id);return '<tr><td>'+escapeHtml(new Date(p.payment_date).toLocaleString("bn-BD"))+'</td><td>'+escapeHtml((c.full_name||"গ্রাহক")+" · "+(c.customer_code||"—"))+'</td><td>'+escapeHtml(inv?.billing_month||"—")+'</td><td>'+escapeHtml(money(p.amount))+'</td><td>'+escapeHtml(p.payment_method||"—")+'</td></tr>'}).join("");
+ const w=window.open("","_blank");if(!w){alert("প্রিন্ট উইন্ডো খুলতে ব্রাউজারের pop-up অনুমতি দিন।");return}
+ w.document.write('<!doctype html><html lang="bn"><meta charset="utf-8"><title>দৈনিক বিল আদায় রিপোর্ট</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#17233f}h1{font-size:22px}p{color:#53627a}table{width:100%;border-collapse:collapse;margin-top:18px}th,td{border:1px solid #dce3ef;padding:9px;text-align:left;font-size:12px}th{background:#f1f5fa}.total{font-size:18px;font-weight:bold;margin:15px 0}@media print{body{padding:0}}</style><h1>Orange Communication</h1><p>দৈনিক বিল আদায় রিপোর্ট · '+escapeHtml(date)+'</p><div class="total">মোট আদায়: '+escapeHtml(money(total))+' · পেমেন্ট এন্ট্রি: '+rows.length+'</div><table><thead><tr><th>সময়</th><th>গ্রাহক / আইডি</th><th>বিলের মাস</th><th>পরিমাণ</th><th>মাধ্যম</th></tr></thead><tbody>'+body+'</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script></html>');w.document.close();
 }
 
 function renderDashboardPaymentStatus(){
@@ -986,6 +1014,9 @@ async function loadCollectionReports(){
 }
 function money(v){return "৳"+Number(v||0).toLocaleString("en-BD",{maximumFractionDigits:2})}
 $("paymentForm").addEventListener("submit",async e=>{e.preventDefault();const invoiceId=$("paymentInvoice").value,amount=Number($("paymentAmount").value),opt=$("paymentInvoice").selectedOptions[0];if(!invoiceId||amount<=0||amount>Number(opt?.dataset.balance||0)){msg("paymentStatus","সঠিক বিল ও পরিমাণ নির্বাচন করুন।");return}const invoice=invoicesCache.find(v=>v.id===invoiceId);$("savePayment").disabled=true;const {data:savedPayment,error}=await db.from("payments").insert({invoice_id:invoiceId,customer_id:invoice.customer_id,amount,payment_method:$("paymentMethod").value,transaction_id:$("paymentReference").value.trim()||null,received_by:currentUser?.id||null}).select("id").single();if(error)msg("paymentStatus","পেমেন্ট সংরক্ষণ হয়নি: "+error.message);else{$("paymentForm").reset();msg("paymentStatus","পেমেন্ট সফলভাবে সংরক্ষিত হয়েছে।");await logActivity("payment_received","৳"+amount+" · "+(invoice?.invoice_number||invoiceId));await loadBilling();await loadData();const receiptButton=document.createElement("button");receiptButton.type="button";receiptButton.className="smallbtn";receiptButton.textContent="🖨 ইনভয়েস প্রিন্ট / PDF";receiptButton.style.marginLeft="8px";receiptButton.addEventListener("click",()=>printPaymentReceipt(savedPayment.id));$("paymentStatus").appendChild(receiptButton)}$("savePayment").disabled=false});
+$("dashboardDailyDate")?.addEventListener("change",renderDashboardDailyCollection);
+$("dashboardDailyRefresh")?.addEventListener("click",renderDashboardDailyCollection);
+$("dashboardDailyPrint")?.addEventListener("click",printDashboardDailyCollection);
 $("refreshReports").addEventListener("click",loadCollectionReports);
 $("reportDate").addEventListener("change",loadCollectionReports);
 $("reportMonth").addEventListener("change",loadCollectionReports);
