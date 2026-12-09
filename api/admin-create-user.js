@@ -10,7 +10,7 @@ module.exports = async function handler(req, res) {
       if (host !== req.headers.host) return res.status(403).json({ error: "অনুমোদিত ওয়েবসাইট নয়।" });
     } catch (_) { return res.status(403).json({ error: "অনুরোধের উৎস যাচাই করা যায়নি।" }); }
   }
-  const url = process.env.SUPABASE_URL;
+  const url = process.env.SUPABASE_URL || "https://kkktzplxalvgruvdyell.supabase.co";
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !serviceKey) return res.status(500).json({ error: "সার্ভারের Supabase Admin সেটিংস এখনো যুক্ত করা হয়নি।" });
   const authHeader = req.headers.authorization || "";
