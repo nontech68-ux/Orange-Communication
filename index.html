@@ -459,7 +459,10 @@ async function openCustomerDetail(customerId){
  if(!payments.length)$("detailPaymentRows").innerHTML='<tr><td colspan="5" class="empty">এই গ্রাহকের কোনো পেমেন্ট নেই।</td></tr>';
 }
 
-$("printCustomerHistory").onclick=()=>{const customer=customersCache.find(x=>x.id===JSON.parse(sessionStorage.getItem("orangeCurrentPage")||"{}").customerId)||customersCache.find(x=>x.full_name===$("detailHeading").textContent.replace(/ — বিস্তারিত$/,""));$("customerHistoryPrintTitle").textContent="Orange Communication — "+(customer?.full_name||"গ্রাহক")+" — সম্পূর্ণ বিলের ইতিহাস";document.body.classList.add("print-customer-history");window.print();setTimeout(()=>document.body.classList.remove("print-customer-history"),500)};\nwindow.addEventListener("afterprint",()=>document.body.classList.remove("print-customer-history"));\n\nasync function editCustomer(x){
+$("printCustomerHistory").onclick=()=>{const customer=customersCache.find(x=>x.id===JSON.parse(sessionStorage.getItem("orangeCurrentPage")||"{}").customerId)||customersCache.find(x=>x.full_name===$("detailHeading").textContent.replace(/ — বিস্তারিত$/,""));$("customerHistoryPrintTitle").textContent="Orange Communication — "+(customer?.full_name||"গ্রাহক")+" — সম্পূর্ণ বিলের ইতিহাস";document.body.classList.add("print-customer-history");window.print();setTimeout(()=>document.body.classList.remove("print-customer-history"),500)};
+window.addEventListener("afterprint",()=>document.body.classList.remove("print-customer-history"));
+
+async function editCustomer(x){
  $("editCode").value=x.customer_code||"";
  $("editName").value=x.full_name||"";
  $("editPhone").value=x.phone||"";
