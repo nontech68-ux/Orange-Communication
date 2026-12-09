@@ -1042,11 +1042,24 @@ function ensureLeaflet(){
  if(window.L)return Promise.resolve();
  if(leafletLoader)return leafletLoader;
  leafletLoader=new Promise((resolve,reject)=>{
-  if(!document.getElementById("leafletCss")){const link=document.createElement("link");link.id="leafletCss";link.rel="stylesheet";link.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(link)}
-  let script=document.getElementById("leafletJs");
-  if(!script){script=document.createElement("script");script.id="leafletJs";script.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";script.onload=resolve;script.onerror=()=>reject(new Error("ম্যাপ লাইব্রেরি লোড হয়নি"));document.head.appendChild(script)}
-  else if(window.L)resolve();else{script.addEventListener("load",resolve,{once:true});script.addEventListener("error",()=>reject(new Error("ম্যাপ লাইব্রেরি লোড হয়নি")),{once:true})}
- });return leafletLoader;
+  if(!document.getElementById("leafletCss")){
+   const link=document.createElement("link");link.id="leafletCss";link.rel="stylesheet";
+   link.href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css";
+   document.head.appendChild(link);
+  }
+  const sources=["https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js","https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
+  const loadAt=index=>{
+   if(window.L){resolve();return}
+   if(index>=sources.length){leafletLoader=null;reject(new Error("ম্যাপ লাইব্রেরি লোড হয়নি। পেজ রিফ্রেশ করে আবার চেষ্টা করুন।"));return}
+   const prior=document.getElementById("leafletJs");if(prior)prior.remove();
+   const script=document.createElement("script");script.id="leafletJs";script.src=sources[index];
+   script.onload=()=>window.L?resolve():loadAt(index+1);
+   script.onerror=()=>loadAt(index+1);
+   document.head.appendChild(script);
+  };
+  loadAt(0);
+ });
+ return leafletLoader;
 }
 async function renderEmployeeLocationMap(sharing,byId){
  const el=$("locationMapPlaceholder");if(!el)return;
