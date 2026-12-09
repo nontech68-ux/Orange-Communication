@@ -288,6 +288,15 @@ body{background:#f2f5fb;color:#17233f}.wrap{max-width:none;padding:0}
 </section>
 <section id="users" class="panel tab hidden">
  <div class="dashboard-banner"><div><span>ORANGE COMMUNICATION · TEAM MANAGEMENT</span><h1>ব্যবহারকারী ব্যবস্থাপনা</h1><p>প্রোফাইল, অ্যাক্সেস ও কাজের কার্যক্রম পর্যবেক্ষণ</p></div></div>
+ <div class="panel" id="createStaffAccountPanel" style="margin:14px 0">
+  <h2>＋ নতুন কর্মচারী / ব্যবহারকারী অ্যাকাউন্ট তৈরি</h2>
+  <p class="muted">অ্যাডমিন এখান থেকে লগইন আইডি ও পাসওয়ার্ড তৈরি করে কর্মচারীকে দিতে পারবেন। নতুন অ্যাকাউন্ট Staff হিসেবে তৈরি হবে।</p>
+  <form id="createStaffAccountForm"><div class="row">
+   <label class="field">কর্মচারীর পূর্ণ নাম<input id="newStaffName" required minlength="2" maxlength="100" placeholder="যেমন: আব্দুল করিম"></label>
+   <label class="field">লগইন আইডি / ইমেইল<input id="newStaffEmail" type="email" required autocomplete="off" placeholder="employee@example.com"></label>
+   <label class="field">প্রাথমিক পাসওয়ার্ড<input id="newStaffPassword" type="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="কমপক্ষে ৮ অক্ষর"></label>
+  </div><button class="btn" id="createStaffAccountButton" type="submit">অ্যাকাউন্ট তৈরি করুন</button><div id="createStaffAccountStatus" class="status" role="status"></div></form>
+ </div>
  <div class="reports-summary-grid"><article><small>মোট ব্যবহারকারী</small><strong id="userCount">—</strong></article><article><small>সক্রিয় অ্যাকাউন্ট</small><strong id="activeUserCount">—</strong></article><article><small>সাম্প্রতিক কার্যক্রম</small><strong id="activityCount">—</strong></article></div>
  <div class="panel" id="userDirectoryPanel"><div class="analytics-title"><h2>ব্যবহারকারীদের প্রোফাইল</h2><button class="btn secondary" id="refreshUsers" type="button">↻ রিফ্রেশ</button></div><p class="muted">প্রোফাইল খুলে ব্যক্তিগত কাজের হিসাব ও লগইন ইতিহাস দেখুন।</p><div id="userManagementStatus" class="status"></div><div class="tablewrap"><table><thead><tr><th>নাম / ইমেইল</th><th>ভূমিকা</th><th>অ্যাক্সেস</th><th>অনলাইন অবস্থা</th><th>নিয়ন্ত্রণ</th></tr></thead><tbody id="userProfileRows"><tr><td colspan="5">তথ্য লোড হচ্ছে...</td></tr></tbody></table></div></div><div class="panel hidden" id="userProfileDetail"><div class="analytics-title"><h2>ব্যবহারকারীর প্রোফাইল</h2><button class="btn secondary" id="backToUsers" type="button">← সব ব্যবহারকারী</button></div><div id="userProfileDetailContent"></div></div>
  <div class="panel"><h2>সাম্প্রতিক কার্যক্রম</h2><p class="muted">লগইন, লগআউট এবং সিস্টেমে করা কাজের রেকর্ড।</p><div class="tablewrap"><table><thead><tr><th>সময়</th><th>ব্যবহারকারী</th><th>কার্যক্রম</th><th>বিবরণ</th></tr></thead><tbody id="activityRows"><tr><td colspan="4">তথ্য লোড হচ্ছে...</td></tr></tbody></table></div></div>
@@ -726,6 +735,17 @@ async function openUserProfile(userId){
  items.forEach(x=>{const tr=document.createElement("tr");[when(x.created_at),labels[x.action]||x.action,x.details||"—"].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});body.appendChild(tr)});
 }
 $("backToUsers")?.addEventListener("click",()=>{savePageState({tab:"users"});$("userProfileDetail").classList.add("hidden");$("userDirectoryPanel").classList.remove("hidden")});
+$("createStaffAccountForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(currentUserRole!=="admin"){msg("createStaffAccountStatus","শুধু Admin অ্যাকাউন্ট তৈরি করতে পারবেন।");return}
+ const button=$("createStaffAccountButton");button.disabled=true;msg("createStaffAccountStatus","নিরাপদভাবে অ্যাকাউন্ট তৈরি হচ্ছে...");
+ try{
+  const {data:{session}}=await db.auth.getSession();if(!session?.access_token)throw new Error("লগইন সেশন পাওয়া যায়নি। আবার লগইন করুন।");
+  const response=await fetch("/api/admin-create-user",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},body:JSON.stringify({full_name:$("newStaffName").value.trim(),email:$("newStaffEmail").value.trim(),password:$("newStaffPassword").value})});
+  const result=await response.json().catch(()=>({}));if(!response.ok||!result.success)throw new Error(result.error||"অ্যাকাউন্ট তৈরি করা যায়নি।");
+  $("createStaffAccountForm").reset();msg("createStaffAccountStatus","সফল! "+result.user.full_name+"-এর অ্যাকাউন্ট তৈরি হয়েছে। লগইন আইডি: "+result.user.email+" · ভূমিকা: Staff। পাসওয়ার্ডটি কর্মচারীকে নিরাপদে দিন।");await loadUserManagement();
+ }catch(error){msg("createStaffAccountStatus","অ্যাকাউন্ট তৈরি হয়নি: "+(error.message||String(error)))}
+ finally{button.disabled=false}
+});
 $("refreshUsers")?.addEventListener("click",loadUserManagement);
 
 // Internal team chat and notification center
