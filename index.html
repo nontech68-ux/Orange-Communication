@@ -593,13 +593,14 @@ function openZoneCustomerList(z){
  const block=$("customerListBlock");$("zoneListBlock").appendChild(block);
 }
 function returnToZoneCards(){
+ savePageState({tab:"customers",mode:"zone"});
  $("zoneCustomerList").classList.add("hidden");$("zoneCustomerCards").classList.remove("hidden");
  $("customerListBlock").appendChild($("zoneListBlock").firstElementChild);
 }
 $("openCustomerRegistration").addEventListener("click",()=>{savePageState({tab:"customers",mode:$("listMode").value==="zone"?"zone":"all",customerView:"registration",zoneId:$("zoneFilter").value});$("customerDirectoryView").classList.add("hidden");$("customerRegistrationView").classList.remove("hidden");$("custCode").focus()});
 $("backToCustomerDirectory").addEventListener("click",()=>{savePageState({tab:"customers",mode:$("listMode").value==="zone"?"zone":"all"});$("customerRegistrationView").classList.add("hidden");$("customerDirectoryView").classList.remove("hidden");renderCustomers()});
-$("openAllCustomers").addEventListener("click",showCustomerFull);
-$("openZoneCustomers").addEventListener("click",()=>{$("customerChooser").classList.add("hidden");$("customerFullView").classList.add("hidden");$("customerZoneView").classList.remove("hidden");$("zoneCustomerCards").classList.remove("hidden");$("zoneCustomerList").classList.add("hidden");renderZoneCustomerCards()});
+$("openAllCustomers").addEventListener("click",()=>{savePageState({tab:"customers",mode:"all"});showCustomerFull()});
+$("openZoneCustomers").addEventListener("click",()=>{savePageState({tab:"customers",mode:"zone"});$("customerChooser").classList.add("hidden");$("customerFullView").classList.add("hidden");$("customerZoneView").classList.remove("hidden");$("zoneCustomerCards").classList.remove("hidden");$("zoneCustomerList").classList.add("hidden");renderZoneCustomerCards()});
 // Obsolete customerHomeBack listener removed; dropdown navigation has no such element.
 // Obsolete zoneHomeBack listener removed; dropdown navigation has no such element.
 $("backToZoneCards").addEventListener("click",returnToZoneCards);
