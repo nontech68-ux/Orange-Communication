@@ -690,7 +690,8 @@ async function openChatConversation(id){
  $("chatRoomHeading").innerHTML="";const title=document.createElement("b");title.textContent=c.displayName;const sub=document.createElement("small");sub.textContent=c.kind==="group"?"গ্রুপ কথোপকথন · "+c.members.length+" জন সদস্য":"ব্যক্তিগত কথোপকথন";$("chatRoomHeading").append(title,sub);
  $("chatMessageInput").disabled=false;$("sendChatMessage").disabled=false;
  await db.from("conversation_members").update({last_read_at:new Date().toISOString()}).eq("conversation_id",id).eq("user_id",currentUser.id);
- await loadChatMessages(id);renderConversationList();savePageState({tab:"chat",conversationId:id});
+ await db.from("notifications").update({is_read:true}).eq("user_id",currentUser.id).eq("target_type","conversation").eq("target_id",id).eq("is_read",false);
+ await loadChatMessages(id);renderConversationList();await loadNotifications();savePageState({tab:"chat",conversationId:id});
 }
 async function loadChatMessages(id){
  const {data,error}=await db.from("messages").select("id,sender_id,body,attachment_path,attachment_name,attachment_type,created_at").eq("conversation_id",id).order("created_at",{ascending:true}).limit(300);
@@ -725,7 +726,7 @@ async function loadNotifications(){
  const {data,error}=await db.from("notifications").select("id,actor_id,kind,title,body,target_type,target_id,is_read,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(100);
  const host=$("notificationList");if(error){host.textContent="নোটিফিকেশন লোড হয়নি: "+error.message;return}
  const rows=data||[],unread=rows.filter(x=>!x.is_read).length;
- $("notificationNavBadge").textContent=unread>99?"99+":String(unread);$("notificationNavBadge").classList.toggle("hidden",unread===0);
+ $("notificationNavBadge").textContent=unread>99?"99+":String(unread);$("notificationNavBadge").classList.toggle("hidden",unread===0);const unreadMessages=rows.filter(x=>!x.is_read&&x.kind==="message").length;$("chatNavBadge").textContent=unreadMessages>99?"99+":String(unreadMessages);$("chatNavBadge").classList.toggle("hidden",unreadMessages===0);
  host.innerHTML="";
  if(!rows.length){host.innerHTML='<div class="empty">এখনো কোনো নোটিফিকেশন নেই।</div>';return}
  rows.forEach(n=>{const item=document.createElement("article");item.className="notification-item"+(!n.is_read?" unread":"");const icon=document.createElement("div");icon.className="notification-icon";icon.textContent=n.kind==="payment"?"৳":"✉";const copy=document.createElement("div");copy.className="notification-copy";const title=document.createElement("b");title.textContent=n.title;const body=document.createElement("small");body.textContent=n.body||"";const time=document.createElement("span");time.textContent=chatTime(n.created_at);copy.append(title,body,time);item.append(icon,copy);if(!n.is_read){const dot=document.createElement("i");dot.className="notification-dot";item.appendChild(dot)}item.addEventListener("click",async()=>{if(!n.is_read)await db.from("notifications").update({is_read:true}).eq("id",n.id);if(n.target_type==="conversation"&&n.target_id){document.querySelector('[data-tab="chat"]').click();await loadChatConversations();await openChatConversation(n.target_id)}else if(n.target_type==="customer"&&n.target_id){document.querySelector('[data-tab="customers"]').click();await openCustomerDetail(n.target_id)}await loadNotifications()});host.appendChild(item)});
