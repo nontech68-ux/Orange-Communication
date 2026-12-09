@@ -256,7 +256,7 @@ body{background:#f2f5fb;color:#17233f}.wrap{max-width:none;padding:0}
 <section id="users" class="panel tab hidden">
  <div class="dashboard-banner"><div><span>ORANGE COMMUNICATION · TEAM MANAGEMENT</span><h1>ব্যবহারকারী ব্যবস্থাপনা</h1><p>প্রোফাইল, অ্যাক্সেস ও কাজের কার্যক্রম পর্যবেক্ষণ</p></div></div>
  <div class="reports-summary-grid"><article><small>মোট ব্যবহারকারী</small><strong id="userCount">—</strong></article><article><small>সক্রিয় অ্যাকাউন্ট</small><strong id="activeUserCount">—</strong></article><article><small>সাম্প্রতিক কার্যক্রম</small><strong id="activityCount">—</strong></article></div>
- <div class="panel" id="userDirectoryPanel"><div class="analytics-title"><h2>ব্যবহারকারীদের প্রোফাইল</h2><button class="btn secondary" id="refreshUsers" type="button">↻ রিফ্রেশ</button></div><p class="muted">প্রোফাইল খুলে ব্যক্তিগত কাজের হিসাব ও লগইন ইতিহাস দেখুন।</p><div id="userManagementStatus" class="status"></div><div class="tablewrap"><table><thead><tr><th>নাম / ইমেইল</th><th>ভূমিকা</th><th>অ্যাক্সেস</th><th>নিয়ন্ত্রণ</th></tr></thead><tbody id="userProfileRows"><tr><td colspan="4">তথ্য লোড হচ্ছে...</td></tr></tbody></table></div></div><div class="panel hidden" id="userProfileDetail"><div class="analytics-title"><h2>ব্যবহারকারীর প্রোফাইল</h2><button class="btn secondary" id="backToUsers" type="button">← সব ব্যবহারকারী</button></div><div id="userProfileDetailContent"></div></div>
+ <div class="panel" id="userDirectoryPanel"><div class="analytics-title"><h2>ব্যবহারকারীদের প্রোফাইল</h2><button class="btn secondary" id="refreshUsers" type="button">↻ রিফ্রেশ</button></div><p class="muted">প্রোফাইল খুলে ব্যক্তিগত কাজের হিসাব ও লগইন ইতিহাস দেখুন।</p><div id="userManagementStatus" class="status"></div><div class="tablewrap"><table><thead><tr><th>নাম / ইমেইল</th><th>ভূমিকা</th><th>অ্যাক্সেস</th><th>অনলাইন অবস্থা</th><th>নিয়ন্ত্রণ</th></tr></thead><tbody id="userProfileRows"><tr><td colspan="5">তথ্য লোড হচ্ছে...</td></tr></tbody></table></div></div><div class="panel hidden" id="userProfileDetail"><div class="analytics-title"><h2>ব্যবহারকারীর প্রোফাইল</h2><button class="btn secondary" id="backToUsers" type="button">← সব ব্যবহারকারী</button></div><div id="userProfileDetailContent"></div></div>
  <div class="panel"><h2>সাম্প্রতিক কার্যক্রম</h2><p class="muted">লগইন, লগআউট এবং সিস্টেমে করা কাজের রেকর্ড।</p><div class="tablewrap"><table><thead><tr><th>সময়</th><th>ব্যবহারকারী</th><th>কার্যক্রম</th><th>বিবরণ</th></tr></thead><tbody id="activityRows"><tr><td colspan="4">তথ্য লোড হচ্ছে...</td></tr></tbody></table></div></div>
 </section>
 <section id="settings" class="panel tab hidden settings-page"><h2>সেটিংস</h2><p class="muted">অ্যাকাউন্ট ও সিস্টেম সংক্রান্ত সেটিংস</p><div class="settings-account"><div class="settings-avatar">👤</div><div><strong>লগইন করা অ্যাকাউন্ট</strong><div id="userEmail" class="muted">—</div></div></div><div class="settings-card"><div><strong>অ্যাকাউন্ট থেকে বের হওয়া</strong><p class="muted">এই ডিভাইস থেকে নিরাপদে লগআউট করুন।</p></div><button class="btn secondary" id="logout" type="button">লগআউট</button></div></section>
@@ -536,24 +536,45 @@ async function restoreSavedPage(){
 async function logActivity(action,details=""){
  try{if(currentUser)await db.from("activity_logs").insert({user_id:currentUser.id,user_email:currentUser.email||"",action,details:String(details).slice(0,500)})}catch(e){console.warn("activity log:",e.message)}
 }
+
+async function updatePresence(isOnline=true){
+ if(!currentUser)return;
+ try{const {error}=await db.from("user_presence").upsert({user_id:currentUser.id,last_seen_at:new Date().toISOString(),is_online:isOnline},{onConflict:"user_id"});if(error)console.warn("presence:",error.message)}catch(e){console.warn("presence:",e.message)}
+}
+let presenceTimer=null;
+function startPresence(){
+ if(presenceTimer)clearInterval(presenceTimer);
+ updatePresence(true);
+ presenceTimer=setInterval(()=>{if(document.visibilityState==="visible")updatePresence(true)},45000);
+}
+document.addEventListener("visibilitychange",()=>{if(currentUser&&document.visibilityState==="visible")updatePresence(true)});
+window.addEventListener("focus",()=>{if(currentUser)updatePresence(true)});
+function localDayKey(v){const d=new Date(v);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 async function loadUserManagement(){
  if(currentUserRole!=="admin")return;
  const status=$("userManagementStatus");status.textContent="ব্যবহারকারীর তথ্য লোড হচ্ছে...";
- const {data:profiles,error}=await db.from("profiles").select("id,email,full_name,role,is_active,created_at").order("created_at",{ascending:true});
- if(error){status.textContent="প্রোফাইল লোড হয়নি। Supabase SQL সেটআপ চালানো হয়েছে কি না দেখুন: "+error.message;return}
- profilesCache=profiles||[];$("userCount").textContent=profilesCache.length.toLocaleString("bn-BD");$("activeUserCount").textContent=profilesCache.filter(p=>p.is_active!==false).length.toLocaleString("bn-BD");
+ const {data:profiles,error}=await db.from("profiles").select("id,email,full_name,role,is_active,created_at,phone,address,designation").order("created_at",{ascending:true});
+ if(error){status.textContent="প্রোফাইল লোড হয়নি: "+error.message;return}
+ profilesCache=profiles||[];
+ const ids=profilesCache.map(p=>p.id);
+ let presenceRows=[];
+ if(ids.length){const pr=await db.from("user_presence").select("user_id,last_seen_at,is_online").in("user_id",ids);if(!pr.error)presenceRows=pr.data||[]}
+ const presenceMap=new Map(presenceRows.map(x=>[x.user_id,x]));
+ $("userCount").textContent=profilesCache.length.toLocaleString("bn-BD");$("activeUserCount").textContent=profilesCache.filter(p=>p.is_active!==false).length.toLocaleString("bn-BD");
  $("userProfileRows").innerHTML="";
  $("userDirectoryPanel").classList.remove("hidden");$("userProfileDetail").classList.add("hidden");
  profilesCache.forEach(p=>{
-  const tr=document.createElement("tr"),name=document.createElement("td"),role=document.createElement("td"),access=document.createElement("td"),actions=document.createElement("td");
+  const tr=document.createElement("tr"),name=document.createElement("td"),role=document.createElement("td"),access=document.createElement("td"),presenceCell=document.createElement("td"),actions=document.createElement("td");
   name.innerHTML="<b>"+escapeHtml(p.full_name||"নাম দেওয়া হয়নি")+"</b><br><small>"+escapeHtml(p.email||"ইমেইল অনুপস্থিত")+"</small>";
   const roleSelect=document.createElement("select");roleSelect.innerHTML='<option value="admin">Admin</option><option value="staff">Staff</option>';roleSelect.value=p.role||"staff";roleSelect.disabled=p.id===currentUser.id;
   roleSelect.addEventListener("change",async()=>{const {error}=await db.from("profiles").update({role:roleSelect.value}).eq("id",p.id);if(error){status.textContent="ভূমিকা পরিবর্তন হয়নি: "+error.message;roleSelect.value=p.role}else{p.role=roleSelect.value;await logActivity("role_changed",(p.email||p.id)+" → "+p.role);status.textContent="ভূমিকা আপডেট হয়েছে।"}});
   role.appendChild(roleSelect);
-  const active=p.is_active!==false;access.textContent=active?"সক্রিয়":"বন্ধ";access.style.color=active?"#059669":"#dc2626";
+  const active=p.is_active!==false;access.textContent=active?"সক্রিয়":"নিষ্ক্রিয়";access.style.color=active?"#059669":"#dc2626";
+  const pr=presenceMap.get(p.id),online=!!(pr?.is_online&&pr.last_seen_at&&(Date.now()-new Date(pr.last_seen_at).getTime()<120000));
+  presenceCell.innerHTML='<b style="color:'+(online?'#059669':'#dc2626')+'">'+(online?'অনলাইনে':'অফলাইনে')+'</b><br><small>শেষ দেখা: '+(pr?.last_seen_at?new Date(pr.last_seen_at).toLocaleString("bn-BD"):"তথ্য নেই")+'</small>';
   const toggle=document.createElement("button");toggle.type="button";toggle.className="btn "+(active?"secondary":"");toggle.textContent=active?"অ্যাক্সেস বন্ধ":"অ্যাক্সেস চালু";toggle.disabled=p.id===currentUser.id;
   toggle.addEventListener("click",async()=>{const next=!active;if(!confirm((p.email||p.full_name||"এই ব্যবহারকারী")+"-এর অ্যাক্সেস "+(next?"চালু":"বন্ধ")+" করবেন?"))return;const {error}=await db.from("profiles").update({is_active:next}).eq("id",p.id);if(error){status.textContent="অ্যাক্সেস পরিবর্তন হয়নি: "+error.message;return}await logActivity(next?"access_enabled":"access_disabled",p.email||p.id);await loadUserManagement()});
-  const view=document.createElement("button");view.type="button";view.className="btn";view.textContent="প্রোফাইল দেখুন";view.addEventListener("click",()=>openUserProfile(p.id));actions.append(view,toggle);tr.append(name,role,access,actions);$("userProfileRows").appendChild(tr);
+  const view=document.createElement("button");view.type="button";view.className="btn";view.textContent="প্রোফাইল দেখুন";view.addEventListener("click",()=>openUserProfile(p.id));actions.append(view,toggle);tr.append(name,role,access,presenceCell,actions);$("userProfileRows").appendChild(tr);
  });
  const {data:logs,error:logError}=await db.from("activity_logs").select("id,user_email,action,details,created_at").order("created_at",{ascending:false}).limit(100);
  if(logError){$("activityRows").innerHTML='<tr><td colspan="4">কার্যক্রমের লগ পাওয়া যায়নি: '+escapeHtml(logError.message)+'</td></tr>';return}
@@ -565,18 +586,39 @@ async function openUserProfile(userId){
  const p=profilesCache.find(x=>x.id===userId);if(!p)return;savePageState({tab:"users",profileId:userId});
  $("userDirectoryPanel").classList.add("hidden");$("userProfileDetail").classList.remove("hidden");
  const host=$("userProfileDetailContent");host.innerHTML='<p class="muted">কার্যক্রমের ইতিহাস লোড হচ্ছে...</p>';
- const {data:logs,error}=await db.from("activity_logs").select("id,user_id,user_email,action,details,created_at").eq("user_id",userId).order("created_at",{ascending:false}).limit(500);
- if(error){host.innerHTML='<p class="status">ইতিহাস লোড হয়নি: '+escapeHtml(error.message)+'</p>';return}
- const items=logs||[],count=key=>items.filter(x=>x.action===key).length,lastLogin=items.find(x=>x.action==="login"),firstSeen=items.length?items[items.length-1].created_at:p.created_at;
- const labels={login:"লগইন",logout:"লগআউট",customer_created:"নতুন গ্রাহক",customer_updated:"গ্রাহক সম্পাদনা",customer_deleted:"গ্রাহক মুছে ফেলা",invoices_generated:"বিল তৈরি",payment_received:"পেমেন্ট গ্রহণ",role_changed:"ভূমিকা পরিবর্তন",access_enabled:"অ্যাক্সেস চালু",access_disabled:"অ্যাক্সেস বন্ধ"};
+ const [lr,pr]=await Promise.all([
+  db.from("activity_logs").select("id,user_id,user_email,action,details,created_at").eq("user_id",userId).order("created_at",{ascending:false}).limit(10000),
+  db.from("user_presence").select("user_id,last_seen_at,is_online").eq("user_id",userId).maybeSingle()
+ ]);
+ if(lr.error){host.innerHTML='<p class="status">ইতিহাস লোড হয়নি: '+escapeHtml(lr.error.message)+'</p>';return}
+ const items=lr.data||[],presence=pr.data||null,count=key=>items.filter(x=>x.action===key).length;
+ const today=localDayKey(new Date()),yesterdayDate=new Date();yesterdayDate.setDate(yesterdayDate.getDate()-1);const yesterday=localDayKey(yesterdayDate);
+ const dayCount=(action,day)=>items.filter(x=>x.action===action&&localDayKey(x.created_at)===day).length;
+ const lastLogin=items.find(x=>x.action==="login"),lastLogout=items.find(x=>x.action==="logout"),firstSeen=items.length?items[items.length-1].created_at:p.created_at;
+ const online=!!(presence?.is_online&&presence.last_seen_at&&(Date.now()-new Date(presence.last_seen_at).getTime()<120000));
+ const labels={login:"লগইন",logout:"লগআউট",customer_created:"নতুন গ্রাহক/ফর্ম",customer_updated:"গ্রাহক সম্পাদনা",customer_deleted:"গ্রাহক মুছে ফেলা",invoices_generated:"বিল তৈরি",payment_received:"পেমেন্ট গ্রহণ",role_changed:"ভূমিকা পরিবর্তন",access_enabled:"অ্যাক্সেস চালু",access_disabled:"অ্যাক্সেস বন্ধ"};
  const when=v=>v?new Date(v).toLocaleString("bn-BD"):"—";
- host.innerHTML='<div class="settings-account"><div class="settings-avatar">👤</div><div><strong>'+escapeHtml(p.full_name||"নাম দেওয়া হয়নি")+'</strong><div class="muted">'+escapeHtml(p.email||"ইমেইল অনুপস্থিত")+'</div><div class="muted">ভূমিকা: '+escapeHtml(p.role||"staff")+' · অ্যাক্সেস: '+(p.is_active===false?"বন্ধ":"সক্রিয়")+'</div></div></div><div class="reports-summary-grid"><article><small>মোট কার্যক্রম</small><strong>'+items.length.toLocaleString("bn-BD")+'</strong></article><article><small>লগইন</small><strong>'+count("login").toLocaleString("bn-BD")+'</strong></article><article><small>গ্রাহক যুক্ত</small><strong>'+count("customer_created").toLocaleString("bn-BD")+'</strong></article><article><small>বিল তৈরি</small><strong>'+count("invoices_generated").toLocaleString("bn-BD")+'</strong></article><article><small>পেমেন্ট গ্রহণ</small><strong>'+count("payment_received").toLocaleString("bn-BD")+'</strong></article></div><p class="muted">অ্যাকাউন্ট তৈরি: '+when(p.created_at)+' · সর্বশেষ লগইন: '+when(lastLogin?.created_at)+' · প্রথম সংরক্ষিত কার্যক্রম: '+when(firstSeen)+'</p><h3>কার্যক্রমের বিস্তারিত ইতিহাস</h3><div class="tablewrap"><table><thead><tr><th>সময়</th><th>কার্যক্রম</th><th>বিবরণ</th></tr></thead><tbody id="userDetailActivityRows"></tbody></table></div>';
+ const workCount=count("customer_created")+count("customer_updated")+count("customer_deleted")+count("invoices_generated")+count("payment_received");
+ host.innerHTML=
+ '<div class="settings-account"><div class="settings-avatar">👤</div><div><strong>'+escapeHtml(p.full_name||"নাম দেওয়া হয়নি")+'</strong><div class="muted">'+escapeHtml(p.email||"ইমেইল অনুপস্থিত")+'</div><div class="muted">ভূমিকা: '+escapeHtml(p.role||"staff")+' · অ্যাকাউন্ট: <b style="color:'+(p.is_active===false?'#dc2626':'#059669')+'">'+(p.is_active===false?"নিষ্ক্রিয়":"সক্রিয়")+'</b> · অনলাইন: <b style="color:'+(online?'#059669':'#dc2626')+'">'+(online?"হ্যাঁ":"না")+'</b></div></div></div>'+
+ '<div class="panel"><h3>ব্যক্তিগত তথ্য</h3><div class="form-grid"><label>পূর্ণ নাম<input id="editUserName" value="'+escapeHtml(p.full_name||"")+'"></label><label>মোবাইল নম্বর<input id="editUserPhone" value="'+escapeHtml(p.phone||"")+'"></label><label>পদবি / দায়িত্ব<input id="editUserDesignation" value="'+escapeHtml(p.designation||"")+'"></label><label>ঠিকানা<input id="editUserAddress" value="'+escapeHtml(p.address||"")+'"></label></div><button class="btn" id="saveUserProfile" type="button">প্রোফাইল সংরক্ষণ</button><span id="userProfileSaveStatus" class="muted"></span></div>'+
+ '<div class="reports-summary-grid"><article><small>মোট কাজ / কার্যক্রম</small><strong>'+workCount.toLocaleString("bn-BD")+'</strong></article><article><small>মোট লগইন</small><strong>'+count("login").toLocaleString("bn-BD")+'</strong></article><article><small>আজ লগইন</small><strong>'+dayCount("login",today).toLocaleString("bn-BD")+'</strong></article><article><small>গতকাল লগইন</small><strong>'+dayCount("login",yesterday).toLocaleString("bn-BD")+'</strong></article><article><small>আজ লগআউট</small><strong>'+dayCount("logout",today).toLocaleString("bn-BD")+'</strong></article><article><small>গতকাল লগআউট</small><strong>'+dayCount("logout",yesterday).toLocaleString("bn-BD")+'</strong></article><article><small>গ্রাহক ফর্ম / রেকর্ড</small><strong>'+count("customer_created").toLocaleString("bn-BD")+'</strong></article><article><small>বিল তৈরি</small><strong>'+count("invoices_generated").toLocaleString("bn-BD")+'</strong></article><article><small>পেমেন্ট এন্ট্রি</small><strong>'+count("payment_received").toLocaleString("bn-BD")+'</strong></article></div>'+
+ '<p class="muted">অ্যাকাউন্ট তৈরি: '+when(p.created_at)+' · সর্বশেষ লগইন: '+when(lastLogin?.created_at)+' · সর্বশেষ লগআউট: '+when(lastLogout?.created_at)+' · সর্বশেষ দেখা: '+when(presence?.last_seen_at)+'</p>'+
+ '<h3>লগইন–লগআউট ও কাজের বিস্তারিত ইতিহাস</h3><div class="tablewrap"><table><thead><tr><th>সময়</th><th>কার্যক্রম</th><th>বিবরণ</th></tr></thead><tbody id="userDetailActivityRows"></tbody></table></div>';
+ $("saveUserProfile").addEventListener("click",async()=>{
+  const btn=$("saveUserProfile"),status=$("userProfileSaveStatus");btn.disabled=true;status.textContent="সংরক্ষণ হচ্ছে...";
+  const patch={full_name:$("editUserName").value.trim(),phone:$("editUserPhone").value.trim()||null,designation:$("editUserDesignation").value.trim()||null,address:$("editUserAddress").value.trim()||null};
+  const {error}=await db.from("profiles").update(patch).eq("id",userId);
+  if(error)status.textContent="সংরক্ষণ হয়নি: "+error.message;
+  else{Object.assign(p,patch);status.textContent="প্রোফাইল সংরক্ষিত হয়েছে।";await logActivity("user_profile_updated","ব্যবহারকারীর প্রোফাইল তথ্য সম্পাদনা");}
+  btn.disabled=false;
+ });
  const body=$("userDetailActivityRows");if(!items.length){body.innerHTML='<tr><td colspan="3">এই ব্যবহারকারীর কোনো কার্যক্রমের রেকর্ড নেই।</td></tr>';return}
  items.forEach(x=>{const tr=document.createElement("tr");[when(x.created_at),labels[x.action]||x.action,x.details||"—"].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});body.appendChild(tr)});
 }
 $("backToUsers")?.addEventListener("click",()=>{savePageState({tab:"users"});$("userProfileDetail").classList.add("hidden");$("userDirectoryPanel").classList.remove("hidden")});
 $("refreshUsers")?.addEventListener("click",loadUserManagement);
-async function enterAdmin(user){
+async function enterAdmin(user,recordLogin=true){
  const {data:profile,error}=await db.from("profiles").select("role,full_name,is_active").eq("id",user.id).maybeSingle();
  if(error||!profile||!["admin","staff"].includes(profile.role)){
   await db.auth.signOut();
@@ -586,7 +628,7 @@ async function enterAdmin(user){
  }
  currentUser=user;currentUserRole=profile.role;window.currentProfile=profile;
  if(profile.is_active===false){await db.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden");msg("loginStatus","এই অ্যাকাউন্টের অ্যাক্সেস বন্ধ রয়েছে। Admin-এর সঙ্গে যোগাযোগ করুন।");return false}
- await logActivity("login","সফল লগইন");
+ if(recordLogin)await logActivity("login","সফল লগইন");startPresence();
  $("login").classList.add("hidden");$("app").classList.add("app-restoring");$("app").classList.remove("hidden");
  document.querySelectorAll("[data-admin-only]").forEach(el=>el.classList.toggle("hidden",currentUserRole!=="admin"));
  $("userEmail").textContent=user.email||"";if($("topUserEmail"))$("topUserEmail").textContent=user.email||"";await loadZones();await loadData();await loadBilling();await loadCollectionReports();await restoreSavedPage();$("app").classList.remove("app-restoring");return true;
@@ -605,7 +647,7 @@ $("loginForm").addEventListener("submit",async e=>{
   const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
   if(error) throw error;
   if(!data?.user) throw new Error("লগইন সফল হয়নি: ব্যবহারকারীর তথ্য পাওয়া যায়নি।");
-  const ok=await enterAdmin(data.user);
+  const ok=await enterAdmin(data.user,true);
   if(!ok) return;
   msg("loginStatus","");
  }catch(err){
@@ -617,7 +659,7 @@ $("loginForm").addEventListener("submit",async e=>{
  }
 });
 window.__orangeLoginHandlerReady=true;
-$("logout").addEventListener("click",async()=>{await logActivity("logout","ব্যবহারকারী লগআউট করেছেন");await db.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden");$("loginForm").reset();$("loginBtn").disabled=false;msg("loginStatus","")});
+$("logout").addEventListener("click",async()=>{if(presenceTimer){clearInterval(presenceTimer);presenceTimer=null}await updatePresence(false);await logActivity("logout","ব্যবহারকারী লগআউট করেছেন");await db.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden");$("loginForm").reset();$("loginBtn").disabled=false;msg("loginStatus","")});
 $("customerForm").addEventListener("submit",async e=>{
  e.preventDefault();$("addCustomer").disabled=true;msg("customerStatus","Saving...");
  const ipAddress=$("custCode").value.trim();
@@ -752,7 +794,7 @@ $("listMode").addEventListener("change",renderCustomers);$("zoneFilter").addEven
  const {data:{session},error}=await db.auth.getSession();
  $("billMonth").value=new Date().toISOString().slice(0,7);$("customerBillMonth").value=new Date().toISOString().slice(0,7);$("reportDate").value=new Date().toISOString().slice(0,10);$("reportMonth").value=new Date().toISOString().slice(0,7);$("depositDate").value=new Date().toISOString().slice(0,10);
  if(error){$( "login" ).classList.remove("hidden");msg("loginStatus","সেশন যাচাই করা যায়নি: "+error.message);return}
- if(session?.user) await enterAdmin(session.user);
+ if(session?.user) await enterAdmin(session.user,false);
  else $( "login" ).classList.remove("hidden");
 })();
 </script>
