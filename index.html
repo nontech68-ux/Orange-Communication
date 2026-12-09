@@ -116,6 +116,21 @@ body{background:#f2f5fb;color:#17233f}.wrap{max-width:none;padding:0}
  .customer-summary-money{font-size:9px;gap:12px}
  .customer-table tbody tr{break-inside:avoid}
 }
+
+@media print{
+ body.print-customer-history #login,body.print-customer-history .app-sidebar,body.print-customer-history .app-topbar,body.print-customer-history .nav,body.print-customer-history .no-print{display:none!important}
+ body.print-customer-history #app{display:block!important;visibility:visible!important}
+ body.print-customer-history .tab{display:none!important}
+ body.print-customer-history #customerDetail{display:block!important;visibility:visible!important;padding:0!important;margin:0!important;border:0!important;box-shadow:none!important}
+ body.print-customer-history #customerDetail .section{break-inside:avoid;margin:18px 0}
+ body.print-customer-history #customerDetail .tablewrap{overflow:visible!important}
+ body.print-customer-history #customerDetail table{width:100%!important;min-width:0!important;border-collapse:collapse!important}
+ body.print-customer-history #customerDetail th,body.print-customer-history #customerDetail td{font-size:10px!important;padding:7px!important;border:1px solid #cbd5e1!important}
+ body.print-customer-history #customerDetail .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+ body.print-customer-history #customerDetail .panel{box-shadow:none!important;break-inside:avoid}
+ body.print-customer-history #customerHistoryPrintTitle{display:block!important;font-size:20px;font-weight:800;margin:0 0 14px;color:#172033}
+ body.print-customer-history #detailHeading{font-size:18px;margin:0 0 12px}
+}
 </style>
 </head>
 <body>
@@ -196,7 +211,8 @@ body{background:#f2f5fb;color:#17233f}.wrap{max-width:none;padding:0}
  </div>
 </div>
 </section><section id="customerDetail" class="panel tab hidden">
-<div class="toolbar no-print"><button class="btn secondary" id="backToCustomers" type="button">← গ্রাহক তালিকায় ফিরুন</button></div>
+<div class="toolbar no-print"><button class="btn secondary" id="backToCustomers" type="button">← গ্রাহক তালিকায় ফিরুন</button><button class="btn" id="printCustomerHistory" type="button">বিলের ইতিহাস প্রিন্ট / PDF</button></div>
+<div class="print-title" id="customerHistoryPrintTitle">Orange Communication — গ্রাহকের বিলের ইতিহাস</div>
 <h2 id="detailHeading">গ্রাহকের বিস্তারিত</h2>
 <div id="detailInfo" class="grid"></div><div id="detailArrearsSummary" class="billing-section"></div>
 <div class="toolbar no-print"><button class="btn" id="detailEdit" type="button">এডিট</button><button class="btn secondary" id="detailDelete" type="button">ডিলিট</button></div>
@@ -400,7 +416,7 @@ async function openCustomerDetail(customerId){
  $("detailDelete").onclick=async()=>{await deleteCustomer(customer);if(!customersCache.some(x=>x.id===customerId)){$("customerDetail").classList.add("hidden");$("customers").classList.remove("hidden")}};
  await loadBilling();
  const accountStatus=getCustomerInvoiceStatus(customerId),overdueMonths=accountStatus.overdue.map(v=>new Date(String(v.billing_month).slice(0,7)+"-01T00:00:00").toLocaleDateString("bn-BD",{month:"long",year:"numeric"})),paidMonths=accountStatus.paid.map(v=>new Date(String(v.billing_month).slice(0,7)+"-01T00:00:00").toLocaleDateString("bn-BD",{month:"long",year:"numeric"}));
- $("detailArrearsSummary").innerHTML='<h3>বিলের সারসংক্ষেপ</h3><div class="customer-summary-grid"><div class="paid"><small>পরিশোধিত মাস</small><b>'+accountStatus.paid.length.toLocaleString("bn-BD")+' মাস</b></div><div class="unpaid"><small>বকেয়া মাস</small><b>'+accountStatus.overdue.length.toLocaleString("bn-BD")+' মাস</b></div></div><p><strong>বকেয়া থাকা মাসগুলো:</strong></p>'+(overdueMonths.length?'<div class="arrears-months">'+overdueMonths.map(m=>'<span class="arrears-month">'+escapeHtml(m)+'</span>').join("")+'</div>':'<div class="arrears-info arrears-clear">এই গ্রাহকের কোনো বকেয়া বিল নেই।</div>')+(paidMonths.length?'<p><strong>পরিশোধিত মাসগুলো:</strong> '+paidMonths.map(escapeHtml).join(", ")+'</p>':'');
+ const totalBilled=accountStatus.invoices.reduce((a,v)=>a+v.bill,0),totalPaid=accountStatus.invoices.reduce((a,v)=>a+Math.min(v.paid,v.bill),0),totalDue=accountStatus.invoices.reduce((a,v)=>a+v.due,0);\n $("detailArrearsSummary").innerHTML='<h3>বিলের সারসংক্ষেপ</h3><div class="customer-summary-grid"><div><small>মোট বিলের মাস</small><b>'+accountStatus.invoices.length.toLocaleString("bn-BD")+' মাস</b></div><div class="paid"><small>সম্পূর্ণ পরিশোধিত</small><b>'+accountStatus.paid.length.toLocaleString("bn-BD")+' মাস</b></div><div class="unpaid"><small>বকেয়া / আংশিক</small><b>'+accountStatus.overdue.length.toLocaleString("bn-BD")+' মাস</b></div></div><div class="customer-summary-money"><span>মোট বিল: <b>'+money(totalBilled)+'</b></span><span>মোট পরিশোধ: <b>'+money(totalPaid)+'</b></span><span>মোট বকেয়া: <b>'+money(totalDue)+'</b></span></div><p><strong>বকেয়া থাকা মাসগুলো:</strong></p>'+(overdueMonths.length?'<div class="arrears-months">'+overdueMonths.map(m=>'<span class="arrears-month">'+escapeHtml(m)+'</span>').join("")+'</div>':'<div class="arrears-info arrears-clear">এই গ্রাহকের কোনো বকেয়া বিল নেই।</div>')+(paidMonths.length?'<p><strong>পরিশোধিত মাসগুলো:</strong> '+paidMonths.map(escapeHtml).join(", ")+'</p>':'');
  const invoices=invoicesCache.filter(v=>v.customer_id===customerId),payments=paymentsCache.filter(p=>p.customer_id===customerId),paidByInvoice={};
  payments.forEach(p=>paidByInvoice[p.invoice_id]=(paidByInvoice[p.invoice_id]||0)+Number(p.amount));
  $("detailInvoiceRows").innerHTML="";
@@ -411,7 +427,7 @@ async function openCustomerDetail(customerId){
  if(!payments.length)$("detailPaymentRows").innerHTML='<tr><td colspan="4" class="empty">এই গ্রাহকের কোনো পেমেন্ট নেই।</td></tr>';
 }
 
-async function editCustomer(x){
+$("printCustomerHistory").onclick=()=>{const customer=customersCache.find(x=>x.id===JSON.parse(sessionStorage.getItem("orangeCurrentPage")||"{}").customerId)||customersCache.find(x=>x.full_name===$("detailHeading").textContent.replace(/ — বিস্তারিত$/,""));$("customerHistoryPrintTitle").textContent="Orange Communication — "+(customer?.full_name||"গ্রাহক")+" — সম্পূর্ণ বিলের ইতিহাস";document.body.classList.add("print-customer-history");window.print();setTimeout(()=>document.body.classList.remove("print-customer-history"),500)};\nwindow.addEventListener("afterprint",()=>document.body.classList.remove("print-customer-history"));\n\nasync function editCustomer(x){
  $("editCode").value=x.customer_code||"";
  $("editName").value=x.full_name||"";
  $("editPhone").value=x.phone||"";
@@ -445,9 +461,9 @@ async function deleteCustomer(x){
  if(error)alert("মুছতে পারেনি: "+error.message);else{await logActivity("customer_deleted","গ্রাহক: "+x.full_name);alert("গ্রাহক মুছে ফেলা হয়েছে।");await loadData()}
 }
 async function loadBilling(){
- const {data:inv,error:ie}=await db.from("invoices").select("id,invoice_number,customer_id,billing_month,amount,status,customers(customer_code,full_name)").order("billing_month",{ascending:false});
+ const {data:inv,error:ie}=await db.from("invoices").select("id,invoice_number,customer_id,billing_month,amount,status,customers(customer_code,full_name)").order("billing_month",{ascending:false}).limit(10000);
  if(ie){msg("invoiceStatus","বিল লোড হয়নি: "+ie.message);return}
- const {data:pay,error:pe}=await db.from("payments").select("id,invoice_id,customer_id,amount,payment_method,transaction_id,payment_date,received_by,customers(customer_code,full_name)").order("payment_date",{ascending:false});
+ const {data:pay,error:pe}=await db.from("payments").select("id,invoice_id,customer_id,amount,payment_method,transaction_id,payment_date,received_by,customers(customer_code,full_name)").order("payment_date",{ascending:false}).limit(10000);
  if(pe){msg("paymentStatus","পেমেন্ট লোড হয়নি: "+pe.message);return}
  invoicesCache=inv||[];paymentsCache=pay||[];
  renderBillingOverview();renderCustomers();
