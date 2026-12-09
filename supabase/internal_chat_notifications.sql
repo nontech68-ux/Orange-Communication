@@ -139,3 +139,16 @@ do $$ begin
  if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='messages') then alter publication supabase_realtime add table public.messages; end if;
  if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='notifications') then alter publication supabase_realtime add table public.notifications; end if;
 end $$;
+
+
+-- Return only the public chat directory fields (never phone/address).
+create or replace function public.get_chat_directory()
+returns table(id uuid,full_name text,email text,role text)
+language sql stable security definer set search_path=public
+as $$
+ select p.id,p.full_name,p.email,p.role
+ from public.profiles p
+ where auth.uid() is not null and coalesce(p.is_active,true)=true
+ order by coalesce(p.full_name,p.email);
+$$;
+grant execute on function public.get_chat_directory() to authenticated;
