@@ -129,7 +129,8 @@ body{background:#f2f5fb;color:#17233f}.wrap{max-width:none;padding:0}
 </form><div id="loginStatus" class="status" role="status"></div>
 </section>
 <main id="app" class="hidden app-restoring">
-<header class="app-topbar"><button class="mobile-menu" id="mobileMenu" type="button" aria-label="মেনু">☰</button><div class="top-search">⌕ <span>সার্চ করুন...</span></div><div class="top-user"><span class="top-avatar">A</span><span><b>Admin</b><small id="topUserEmail"></small></span><span class="top-chevron">⌄</span></div></header><nav class="nav app-sidebar"><div class="sidebar-brand"><div class="sidebar-logo">⌁</div><div><b><span>Orange</span><br>Communication</b><small>Connect Better, Live Better</small></div></div><button class="btn active" data-tab="home">⌂ <span>ড্যাশবোর্ড</span></button><div class="customer-nav-wrap"><button class="btn" id="customersTabButton" type="button" aria-expanded="false">♟ <span>গ্রাহক</span> <i>⌄</i></button><div id="customerDropdown" class="customer-dropdown hidden"><button type="button" data-customer-view="all">পূর্ণাঙ্গ গ্রাহক তালিকা</button><button type="button" data-customer-view="zone">জোন ভিত্তিক গ্রাহক তালিকা</button></div></div><button class="btn" data-tab="billing">▣ <span>বিল ও পেমেন্ট</span></button><button class="btn" data-tab="reports">▤ <span>আদায় ও রিপোর্ট</span></button><button class="btn" data-tab="settings">⚙ <span>সেটিংস</span></button><div class="sidebar-status"><i></i><b>System Online</b><small>v1.0.0</small><small>© 2026 Orange Communication</small></div></nav>
+<header class="app-topbar"><button class="mobile-menu" id="mobileMenu" type="button" aria-label="মেনু">☰</button><div class="top-search">⌕ <span>সার্চ করুন...</span></div><div class="top-user"><span class="top-avatar">A</span><span><b>Admin</b><small id="topUserEmail"></small></span><span class="top-chevron">⌄</span></div></header><nav class="nav app-sidebar"><div class="sidebar-brand"><div class="sidebar-logo">⌁</div><div><b><span>Orange</span><br>Communication</b><small>Connect Better, Live Better</small></div></div><button class="btn active" data-tab="home">⌂ <span>ড্যাশবোর্ড</span></button><div class="customer-nav-wrap"><button class="btn" id="customersTabButton" type="button" aria-expanded="false">♟ <span>গ্রাহক</span> <i>⌄</i></button><div id="customerDropdown" class="customer-dropdown hidden"><button type="button" data-customer-view="all">পূর্ণাঙ্গ গ্রাহক তালিকা</button><button type="button" data-customer-view="zone">জোন ভিত্তিক গ্রাহক তালিকা</button></div></div><button class="btn" data-tab="billing">▣ <span>বিল ও পেমেন্ট</span></button><button class="btn" data-tab="reports">▤ <span>আদায় ও রিপোর্ট</span></button><button class="btn" data-tab="users" data-admin-only>♙ <span>ব্যবহারকারী</span></button>
+<button class="btn" data-tab="settings">⚙ <span>সেটিংস</span></button><div class="sidebar-status"><i></i><b>System Online</b><small>v1.0.0</small><small>© 2026 Orange Communication</small></div></nav>
 <section id="home" class="panel tab dashboard-page">
  <div class="dashboard-banner"><div><span>ORANGE COMMUNICATION · ISP MANAGEMENT</span><h1>Dashboard</h1><p>আপনার ইন্টারনেট সেবার সম্পূর্ণ ব্যবস্থাপনা এক জায়গায়</p></div><div class="banner-signal">◉<small>FAST INTERNET<br>BETTER CONNECTION</small></div></div>
  <div class="dashboard-stat-grid">
@@ -236,6 +237,12 @@ body{background:#f2f5fb;color:#17233f}.wrap{max-width:none;padding:0}
  <div class="reports-section"><div class="reports-title"><h3>মাসিক বিল ও আদায়</h3><span id="monthlyReportLabel"></span></div><div class="reports-summary-grid"><article><small>মোট বিল</small><strong id="monthBilled">৳০</strong></article><article><small>আদায় হয়েছে</small><strong id="monthCollected">৳০</strong></article><article><small>বকেয়া</small><strong id="monthDue">৳০</strong></article></div><div class="reports-methods" id="methodBreakdown"></div><div class="report-columns"><div><h4>পরিশোধিত / আংশিক</h4><div id="monthPaidList" class="report-list"></div></div><div><h4>বকেয়া গ্রাহক</h4><div id="monthUnpaidList" class="report-list"></div></div></div></div>
  <div class="reports-section"><div class="reports-title"><h3>কর্মচারীভিত্তিক আদায়</h3><span>পেমেন্ট এন্ট্রির সময় লগইন করা কর্মচারীর পরিচয় সংরক্ষিত হবে</span></div><div id="employeeCollectionList" class="report-list"></div></div>
  <div class="reports-section"><div class="reports-title"><h3>অফিসে নগদ জমা গ্রহণ</h3><span>কর্মচারীর কাছ থেকে হাতে পাওয়া টাকা আলাদা করে নথিভুক্ত করুন</span></div><form id="depositForm"><div class="row"><label class="field">কর্মচারী<select id="depositEmployee" required><option value="">কর্মচারী নির্বাচন করুন</option></select></label><label class="field">জমার পরিমাণ (৳)<input id="depositAmount" type="number" min="0.01" step="0.01" required></label><label class="field">জমার তারিখ<input id="depositDate" type="date" required></label><label class="field">নোট (ঐচ্ছিক)<input id="depositNote" placeholder="প্রয়োজনীয় তথ্য"></label></div><button class="btn" id="saveDeposit" type="submit">জমা গ্রহণ নিশ্চিত করুন</button><div id="depositStatus" class="status"></div></form><div class="reports-summary-grid"><article><small>এখনো জমা হয়নি</small><strong id="cashNotDeposited">৳০</strong></article><article><small>জমা গ্রহণ করা হয়েছে</small><strong id="cashDeposited">৳০</strong></article></div><div id="depositHistory" class="report-list"></div></div>
+</section>
+<section id="users" class="panel tab hidden">
+ <div class="dashboard-banner"><div><span>ORANGE COMMUNICATION · TEAM MANAGEMENT</span><h1>ব্যবহারকারী ব্যবস্থাপনা</h1><p>প্রোফাইল, অ্যাক্সেস ও কাজের কার্যক্রম পর্যবেক্ষণ</p></div></div>
+ <div class="reports-summary-grid"><article><small>মোট ব্যবহারকারী</small><strong id="userCount">—</strong></article><article><small>সক্রিয় অ্যাকাউন্ট</small><strong id="activeUserCount">—</strong></article><article><small>সাম্প্রতিক কার্যক্রম</small><strong id="activityCount">—</strong></article></div>
+ <div class="panel"><div class="analytics-title"><h2>ব্যবহারকারীদের প্রোফাইল</h2><button class="btn secondary" id="refreshUsers" type="button">↻ রিফ্রেশ</button></div><p class="muted">এখান থেকে ভূমিকা ও অ্যাক্সেস নিয়ন্ত্রণ করা যাবে।</p><div id="userManagementStatus" class="status"></div><div class="tablewrap"><table><thead><tr><th>নাম / ইমেইল</th><th>ভূমিকা</th><th>অ্যাক্সেস</th><th>নিয়ন্ত্রণ</th></tr></thead><tbody id="userProfileRows"><tr><td colspan="4">তথ্য লোড হচ্ছে...</td></tr></tbody></table></div></div>
+ <div class="panel"><h2>সাম্প্রতিক কার্যক্রম</h2><p class="muted">লগইন, লগআউট এবং সিস্টেমে করা কাজের রেকর্ড।</p><div class="tablewrap"><table><thead><tr><th>সময়</th><th>ব্যবহারকারী</th><th>কার্যক্রম</th><th>বিবরণ</th></tr></thead><tbody id="activityRows"><tr><td colspan="4">তথ্য লোড হচ্ছে...</td></tr></tbody></table></div></div>
 </section>
 <section id="settings" class="panel tab hidden settings-page"><h2>সেটিংস</h2><p class="muted">অ্যাকাউন্ট ও সিস্টেম সংক্রান্ত সেটিংস</p><div class="settings-account"><div class="settings-avatar">👤</div><div><strong>লগইন করা অ্যাকাউন্ট</strong><div id="userEmail" class="muted">—</div></div></div><div class="settings-card"><div><strong>অ্যাকাউন্ট থেকে বের হওয়া</strong><p class="muted">এই ডিভাইস থেকে নিরাপদে লগআউট করুন।</p></div><button class="btn secondary" id="logout" type="button">লগআউট</button></div></section>
 </main>
@@ -494,6 +501,34 @@ async function restoreSavedPage(){
  if(nav)nav.click();
  else document.querySelector('[data-tab="home"]')?.click();
 }
+async function logActivity(action,details=""){
+ try{if(currentUser)await db.from("activity_logs").insert({user_id:currentUser.id,user_email:currentUser.email||"",action,details:String(details).slice(0,500)})}catch(e){console.warn("activity log:",e.message)}
+}
+async function loadUserManagement(){
+ if(currentUserRole!=="admin")return;
+ const status=$("userManagementStatus");status.textContent="ব্যবহারকারীর তথ্য লোড হচ্ছে...";
+ const {data:profiles,error}=await db.from("profiles").select("id,email,full_name,role,is_active,created_at").order("created_at",{ascending:true});
+ if(error){status.textContent="প্রোফাইল লোড হয়নি। Supabase SQL সেটআপ চালানো হয়েছে কি না দেখুন: "+error.message;return}
+ profilesCache=profiles||[];$("userCount").textContent=profilesCache.length.toLocaleString("bn-BD");$("activeUserCount").textContent=profilesCache.filter(p=>p.is_active!==false).length.toLocaleString("bn-BD");
+ $("userProfileRows").innerHTML="";
+ profilesCache.forEach(p=>{
+  const tr=document.createElement("tr"),name=document.createElement("td"),role=document.createElement("td"),access=document.createElement("td"),actions=document.createElement("td");
+  name.innerHTML="<b>"+escapeHtml(p.full_name||"নাম দেওয়া হয়নি")+"</b><br><small>"+escapeHtml(p.email||"ইমেইল অনুপস্থিত")+"</small>";
+  const roleSelect=document.createElement("select");roleSelect.innerHTML='<option value="admin">Admin</option><option value="staff">Staff</option>';roleSelect.value=p.role||"staff";roleSelect.disabled=p.id===currentUser.id;
+  roleSelect.addEventListener("change",async()=>{const {error}=await db.from("profiles").update({role:roleSelect.value}).eq("id",p.id);if(error){status.textContent="ভূমিকা পরিবর্তন হয়নি: "+error.message;roleSelect.value=p.role}else{p.role=roleSelect.value;await logActivity("role_changed",(p.email||p.id)+" → "+p.role);status.textContent="ভূমিকা আপডেট হয়েছে।"}});
+  role.appendChild(roleSelect);
+  const active=p.is_active!==false;access.textContent=active?"সক্রিয়":"বন্ধ";access.style.color=active?"#059669":"#dc2626";
+  const toggle=document.createElement("button");toggle.type="button";toggle.className="btn "+(active?"secondary":"");toggle.textContent=active?"অ্যাক্সেস বন্ধ":"অ্যাক্সেস চালু";toggle.disabled=p.id===currentUser.id;
+  toggle.addEventListener("click",async()=>{const next=!active;if(!confirm((p.email||p.full_name||"এই ব্যবহারকারী")+"-এর অ্যাক্সেস "+(next?"চালু":"বন্ধ")+" করবেন?"))return;const {error}=await db.from("profiles").update({is_active:next}).eq("id",p.id);if(error){status.textContent="অ্যাক্সেস পরিবর্তন হয়নি: "+error.message;return}await logActivity(next?"access_enabled":"access_disabled",p.email||p.id);await loadUserManagement()});
+  actions.appendChild(toggle);tr.append(name,role,access,actions);$("userProfileRows").appendChild(tr);
+ });
+ const {data:logs,error:logError}=await db.from("activity_logs").select("id,user_email,action,details,created_at").order("created_at",{ascending:false}).limit(100);
+ if(logError){$("activityRows").innerHTML='<tr><td colspan="4">কার্যক্রমের লগ পাওয়া যায়নি: '+escapeHtml(logError.message)+'</td></tr>';return}
+ $("activityCount").textContent=(logs||[]).length.toLocaleString("bn-BD");$("activityRows").innerHTML="";
+ (logs||[]).forEach(x=>{const tr=document.createElement("tr");[new Date(x.created_at).toLocaleString("bn-BD"),x.user_email||"—",x.action,x.details||"—"].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});$("activityRows").appendChild(tr)});
+ status.textContent="ব্যবহারকারীর তথ্য আপডেট হয়েছে।";
+}
+$("refreshUsers")?.addEventListener("click",loadUserManagement);
 async function enterAdmin(user){
  const {data:profile,error}=await db.from("profiles").select("role,full_name").eq("id",user.id).maybeSingle();
  if(error||!profile||!["admin","staff"].includes(profile.role)){
@@ -503,6 +538,8 @@ async function enterAdmin(user){
   $("loginBtn").disabled=false;return false;
  }
  currentUser=user;currentUserRole=profile.role;window.currentProfile=profile;
+ if(profile.is_active===false){await db.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden");msg("loginStatus","এই অ্যাকাউন্টের অ্যাক্সেস বন্ধ রয়েছে। Admin-এর সঙ্গে যোগাযোগ করুন।");return false}
+ await logActivity("login","সফল লগইন");
  $("login").classList.add("hidden");$("app").classList.add("app-restoring");$("app").classList.remove("hidden");
  document.querySelectorAll("[data-admin-only]").forEach(el=>el.classList.toggle("hidden",currentUserRole!=="admin"));
  $("userEmail").textContent=user.email||"";if($("topUserEmail"))$("topUserEmail").textContent=user.email||"";await loadZones();await loadData();await loadBilling();await loadCollectionReports();await restoreSavedPage();$("app").classList.remove("app-restoring");return true;
@@ -562,7 +599,7 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",as
  document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));$(b.dataset.tab).classList.remove("hidden");
  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
  $("customerDropdown").classList.add("hidden");$("customersTabButton").setAttribute("aria-expanded","false");
- if(b.dataset.tab==="billing")await loadBilling();if(b.dataset.tab==="reports")await loadCollectionReports();
+ if(b.dataset.tab==="billing")await loadBilling();if(b.dataset.tab==="reports")await loadCollectionReports();if(b.dataset.tab==="users")await loadUserManagement();
 }));
 $("customersTabButton").addEventListener("click",()=>{
  const menu=$("customerDropdown"),opening=menu.classList.contains("hidden");
