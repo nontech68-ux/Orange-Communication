@@ -168,14 +168,14 @@ body{background:#f2f5fb;color:#17233f}.wrap{max-width:none;padding:0}
 <div id="customerFullView" class="hidden">
  <div id="customerDirectoryView">
   <div class="customer-view-top"><h2>পূর্ণাঙ্গ গ্রাহক তালিকা</h2><button class="btn" id="openCustomerRegistration" type="button">＋ নতুন গ্রাহক নিবন্ধন</button></div>
-  <div id="customerListBlock"><div class="section"><h2>গ্রাহক তালিকা</h2><div class="toolbar list-controls"><label class="field">খুঁজুন<input id="customerSearch" placeholder="কোড, নাম বা মোবাইল"></label><label class="field">তালিকার ধরন<select id="listMode"><option value="all">সার্বজনীন তালিকা (সব গ্রাহক)</option><option value="zone">জোনভিত্তিক তালিকা</option></select></label><label class="field" id="zoneFilterWrap">জোন নির্বাচন<select id="zoneFilter"><option value="">সব জোন</option></select></label><label class="field">বিলের মাস<input id="customerBillMonth" type="month"></label><button class="btn" id="printList" type="button">PDF / প্রিন্ট</button></div><div class="print-title" id="printTitle">Orange Communication — গ্রাহক তালিকা</div><div id="customerPrintSummary" class="customer-print-summary"></div><div class="customer-table-shell"><div class="tablewrap customer-table-wrap"><table class="customer-table"><thead><tr><th>গ্রাহক কোড</th><th>গ্রাহকের নাম</th><th>মোবাইল</th><th>ঠিকানা</th><th>বিল</th><th>পরিশোধ</th><th>বকেয়া</th><th>পরিশোধের অবস্থা</th><th>জোন</th><th class="customer-operations-heading">অপারেশন</th></tr></thead><tbody id="customerCards"><tr><td colspan="10" class="empty">গ্রাহক তালিকা লোড হচ্ছে...</td></tr></tbody></table></div></div><div id="listCount" class="muted"></div></div></div>
+  <div id="customerListBlock"><div class="section"><h2>গ্রাহক তালিকা</h2><div class="toolbar list-controls"><label class="field">খুঁজুন<input id="customerSearch" placeholder="কোড, নাম বা মোবাইল"></label><label class="field">তালিকার ধরন<select id="listMode"><option value="all">সার্বজনীন তালিকা (সব গ্রাহক)</option><option value="zone">জোনভিত্তিক তালিকা</option></select></label><label class="field" id="zoneFilterWrap">জোন নির্বাচন<select id="zoneFilter"><option value="">সব জোন</option></select></label><label class="field">বিলের মাস<input id="customerBillMonth" type="month"></label><button class="btn" id="printList" type="button">PDF / প্রিন্ট</button></div><div class="print-title" id="printTitle">Orange Communication — গ্রাহক তালিকা</div><div id="customerPrintSummary" class="customer-print-summary"></div><div class="customer-table-shell"><div class="tablewrap customer-table-wrap"><table class="customer-table"><thead><tr><th>IP Address</th><th>গ্রাহকের নাম</th><th>মোবাইল</th><th>ঠিকানা</th><th>বিল</th><th>পরিশোধ</th><th>বকেয়া</th><th>পরিশোধের অবস্থা</th><th>জোন</th><th class="customer-operations-heading">অপারেশন</th></tr></thead><tbody id="customerCards"><tr><td colspan="10" class="empty">গ্রাহক তালিকা লোড হচ্ছে...</td></tr></tbody></table></div></div><div id="listCount" class="muted"></div></div></div>
 
  </div>
  <div id="customerRegistrationView" class="hidden">
   <div class="customer-view-top"><button class="btn secondary" id="backToCustomerDirectory" type="button">← গ্রাহক তালিকায় ফিরুন</button><h2>নতুন গ্রাহক নিবন্ধন</h2></div>
   <div class="section"><h2>নতুন গ্রাহক যোগ করুন</h2>
 <form id="customerForm"><div class="row">
-<label class="field">গ্রাহক আইডি / কোড<input id="custCode" required placeholder="যেমন OC-1001"></label>
+<label class="field">IP Address<input id="custCode" type="text" required placeholder="e.g. 192.168.1.10"></label>
 <label class="field">গ্রাহকের নাম<input id="custName" required placeholder="পূর্ণ নাম"></label>
 <label class="field">মোবাইল<input id="custPhone" placeholder="মোবাইল নম্বর"></label>
 <label class="field">মাসিক বিল (৳)<input id="custFee" type="number" min="0" step="0.01" required value="0"></label>
@@ -202,7 +202,7 @@ body{background:#f2f5fb;color:#17233f}.wrap{max-width:none;padding:0}
 <div class="section"><h2>বিলের ইতিহাস</h2><div class="tablewrap"><table><thead><tr><th>ইনভয়েস</th><th>মাস</th><th>বিল</th><th>পরিশোধ</th><th>বকেয়া</th><th>অবস্থা</th></tr></thead><tbody id="detailInvoiceRows"></tbody></table></div></div>
 <div class="section"><h2>পেমেন্টের ইতিহাস</h2><div class="tablewrap"><table><thead><tr><th>তারিখ</th><th>পরিমাণ</th><th>মাধ্যম</th><th>রেফারেন্স</th></tr></thead><tbody id="detailPaymentRows"></tbody></table></div></div>
 </section>
-<section id="customerEditModal" class="edit-modal hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle"><div class="edit-box"><h2 id="editModalTitle">গ্রাহকের তথ্য পরিবর্তন</h2><form id="editCustomerForm"><div class="edit-grid"><label class="field">গ্রাহক কোড<input id="editCode" required></label><label class="field">গ্রাহকের নাম<input id="editName" required></label><label class="field">মোবাইল নম্বর<input id="editPhone"></label><label class="field">মাসিক বিল (৳)<input id="editFee" type="number" min="0" step="0.01" required></label><label class="field">ঠিকানা<input id="editAddress"></label><label class="field">বিল দেওয়ার তারিখ<input id="editDue" type="number" min="1" max="31"></label><label class="field">জোন নির্বাচন<select id="editZone" required><option value="">জোন নির্বাচন করুন</option></select></label><label class="field">স্ট্যাটাস<select id="editStatus"><option value="active">সক্রিয়</option><option value="inactive">নিষ্ক্রিয়</option></select></label></div><div id="editCustomerStatus" class="status"></div><div class="edit-actions"><button class="btn secondary" id="cancelCustomerEdit" type="button">বাতিল</button><button class="btn" id="saveCustomerEdit" type="submit">পরিবর্তন সংরক্ষণ</button></div></form></div></section>
+<section id="customerEditModal" class="edit-modal hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle"><div class="edit-box"><h2 id="editModalTitle">গ্রাহকের তথ্য পরিবর্তন</h2><form id="editCustomerForm"><div class="edit-grid"><label class="field">IP Address<input id="editCode" type="text" required placeholder="e.g. 192.168.1.10"></label><label class="field">গ্রাহকের নাম<input id="editName" required></label><label class="field">মোবাইল নম্বর<input id="editPhone"></label><label class="field">মাসিক বিল (৳)<input id="editFee" type="number" min="0" step="0.01" required></label><label class="field">ঠিকানা<input id="editAddress"></label><label class="field">বিল দেওয়ার তারিখ<input id="editDue" type="number" min="1" max="31"></label><label class="field">জোন নির্বাচন<select id="editZone" required><option value="">জোন নির্বাচন করুন</option></select></label><label class="field">স্ট্যাটাস<select id="editStatus"><option value="active">সক্রিয়</option><option value="inactive">নিষ্ক্রিয়</option></select></label></div><div id="editCustomerStatus" class="status"></div><div class="edit-actions"><button class="btn secondary" id="cancelCustomerEdit" type="button">বাতিল</button><button class="btn" id="saveCustomerEdit" type="submit">পরিবর্তন সংরক্ষণ</button></div></form></div></section>
 <section id="billing" class="panel tab hidden billing-page">
 <div class="billing-hero"><div><div class="billing-kicker">ORANGE COMMUNICATION · BILLING</div><h2>বিল ও পেমেন্ট</h2><p>বিল তৈরি, পেমেন্ট গ্রহণ ও বকেয়া ব্যবস্থাপনা এক জায়গায়</p></div><div class="billing-hero-icon">৳</div></div>
 <div class="billing-metrics">
@@ -364,7 +364,7 @@ function renderCustomers(){
   stats.bill+=bill;stats.collected+=Math.min(paid,bill);stats.due+=due;
   const zoneName=zones.find(z=>z.id===x.zone_id)?.name||"জোন নির্ধারিত নয়";
   const tr=document.createElement("tr");
-  tr.innerHTML='<td><span class="customer-table-code">'+escapeHtml(x.customer_code||"কোড নেই")+'</span></td><td><button type="button" class="customer-name-link" data-action="details">'+escapeHtml(x.full_name||"নাম নেই")+'</button></td><td>'+escapeHtml(x.phone||"—")+'</td><td class="customer-address-cell">'+escapeHtml(x.address||"—")+'</td><td class="customer-fee-cell">'+(inv?'৳ '+bill.toLocaleString("en-BD"):'—')+'</td><td class="customer-paid-cell">৳ '+paid.toLocaleString("en-BD")+'</td><td class="customer-due-cell">৳ '+due.toLocaleString("en-BD")+'</td><td><span class="customer-status-pill '+statusClass+'">'+status+'</span></td><td>'+escapeHtml(zoneName)+'</td><td class="customer-operations"><button type="button" class="customer-action-btn" data-action="details">বিস্তারিত</button><button type="button" class="customer-action-btn edit" data-action="edit">এডিট</button><button type="button" class="customer-action-btn delete" data-action="delete">ডিলিট</button></td>';
+  tr.innerHTML='<td><span class="customer-table-code">'+escapeHtml(x.customer_code||"—")+'</span></td><td><button type="button" class="customer-name-link" data-action="details">'+escapeHtml(x.full_name||"নাম নেই")+'</button></td><td>'+escapeHtml(x.phone||"—")+'</td><td class="customer-address-cell">'+escapeHtml(x.address||"—")+'</td><td class="customer-fee-cell">'+(inv?'৳ '+bill.toLocaleString("en-BD"):'—')+'</td><td class="customer-paid-cell">৳ '+paid.toLocaleString("en-BD")+'</td><td class="customer-due-cell">৳ '+due.toLocaleString("en-BD")+'</td><td><span class="customer-status-pill '+statusClass+'">'+status+'</span></td><td>'+escapeHtml(zoneName)+'</td><td class="customer-operations"><button type="button" class="customer-action-btn" data-action="details">বিস্তারিত</button><button type="button" class="customer-action-btn edit" data-action="edit">এডিট</button><button type="button" class="customer-action-btn delete" data-action="delete">ডিলিট</button></td>';
   tr.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",async e=>{e.stopPropagation();if(btn.dataset.action==="details")await openCustomerDetail(x.id);else if(btn.dataset.action==="edit")await editCustomer(x);else if(btn.dataset.action==="delete")await deleteCustomer(x)}));
   host.appendChild(tr);
  });
@@ -381,7 +381,7 @@ async function openCustomerDetail(customerId){
  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab==="customers"));
  $("detailHeading").textContent=customer.full_name+" — বিস্তারিত";
  $("detailInfo").innerHTML="";
- const details=[["গ্রাহক কোড",customer.customer_code],["নাম",customer.full_name],["মোবাইল",customer.phone||"—"],["ঠিকানা",customer.address||"—"],["মাসিক বিল",Number(customer.monthly_fee).toLocaleString()+" ৳"],["বিল দেওয়ার তারিখ",customer.due_day||"—"],["জোন",zones.find(z=>z.id===customer.zone_id)?.name||"জোন নির্ধারিত নয়"],["স্ট্যাটাস",customer.connection_status==="active"?"সক্রিয়":"নিষ্ক্রিয়"]];
+ const details=[["IP Address",customer.customer_code],["নাম",customer.full_name],["মোবাইল",customer.phone||"—"],["ঠিকানা",customer.address||"—"],["মাসিক বিল",Number(customer.monthly_fee).toLocaleString()+" ৳"],["বিল দেওয়ার তারিখ",customer.due_day||"—"],["জোন",zones.find(z=>z.id===customer.zone_id)?.name||"জোন নির্ধারিত নয়"],["স্ট্যাটাস",customer.connection_status==="active"?"সক্রিয়":"নিষ্ক্রিয়"]];
  details.forEach(([label,value])=>{const card=document.createElement("div");card.className="panel";card.innerHTML='<div class="muted">'+escapeHtml(label)+'</div><div style="font-weight:700;margin-top:6px">'+escapeHtml(value)+'</div>';$("detailInfo").appendChild(card)});
  $("detailEdit").onclick=()=>editCustomer(customer);
  $("detailDelete").onclick=async()=>{await deleteCustomer(customer);if(!customersCache.some(x=>x.id===customerId)){$("customerDetail").classList.add("hidden");$("customers").classList.remove("hidden")}};
@@ -414,13 +414,13 @@ $("cancelCustomerEdit").addEventListener("click",()=>{$("customerEditModal").cla
 $("editCustomerForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const id=e.currentTarget.dataset.customerId;
- const code=$("editCode").value.trim(),name=$("editName").value.trim(),fee=Number($("editFee").value),due=Number($("editDue").value);
- if(!code||!name||!Number.isFinite(fee)||fee<0||!$("editZone").value){msg("editCustomerStatus","সব প্রয়োজনীয় তথ্য সঠিকভাবে পূরণ করুন।");return}
- if(due<1||due>31){msg("editCustomerStatus","বিল দেওয়ার তারিখ ১ থেকে ৩১-এর মধ্যে দিন।");return}
- $("saveCustomerEdit").disabled=true;msg("editCustomerStatus","সংরক্ষণ হচ্ছে...");
- const {error}=await db.from("customers").update({customer_code:code,customer_id:code,full_name:name,phone:$("editPhone").value.trim()||null,monthly_fee:fee,address:$("editAddress").value.trim()||null,due_day:due,zone_id:$("editZone").value,connection_status:$("editStatus").value,status:$("editStatus").value}).eq("id",id);
+ const ipAddress=$("editCode").value.trim(),name=$("editName").value.trim(),fee=Number($("editFee").value),due=Number($("editDue").value);
+ if(!ipAddress||!name||!Number.isFinite(fee)||fee<0||!$("editZone").value){msg("editCustomerStatus","সব প্রয়োজনীয় তথ্য সঠিকভাবে পূরণ করুন।");return}
+ if(due<1||due>31){msg("editCustomerStatus","Enter a billing due day between 1 and 31.");return}
+ $("saveCustomerEdit").disabled=true;msg("editCustomerStatus","Saving...");
+ const {error}=await db.from("customers").update({customer_code:ipAddress,customer_id:ipAddress,full_name:name,phone:$("editPhone").value.trim()||null,monthly_fee:fee,address:$("editAddress").value.trim()||null,due_day:due,zone_id:$("editZone").value,connection_status:$("editStatus").value,status:$("editStatus").value}).eq("id",id);
  $("saveCustomerEdit").disabled=false;
- if(error){msg("editCustomerStatus","আপডেট হয়নি: "+error.message);return}
+ if(error){msg("editCustomerStatus","Update failed: "+error.message);return}
  $("customerEditModal").classList.add("hidden");alert("গ্রাহকের তথ্য আপডেট হয়েছে।");await loadData();await openCustomerDetail(id);
 });
 async function deleteCustomer(x){
@@ -499,11 +499,11 @@ $("loginForm").addEventListener("submit",async e=>{
 window.__orangeLoginHandlerReady=true;
 $("logout").addEventListener("click",async()=>{await db.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden");$("loginForm").reset();$("loginBtn").disabled=false;msg("loginStatus","")});
 $("customerForm").addEventListener("submit",async e=>{
- e.preventDefault();$("addCustomer").disabled=true;msg("customerStatus","সংরক্ষণ হচ্ছে...");
- const customerCode=$("custCode").value.trim();
- const record={customer_id:customerCode,customer_code:customerCode,full_name:$("custName").value.trim(),phone:$("custPhone").value.trim()||null,address:$("custAddress").value.trim()||null,monthly_fee:Number($("custFee").value),due_day:Number($("dueDay").value)||null,status:"active",connection_status:"active",zone_id:$("custZone").value};
+ e.preventDefault();$("addCustomer").disabled=true;msg("customerStatus","Saving...");
+ const ipAddress=$("custCode").value.trim();
+ const record={customer_id:ipAddress,customer_code:ipAddress,full_name:$("custName").value.trim(),phone:$("custPhone").value.trim()||null,address:$("custAddress").value.trim()||null,monthly_fee:Number($("custFee").value),due_day:Number($("dueDay").value)||null,status:"active",connection_status:"active",zone_id:$("custZone").value};
  const {error}=await db.from("customers").insert(record);
- if(error){msg("customerStatus","সংরক্ষণ হয়নি: "+error.message)}else{$("customerForm").reset();$("custFee").value="0";$("dueDay").value="10";msg("customerStatus","গ্রাহক সফলভাবে সংরক্ষিত হয়েছে।");await loadData()}
+ if(error){msg("customerStatus","Could not save: "+error.message)}else{$("customerForm").reset();$("custFee").value="0";$("dueDay").value="10";msg("customerStatus","Customer registered successfully.");await loadData()}
  $("addCustomer").disabled=false
 });
 function openCustomerSection(mode){
