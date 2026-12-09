@@ -847,7 +847,7 @@ $("loginForm").addEventListener("submit",async e=>{
  }
 });
 window.__orangeLoginHandlerReady=true;
-$("logout").addEventListener("click",async()=>{if(presenceTimer){clearInterval(presenceTimer);presenceTimer=null}await updatePresence(false);await logActivity("logout","ব্যবহারকারী লগআউট করেছেন");await db.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden");$("loginForm").reset();$("loginBtn").disabled=false;msg("loginStatus","")});
+$("logout").addEventListener("click",async()=>{if(presenceTimer){clearInterval(presenceTimer);presenceTimer=null}await updatePresence(false);await logActivity("logout","ব্যবহারকারী লগআউট করেছেন");await stopAndDisableLocationSharing();await db.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden");$("loginForm").reset();$("loginBtn").disabled=false;msg("loginStatus","")});
 $("customerForm").addEventListener("submit",async e=>{
  e.preventDefault();$("addCustomer").disabled=true;msg("customerStatus","Saving...");
  const ipAddress=$("custCode").value.trim();
@@ -876,7 +876,7 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",as
  document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));$(b.dataset.tab).classList.remove("hidden");
  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
  $("customerDropdown").classList.add("hidden");$("customersTabButton").setAttribute("aria-expanded","false");
- if(b.dataset.tab==="billing")await loadBilling();if(b.dataset.tab==="reports")await loadCollectionReports();if(b.dataset.tab==="users")await loadUserManagement();if(b.dataset.tab==="chat"){await loadChatDirectory();await loadChatConversations()}if(b.dataset.tab==="notifications")await loadNotifications();if(b.dataset.tab==="locations"){await loadLocationPage();if(locationRefreshTimer)clearInterval(locationRefreshTimer);locationRefreshTimer=setInterval(loadLocationPage,30000)}else{if(locationRefreshTimer)clearInterval(locationRefreshTimer);locationRefreshTimer=null;stopLocationWatch()}
+ if(b.dataset.tab==="billing")await loadBilling();if(b.dataset.tab==="reports")await loadCollectionReports();if(b.dataset.tab==="users")await loadUserManagement();if(b.dataset.tab==="chat"){await loadChatDirectory();await loadChatConversations()}if(b.dataset.tab==="notifications")await loadNotifications();if(b.dataset.tab==="locations"){await loadLocationPage();if(locationRefreshTimer)clearInterval(locationRefreshTimer);locationRefreshTimer=setInterval(loadLocationPage,30000)}else{if(locationRefreshTimer)clearInterval(locationRefreshTimer);locationRefreshTimer=null;}
 }));
 $("customersTabButton").addEventListener("click",()=>{
  const menu=$("customerDropdown"),opening=menu.classList.contains("hidden");
@@ -988,6 +988,20 @@ $("listMode").addEventListener("change",renderCustomers);$("zoneFilter").addEven
 
 let locationWatchId=null,locationRealtime=null,locationRefreshTimer=null,myLocationSharing=false;
 function stopLocationWatch(){if(locationWatchId!==null&&navigator.geolocation){navigator.geolocation.clearWatch(locationWatchId);locationWatchId=null}}
+function startLocationWatch(){
+ if(!currentUser||!navigator.geolocation||locationWatchId!==null)return;
+ locationWatchId=navigator.geolocation.watchPosition(async p=>{
+  if(!currentUser||!myLocationSharing)return;
+  const {error}=await db.from("user_locations").upsert({user_id:currentUser.id,latitude:p.coords.latitude,longitude:p.coords.longitude,accuracy:p.coords.accuracy,sharing_enabled:true,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+  if(error){if($("locationOwnStatus"))$("locationOwnStatus").textContent="লোকেশন আপডেট হয়নি: "+error.message}
+  else if($("locationOwnStatus"))$("locationOwnStatus").textContent="লোকেশন শেয়ারিং চালু · সর্বশেষ আপডেট "+new Date().toLocaleTimeString("bn-BD");
+ },e=>{if($("locationOwnStatus"))$("locationOwnStatus").textContent="লোকেশন আপডেট থেমেছে: "+e.message},{enableHighAccuracy:true,maximumAge:10000,timeout:20000});
+}
+async function stopAndDisableLocationSharing(){
+ stopLocationWatch();if(locationRefreshTimer){clearInterval(locationRefreshTimer);locationRefreshTimer=null}
+ if(currentUser&&myLocationSharing)await db.from("user_locations").upsert({user_id:currentUser.id,latitude:null,longitude:null,accuracy:null,sharing_enabled:false,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+ myLocationSharing=false;
+}
 async function setLocationSharing(enabled){
  if(!currentUser)return;
  if(enabled){
@@ -997,8 +1011,7 @@ async function setLocationSharing(enabled){
   navigator.geolocation.getCurrentPosition(async pos=>{
    const {error}=await db.from("user_locations").upsert({user_id:currentUser.id,latitude:pos.coords.latitude,longitude:pos.coords.longitude,accuracy:pos.coords.accuracy,sharing_enabled:true,updated_at:new Date().toISOString()},{onConflict:"user_id"});
    if(error){$("locationOwnStatus").textContent="লোকেশন সংরক্ষণ হয়নি। Supabase-এ location migration চালানো হয়েছে কি না দেখুন: "+error.message;return}
-   myLocationSharing=true;renderMyLocationToggle();$("locationOwnStatus").textContent="লোকেশন শেয়ারিং চালু। সর্বশেষ অবস্থান আপডেট হয়েছে।";await loadLocationPage();
-   stopLocationWatch();locationWatchId=navigator.geolocation.watchPosition(async p=>{const {error:e}=await db.from("user_locations").upsert({user_id:currentUser.id,latitude:p.coords.latitude,longitude:p.coords.longitude,accuracy:p.coords.accuracy,sharing_enabled:true,updated_at:new Date().toISOString()},{onConflict:"user_id"});if(e)$("locationOwnStatus").textContent="লোকেশন আপডেট হয়নি: "+e.message;else $("locationOwnStatus").textContent="লোকেশন শেয়ারিং চালু · সর্বশেষ আপডেট "+new Date().toLocaleTimeString("bn-BD");},e=>{$("locationOwnStatus").textContent="লোকেশন আপডেট থেমেছে: "+e.message;},{enableHighAccuracy:true,maximumAge:10000,timeout:20000});
+   myLocationSharing=true;renderMyLocationToggle();$("locationOwnStatus").textContent="লোকেশন শেয়ারিং চালু। সর্বশেষ অবস্থান আপডেট হয়েছে।";startLocationWatch();await loadLocationPage();
   },e=>{$("locationOwnStatus").textContent="লোকেশন পাওয়া যায়নি: "+e.message+"। ফোনের Location ও ব্রাউজার পারমিশন চালু করুন।"},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
  }else{
   stopLocationWatch();
@@ -1013,7 +1026,10 @@ async function loadLocationPage(){
  if(!currentUser)return;
  const {data:mine,error:mineError}=await db.from("user_locations").select("sharing_enabled,updated_at").eq("user_id",currentUser.id).maybeSingle();
  if(!mineError){myLocationSharing=!!mine?.sharing_enabled;renderMyLocationToggle()}
- const {data:rows,error}=await db.from("user_locations").select("user_id,latitude,longitude,accuracy,sharing_enabled,updated_at").order("updated_at",{ascending:false});
+ if(!mineError&&myLocationSharing)startLocationWatch();
+ let rowsQuery=db.from("user_locations").select("user_id,latitude,longitude,accuracy,sharing_enabled,updated_at").order("updated_at",{ascending:false});
+ if(currentUserRole!=="admin")rowsQuery=rowsQuery.eq("user_id",currentUser.id);
+ const {data:rows,error}=await rowsQuery;
  if(error){$("locationEmployeeList").innerHTML='<div class="empty">লোকেশন ডেটা লোড হয়নি: '+escapeHtml(error.message)+'<br>প্রথমে Supabase-এ location migration SQL চালাতে হবে।</div>';return}
  let people=[];
  if(currentUserRole==="admin"){const {data:p}=await db.from("profiles").select("id,full_name,email,role");people=p||[]}
