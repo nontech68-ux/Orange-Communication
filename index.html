@@ -376,6 +376,7 @@ function renderCustomers(){
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 async function openCustomerDetail(customerId){
  const customer=customersCache.find(x=>x.id===customerId);if(!customer)return;
+ savePageState({tab:"customerDetail",customerId});
  document.querySelectorAll(".tab").forEach(el=>el.classList.add("hidden"));
  $("customerDetail").classList.remove("hidden");
  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab==="customers"));
@@ -458,6 +459,41 @@ async function generateMonthlyInvoices(){
  msg("invoiceStatus","নতুন বিল: "+made+"টি, আগে ছিল: "+skipped+"টি, সমস্যা: "+failed+"টি।");
  await loadBilling();await loadData();$("generateInvoices").disabled=false;
 }
+
+function savePageState(state){
+ try{sessionStorage.setItem("orangeCurrentPage",JSON.stringify(state))}catch(e){}
+}
+async function restoreSavedPage(){
+ let state=null;try{state=JSON.parse(sessionStorage.getItem("orangeCurrentPage")||"null")}catch(e){}
+ if(!state||!state.tab)state={tab:"home"};
+ const valid=["home","billing","reports","settings","customers","customerDetail"];
+ if(!valid.includes(state.tab))state={tab:"home"};
+ if(state.tab==="customers"){
+  if(state.customerView==="registration"){
+   openCustomerSection(state.mode==="zone"?"zone":"all");
+   if(state.mode==="zone"&&state.zoneId){
+    const z=zones.find(x=>x.id===state.zoneId);
+    if(z)openZoneCustomerList(z);
+   }
+   $("customerDirectoryView").classList.add("hidden");
+   $("customerRegistrationView").classList.remove("hidden");
+   return;
+  }
+  openCustomerSection(state.mode==="zone"?"zone":"all");
+  if(state.mode==="zone"&&state.zoneId){
+   const z=zones.find(x=>x.id===state.zoneId);
+   if(z)openZoneCustomerList(z);
+  }
+  return;
+ }
+ if(state.tab==="customerDetail"&&state.customerId){
+  const exists=customersCache.some(x=>x.id===state.customerId);
+  if(exists){await openCustomerDetail(state.customerId);return}
+ }
+ const nav=document.querySelector('[data-tab="'+state.tab+'"]');
+ if(nav)nav.click();
+ else document.querySelector('[data-tab="home"]')?.click();
+}
 async function enterAdmin(user){
  const {data:profile,error}=await db.from("profiles").select("role,full_name").eq("id",user.id).maybeSingle();
  if(error||!profile||!["admin","staff"].includes(profile.role)){
@@ -469,7 +505,7 @@ async function enterAdmin(user){
  currentUser=user;currentUserRole=profile.role;window.currentProfile=profile;
  $("login").classList.add("hidden");$("app").classList.remove("hidden");
  document.querySelectorAll("[data-admin-only]").forEach(el=>el.classList.toggle("hidden",currentUserRole!=="admin"));
- $("userEmail").textContent=user.email||"";if($("topUserEmail"))$("topUserEmail").textContent=user.email||"";await loadZones();await loadData();await loadBilling();await loadCollectionReports();return true;
+ $("userEmail").textContent=user.email||"";if($("topUserEmail"))$("topUserEmail").textContent=user.email||"";await loadZones();await loadData();await loadBilling();await loadCollectionReports();await restoreSavedPage();return true;
 }
 async function loadData(){
  try{const [customers,i,p]=await Promise.all([fetchAllCustomers(),db.from("invoices").select("id",{count:"exact",head:true}),db.from("payments").select("amount")]);customersCache=customers;
@@ -521,6 +557,7 @@ function openCustomerSection(mode){
  $("customerDropdown").classList.add("hidden");$("customersTabButton").setAttribute("aria-expanded","false");
 }
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",async()=>{
+ savePageState({tab:b.dataset.tab});
  if(b.dataset.tab==="customers"){openCustomerSection("all");return}
  document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));$(b.dataset.tab).classList.remove("hidden");
  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
@@ -531,7 +568,7 @@ $("customersTabButton").addEventListener("click",()=>{
  const menu=$("customerDropdown"),opening=menu.classList.contains("hidden");
  menu.classList.toggle("hidden",!opening);$("customersTabButton").setAttribute("aria-expanded",String(opening));
 });
-document.querySelectorAll("[data-customer-view]").forEach(b=>b.addEventListener("click",()=>openCustomerSection(b.dataset.customerView)));
+document.querySelectorAll("[data-customer-view]").forEach(b=>b.addEventListener("click",()=>{savePageState({tab:"customers",mode:b.dataset.customerView});openCustomerSection(b.dataset.customerView)}));
 document.addEventListener("click",e=>{if(!e.target.closest(".customer-nav-wrap")){$("customerDropdown").classList.add("hidden");$("customersTabButton").setAttribute("aria-expanded","false")}});
 
 
@@ -549,6 +586,7 @@ function renderZoneCustomerCards(){
  });
 }
 function openZoneCustomerList(z){
+ savePageState({tab:"customers",mode:"zone",zoneId:z.id,customerView:"zoneList"});
  $("zoneCustomerCards").classList.add("hidden");$("zoneCustomerList").classList.remove("hidden");
  $("selectedZoneHeading").textContent=z.name+" — গ্রাহক তালিকা";
  $("listMode").value="zone";$("zoneFilter").value=z.id;renderCustomers();
@@ -558,14 +596,14 @@ function returnToZoneCards(){
  $("zoneCustomerList").classList.add("hidden");$("zoneCustomerCards").classList.remove("hidden");
  $("customerListBlock").appendChild($("zoneListBlock").firstElementChild);
 }
-$("openCustomerRegistration").addEventListener("click",()=>{$("customerDirectoryView").classList.add("hidden");$("customerRegistrationView").classList.remove("hidden");$("custCode").focus()});
-$("backToCustomerDirectory").addEventListener("click",()=>{$("customerRegistrationView").classList.add("hidden");$("customerDirectoryView").classList.remove("hidden");renderCustomers()});
+$("openCustomerRegistration").addEventListener("click",()=>{savePageState({tab:"customers",mode:$("listMode").value==="zone"?"zone":"all",customerView:"registration",zoneId:$("zoneFilter").value});$("customerDirectoryView").classList.add("hidden");$("customerRegistrationView").classList.remove("hidden");$("custCode").focus()});
+$("backToCustomerDirectory").addEventListener("click",()=>{savePageState({tab:"customers",mode:$("listMode").value==="zone"?"zone":"all"});$("customerRegistrationView").classList.add("hidden");$("customerDirectoryView").classList.remove("hidden");renderCustomers()});
 $("openAllCustomers").addEventListener("click",showCustomerFull);
 $("openZoneCustomers").addEventListener("click",()=>{$("customerChooser").classList.add("hidden");$("customerFullView").classList.add("hidden");$("customerZoneView").classList.remove("hidden");$("zoneCustomerCards").classList.remove("hidden");$("zoneCustomerList").classList.add("hidden");renderZoneCustomerCards()});
 // Obsolete customerHomeBack listener removed; dropdown navigation has no such element.
 // Obsolete zoneHomeBack listener removed; dropdown navigation has no such element.
 $("backToZoneCards").addEventListener("click",returnToZoneCards);
-$("backToCustomers").addEventListener("click",()=>{$("customerDetail").classList.add("hidden");$("customers").classList.remove("hidden");document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab==="customers"));renderCustomers()});
+$("backToCustomers").addEventListener("click",()=>{savePageState({tab:"customers",mode:$("listMode").value==="zone"?"zone":"all"});$("customerDetail").classList.add("hidden");$("customers").classList.remove("hidden");document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab==="customers"));renderCustomers()});
 $("refresh")?.addEventListener("click",async()=>{await loadData();await loadBilling()});
 $("dashboardPeriod").addEventListener("change",()=>renderDashboardAnalytics());
 $("dashboardStatusRefresh").addEventListener("click",async()=>{await loadBilling();await loadData()});
